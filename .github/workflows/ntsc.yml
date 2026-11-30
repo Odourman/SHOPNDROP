@@ -1,0 +1,76 @@
+name: NTSC ROM and emulator checks
+
+on:
+  push:
+    branches:
+      - production/rom-development-i
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ntsc:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.4'
+          cache-dependency-path: tests/gopher/go.sum
+      - name: Native DASM
+        run: |
+          git clone --quiet https://github.com/dasm-assembler/dasm.git "$RUNNER_TEMP/dasm"
+          git -C "$RUNNER_TEMP/dasm" checkout --quiet e629d260b92dd8d2b5c2ff11cbbc6265ebb46946
+          make -C "$RUNNER_TEMP/dasm" -j2
+          make DASM="$RUNNER_TEMP/dasm/bin/dasm" check
+      - name: Gopher2600 directed and controller-only
+        run: |
+          git clone --quiet https://github.com/JetSetIlly/Gopher2600.git "$RUNNER_TEMP/gopher"
+          git -C "$RUNNER_TEMP/gopher" checkout --quiet ec5b70d6f11f381516e047d60e5a186dd35f3e7d
+          (
+            cd tests/gopher
+            go mod edit -replace "github.com/jetsetilly/gopher2600=$RUNNER_TEMP/gopher"
+            go build -o ../../build/gopher-test .
+          )
+          build/gopher-test -rom build/SHOPNDROP_NTSC.bin -profile directed > build/ci-directed.json
+          build/gopher-test -rom build/SHOPNDROP_NTSC.bin -profile agent -frames 5000 -trace -symbols build/SHOPNDROP.sym > build/ci-agent.json
+          build/gopher-test -rom build/SHOPNDROP_NTSC.bin -profile random -frames 10000 > build/ci-random.json
+          python3 - <<'PY'
+          import json
+          for name, count in (("ci-agent", 4997), ("ci-random", 9997)):
+              result = json.load(open(f"build/{name}.json"))
+              assert result["scanlines"] == {"262": count}, result["scanlines"]
+          PY
+      - name: Stella smoke and raster pixels
+        run: |
+          git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" checkout --quiet ba52c43b9eda950eb0c0eec69cda9b17dee8c39b
+          git -C "$RUNNER_TEMP/stella" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/stella-audio-drain.patch"
+          make -C "$RUNNER_TEMP/stella/src/os/libretro" -j2 LTO=
+          python3 -m venv "$RUNNER_TEMP/shop-venv"
+          "$RUNNER_TEMP/shop-venv/bin/pip" install pillow
+          "$RUNNER_TEMP/shop-venv/bin/python" tools/stella.py \
+            --core "$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so" \
+            --frames 3000 --images build/ci-stella-pixels > build/ci-stella.json
+          python3 - <<'PY'
+          import json
+          evidence = json.load(open("build/ci-stella.json"))
+          assert evidence["counts"]["partial_checkout"] > 0
+          assert evidence["counts"]["full_checkout"] > 0
+          assert evidence["counts"]["spill"] > 0
+          PY
+      - name: Upload exact ROM and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shopndrop-ntsc
+          path: |
+            build/SHOPNDROP_NTSC.bin
+            build/SHOPNDROP.lst
+            build/SHOPNDROP.sym
+            build/dasm.log
+            build/banks.json
+            build/ci-*.json
+            build/ci-stella-pixels/

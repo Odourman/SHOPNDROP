@@ -1,0 +1,7 @@
+diff --git a/src/os/libretro/SoundLIBRETRO.hxx b/src/os/libretro/SoundLIBRETRO.hxx
+index 44fdfc2..471d58f 100644
+--- a/src/os/libretro/SoundLIBRETRO.hxx
++++ b/src/os/libretro/SoundLIBRETRO.hxx
+@@ -88 +88 @@ class SoundLIBRETRO : public Sound
+-      while (myAudioQueue->size() && outIndex <= frame)
++      while (myAudioQueue->size() && outIndex / 2 <= frame)
