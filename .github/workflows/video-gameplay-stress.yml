@@ -24,6 +24,8 @@ jobs:
           - {profile: idle, seed: 47, frames: 12000}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Pin game source and build exact NTSC cartridge
         run: |
           git diff --exit-code b3a15b576d10ad2a81614772f8782f0066157fa3 HEAD -- src tools Makefile tests
