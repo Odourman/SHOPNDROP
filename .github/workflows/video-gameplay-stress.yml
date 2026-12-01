@@ -1,0 +1,116 @@
+name: Independent video and gameplay stress I
+on:
+  push:
+    branches:
+      - verification/video-gameplay-stress-i
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  stress:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: cautious, seed: 47, frames: 12000}
+          - {profile: agent, seed: 47, frames: 18000}
+          - {profile: aggressive, seed: 47, frames: 18000}
+          - {profile: collision, seed: 47, frames: 12000}
+          - {profile: random, seed: 47, frames: 12000}
+          - {profile: random, seed: 915, frames: 12000}
+          - {profile: rapid, seed: 123, frames: 12000}
+          - {profile: idle, seed: 47, frames: 12000}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pin game source and build exact NTSC cartridge
+        run: |
+          git diff --exit-code b3a15b576d10ad2a81614772f8782f0066157fa3 HEAD -- src tools Makefile tests
+          git clone --quiet https://github.com/dasm-assembler/dasm.git "$RUNNER_TEMP/dasm"
+          git -C "$RUNNER_TEMP/dasm" checkout --quiet e629d260b92dd8d2b5c2ff11cbbc6265ebb46946
+          make -C "$RUNNER_TEMP/dasm" -j2
+          make DASM="$RUNNER_TEMP/dasm/bin/dasm" check
+          mkdir -p evidence
+          sha256sum build/SHOPNDROP_NTSC.bin | tee evidence/rom.sha256
+          test "$(wc -c < build/SHOPNDROP_NTSC.bin)" -eq 16384
+      - name: Build pinned Stella and install capture dependencies
+        run: |
+          git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
+          git -C "$RUNNER_TEMP/stella" checkout --quiet ba52c43b9eda950eb0c0eec69cda9b17dee8c39b
+          git -C "$RUNNER_TEMP/stella" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/stella-audio-drain.patch"
+          make -C "$RUNNER_TEMP/stella/src/os/libretro" -j2 LTO=
+          python3 -m venv "$RUNNER_TEMP/shop-venv"
+          "$RUNNER_TEMP/shop-venv/bin/pip" install pillow
+          ffmpeg -version | head -n 1
+      - name: Play cartridge using controller only and record actual audio and video
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+          FRAMES: ${{ matrix.frames }}
+        run: |
+          cat > /tmp/shop-stress.py <<'PY'
+          import argparse, os, sys
+          sys.path.insert(0, os.path.join(os.getcwd(), "tools"))
+          import stella as s
+          Original = s.Driver
+          class Personality(Original):
+              def decide(self, ram, frame):
+                  mode, _, x, y, _, load = ram[:6]
+                  if self.style == "idle":
+                      if frame < 120:
+                          return s.NEUTRAL
+                      if mode == 0:
+                          return s.FIRE if frame % 20 == 0 else s.NEUTRAL
+                      if mode == 2:
+                          if self.restart is None:
+                              self.restart = frame + 240
+                          if frame >= self.restart:
+                              self.restart = None
+                              return s.FIRE
+                      return s.NEUTRAL
+                  if self.style != "cautious":
+                      return super().decide(ram, frame)
+                  if frame < 120 or mode != 1:
+                      return super().decide(ram, frame)
+                  if load:
+                      self.target = None
+                      if x < 28 and y < 12:
+                          return s.NEUTRAL if self.previous_input == s.FIRE else s.FIRE
+                      return s.route(x, y, 18, 8)
+                  return super().decide(ram, frame)
+          s.Driver = Personality
+          profile = os.environ["PROFILE"]
+          s.run(argparse.Namespace(core=os.environ["CORE"], rom="build/SHOPNDROP_NTSC.bin",
+              frames=int(os.environ["FRAMES"]), profile=profile, seed=int(os.environ["SEED"]),
+              images="evidence/frames", video="evidence/gameplay.mp4", replay="evidence/controller.bin"))
+          PY
+          export CORE="$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so"
+          "$RUNNER_TEMP/shop-venv/bin/python" /tmp/shop-stress.py > evidence/gameplay.json
+          cat evidence/gameplay.json
+          ffprobe -v error -show_streams -show_format -of json evidence/gameplay.mp4 > evidence/video-probe.json
+          ffmpeg -v error -i evidence/gameplay.mp4 -f null -
+          ffmpeg -v error -i evidence/gameplay.mp4 -vf "fps=1/10,scale=160:120:flags=neighbor,tile=6x6" -frames:v 1 evidence/contact-sheet.png
+          rm -f evidence/gameplay.mp4.video.mp4 evidence/gameplay.mp4.pcm
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("evidence")
+          j = json.loads((p/"gameplay.json").read_text())
+          v = json.loads((p/"video-probe.json").read_text())
+          assert len((p/"controller.bin").read_bytes()) == j["frames"]
+          assert j["counts"]["active"] > 0
+          assert {"audio","video"} <= {x["codec_type"] for x in v["streams"]}
+          assert abs(float(v["format"]["duration"]) - (j["frames"]-30)/j["fps"]) < 2
+          print("STRESS SUMMARY", j["profile"], j["seed"], j["counts"])
+          PY
+      - name: Upload videos, input tape, events, and exact ROM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stress-${{ matrix.profile }}-${{ matrix.seed }}
+          path: |
+            evidence/
+            build/SHOPNDROP_NTSC.bin
+            build/banks.json
+          retention-days: 30
