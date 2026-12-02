@@ -9,7 +9,7 @@ permissions:
 jobs:
   stress:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -22,10 +22,28 @@ jobs:
           - {profile: random, seed: 915, frames: 12000}
           - {profile: rapid, seed: 123, frames: 12000}
           - {profile: idle, seed: 47, frames: 12000}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Install and verify system dependencies (fail fast)
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
+          ffmpeg -version
+          ffprobe -version
+          mkdir -p evidence
+          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
+          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4 > evidence/encoder-preflight.json
+          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
+          ffmpeg -nostdin -v error -i /tmp/encoder-check.mp4 -vf "fps=2,scale=160:120:flags=neighbor,tile=2x1" -frames:v 1 /tmp/contact-test.png
+          test -s /tmp/contact-test.png
       - name: Pin game source and build exact NTSC cartridge
         run: |
           git diff --exit-code b3a15b576d10ad2a81614772f8782f0066157fa3 HEAD -- src tools Makefile tests
@@ -36,6 +54,7 @@ jobs:
           mkdir -p evidence
           sha256sum build/SHOPNDROP_NTSC.bin | tee evidence/rom.sha256
           test "$(wc -c < build/SHOPNDROP_NTSC.bin)" -eq 16384
+          echo "f6d8813d504577ed0442848abb0f340e0565476a9aeb425745f9bb048ebdec48  build/SHOPNDROP_NTSC.bin" | sha256sum --check --strict
       - name: Build pinned Stella and install capture dependencies
         run: |
           git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
@@ -44,7 +63,13 @@ jobs:
           make -C "$RUNNER_TEMP/stella/src/os/libretro" -j2 LTO=
           python3 -m venv "$RUNNER_TEMP/shop-venv"
           "$RUNNER_TEMP/shop-venv/bin/pip" install pillow
-          ffmpeg -version | head -n 1
+          set -Eeuo pipefail
+          "$RUNNER_TEMP/shop-venv/bin/python" -c 'import PIL, ctypes, subprocess, shutil; assert shutil.which("ffmpeg") and shutil.which("ffprobe")'
+          test -s "$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so"
+          "$RUNNER_TEMP/shop-venv/bin/python" tools/stella.py --core "$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so" --frames 300 --profile agent --video /tmp/stella-preflight.mp4 --replay /tmp/stella-preflight.bin > evidence/stella-preflight.json
+          ffmpeg -nostdin -v error -xerror -i /tmp/stella-preflight.mp4 -f null -
+          ffprobe -v error -show_streams -of json /tmp/stella-preflight.mp4 > evidence/stella-preflight-probe.json
+          test "$(wc -c < /tmp/stella-preflight.bin)" -eq 300
       - name: Play cartridge using controller only and record actual audio and video
         env:
           PROFILE: ${{ matrix.profile }}
@@ -90,10 +115,29 @@ jobs:
           export CORE="$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so"
           "$RUNNER_TEMP/shop-venv/bin/python" /tmp/shop-stress.py > evidence/gameplay.json
           cat evidence/gameplay.json
+          echo "f6d8813d504577ed0442848abb0f340e0565476a9aeb425745f9bb048ebdec48  build/SHOPNDROP_NTSC.bin" | sha256sum --check --strict
           ffprobe -v error -show_streams -show_format -of json evidence/gameplay.mp4 > evidence/video-probe.json
-          ffmpeg -v error -i evidence/gameplay.mp4 -f null -
+          ffmpeg -nostdin -v error -xerror -i evidence/gameplay.mp4 -f null -
           ffmpeg -v error -i evidence/gameplay.mp4 -vf "fps=1/10,scale=160:120:flags=neighbor,tile=6x6" -frames:v 1 evidence/contact-sheet.png
-          rm -f evidence/gameplay.mp4.video.mp4 evidence/gameplay.mp4.pcm
+          ffmpeg -nostdin -v error -i evidence/gameplay.mp4 -map 0:a:0 -f s16le evidence/decoded-audio.pcm
+          python3 - <<'PY'
+          import array, json, math
+          from pathlib import Path
+          p=Path("evidence")
+          raw=array.array("h"); raw.frombytes((p/"gameplay.mp4.pcm").read_bytes())
+          dec=array.array("h"); dec.frombytes((p/"decoded-audio.pcm").read_bytes())
+          assert len(raw)>0 and len(dec)>0
+          stats=lambda a: dict(samples=len(a),nonzero=sum(x!=0 for x in a),peak=max(map(abs,a)),rms=math.sqrt(sum(x*x for x in a)/len(a)))
+          report={"source":"Stella TIA PCM callback, no external soundtrack","raw":stats(raw),"decoded":stats(dec)}
+          (p/"audio-integrity.json").write_text(json.dumps(report,indent=2))
+          print("AUDIO INTEGRITY",json.dumps(report))
+          # Idle may legitimately be silent; only demand audible PCM where sound events occur.
+          j=json.loads((p/"gameplay.json").read_text())
+          if any(j["counts"].get(k,0) for k in ("pickup","cart_full","spill","partial_checkout","full_checkout","game_over")):
+              assert report["raw"]["peak"]>0 and report["decoded"]["peak"]>0
+          PY
+          sha256sum evidence/gameplay.mp4 evidence/controller.bin evidence/gameplay.mp4.pcm > evidence/media.sha256
+          rm -f evidence/gameplay.mp4.video.mp4 evidence/decoded-audio.pcm
           python3 - <<'PY'
           import json, os
           from pathlib import Path
