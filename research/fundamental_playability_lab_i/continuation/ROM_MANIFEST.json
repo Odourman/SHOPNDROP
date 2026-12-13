@@ -1,0 +1,42 @@
+[
+  {
+    "variant": "R5_joint_ai",
+    "bytes": 16384,
+    "sha256": "a77d739284614f1120287bb39c21564031005c81614563ddd1de19d44086c6ed",
+    "second_native_build_equal": true,
+    "standard_F6": true,
+    "mapper_contract": "four pages duplicated; different marker at $ffb0; F6 detection on Stella"
+  },
+  {
+    "variant": "R5b_rotating_stock",
+    "bytes": 16384,
+    "sha256": "5e9a64d5c2aa0c7d4949dd74acd06d66179bcd4d76a857e1fda954d7274ad9d2",
+    "second_native_build_equal": true,
+    "standard_F6": true,
+    "mapper_contract": "four pages duplicated; different marker at $ffb0; F6 detection on Stella"
+  },
+  {
+    "variant": "R6_directional_pose",
+    "bytes": 16384,
+    "sha256": "c2b2f22f05bace4de159b77d9e2c1dc07eac271614b79f552167bc0d0f342812",
+    "second_native_build_equal": true,
+    "standard_F6": true,
+    "mapper_contract": "four pages duplicated; different marker at $ffb0; F6 detection on Stella"
+  },
+  {
+    "variant": "R7_contiguous_score",
+    "bytes": 16384,
+    "sha256": "780f8365df529bb3b86362c34d4f2ebc96e87ede7f5d4b43d7a549c17ca2d45c",
+    "second_native_build_equal": true,
+    "standard_F6": true,
+    "mapper_contract": "four pages duplicated; different marker at $ffb0; F6 detection on Stella"
+  },
+  {
+    "variant": "R8_cart_only_burst",
+    "bytes": 16384,
+    "sha256": "a05f3d26521a518f7998123422b544b486aa904662faefbf6dcf849c4e95a786",
+    "second_native_build_equal": true,
+    "standard_F6": true,
+    "mapper_contract": "four pages duplicated; different marker at $ffb0; F6 detection on Stella"
+  }
+]

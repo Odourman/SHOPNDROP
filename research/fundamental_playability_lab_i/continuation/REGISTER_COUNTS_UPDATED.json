@@ -1,0 +1,16 @@
+{
+  "primary_rows": 117,
+  "solution_status": {
+    "HUMAN_TEST_REQUIRED": 50,
+    "PARTIAL_NATIVE_DEMONSTRATION": 45,
+    "ANALYTICAL_ONLY": 17,
+    "SOLUTION_NATIVE_DEMONSTRATED": 5
+  },
+  "changed_ids": [
+    40,
+    82,
+    96
+  ],
+  "human_test_required_flags": 74,
+  "scope": "0 UNSOLVED as primary classification does not mean solved; all three transferred to PARTIAL only, no product acceptance."
+}
