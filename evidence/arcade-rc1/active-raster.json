@@ -1,0 +1,12 @@
+{
+  "rom_sha256": "22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec",
+  "input_sha256": "35ea169e72a697f148b7c38f26efac3ea595f4dd3115a69e0849eca7ebbbee05",
+  "frame_samples": 3600,
+  "normal_scanlines": {
+    "262": 3600
+  },
+  "ram_samples": 180,
+  "active_ram_samples": 175,
+  "guard_errors": [],
+  "classification": "Gopher modified controller replay, FIRE mapped to RESET, no RAM writes; not cross-emulator exact tape equivalence"
+}

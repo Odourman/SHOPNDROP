@@ -1,0 +1,14 @@
+{
+  "rom_sha256": "22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec",
+  "input_sha256": "35ea169e72a697f148b7c38f26efac3ea595f4dd3115a69e0849eca7ebbbee05",
+  "counts": {
+    "active_observed": 17064,
+    "nonoverlap_samples": 55869,
+    "visible_nonoverlap": 55869,
+    "near_player_samples": 12387,
+    "crowded_frames": 12,
+    "crowded_four_visible": 12
+  },
+  "faults": [],
+  "classification": "natural controller tape, observer reads RAM before each frame, fixed color and ROI, conservative near-player exclusion"
+}
