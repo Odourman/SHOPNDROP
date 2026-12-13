@@ -3,7 +3,7 @@
 from collections import deque
 from pathlib import Path
 # 8x8, symmetrical maze with loops and junctions. # = shelf.
-MAP=['........','.##..##.','........','.#.##.#.','........','.##..##.','........','..#..#..']
+MAP=['........','.##..##.','........','.#.#.#.#','........','.##..##.','...#...#','#...#...']
 walk={y*8+x for y,r in enumerate(MAP) for x,c in enumerate(r) if c=='.'}
 spawn=[0,7,18,21,32,39,50,53]
 checkout=59
@@ -65,6 +65,14 @@ wallmask ds 1
 showplayer ds 1
 fx ds 1
 progress ds 1
+rivalRow ds 5
+rivalShape ds 5
+rivalReg ds 5
+cartRender ds 10
+RamEnd = *
+    IF RamEnd > $f8
+    ERR
+    ENDIF
     seg CODE
     org $0000
     rorg $f000
@@ -97,6 +105,70 @@ Frame
     lda #43
     sta $296
     jsr MakeHUD
+    lda #255
+    sta oldlo
+    lda moneylife
+    beq NoMoneyPrep
+    lda money
+    lsr
+    lsr
+    lsr
+    sta oldlo
+    lda money
+    and #7
+    tax
+    lda Bits,x
+    sta oldhi
+NoMoneyPrep
+    ldx #4
+PrepRivals
+    lda pos,x
+    lsr
+    lsr
+    lsr
+    sta rivalRow,x
+    lda pos,x
+    and #7
+    sta item
+    lsr
+    sta rivalReg,x
+    txa
+    asl
+    asl
+    asl
+    ora item
+    sta rivalShape,x
+    dex
+    bne PrepRivals
+    ldx #4
+PrepCart
+    lda mode
+    beq PrepNormalCart
+    lda blast
+    beq PrepEmptyCart
+    lsr
+    lsr
+    and #7
+    tay
+    lda BurstOffset,y
+    sta item
+    txa
+    clc
+    adc item
+    tay
+    lda BurstFrames,y
+    jmp PrepCartStore
+PrepEmptyCart
+    lda #0
+    beq PrepCartStore
+PrepNormalCart
+    lda Cart,x
+PrepCartStore
+    sta cartRender,x
+    lda #0
+    sta cartRender+5,x
+    dex
+    bpl PrepCart
     lda pos
     lsr
     lsr
@@ -151,136 +223,174 @@ WaitVB
     lda #0
     sta row
 Band
-    lda #$00
-    sta $09
     sta $02
-    ldx row
-    lda Walls,x
-    sta wallmask
-    sta mask
     lda #0
     sta $1b
     sta $1c
-    cpx playerrow
-    bne HidePlayer
-    lda #5
-HidePlayer
-    sta showplayer
-    lda #$ae
+    ldx row
+    lda WallLeft1,x
+    sta $0e
+    lda WallLeft2,x
+    sta $0f
+    lda #$8a
     sta $08
-    jsr DrawMask
-    ; Each actor owns a distinct raster strip, all five visible each frame.
-    ldx #0
-Actor
+    lda #0
+    sta hud
+    sta hud+1
+    sta hud+2
+    sta hud+3
+    sta hud+4
+    sta hud+5
+    sta hud+6
+    sta hud+7
+    sta $02
+    sta hud+8
+    sta hud+9
+    sta hud+10
+    sta hud+11
+    sta hud+12
+    sta hud+13
+    sta hud+14
+    sta hud+15
+    sta hud+16
+    sta hud+17
+    sta hud+18
+    sta hud+19
+    lda #5
+    cpx playerrow
+    bne SpriteOffset
+    lda #0
+SpriteOffset
+    sta showplayer
+    ldx #1
+ComposeRival
     sta $02
     stx who
-    lda showplayer
-    beq NoPlayerDraw
-    lda Human,x
-    sta $1b
-    lda mode
-    beq NormalCart
-    lda blast
-    beq ClearCart
-    and #7
-    tay
-    lda Burst,y
-    bne SetCart
-ClearCart
-    lda #0
-    beq SetCart
-NormalCart
-    lda Cart,x
-SetCart
-    sta $1c
-    sta $02
-NoPlayerDraw
-    ldx who
-    lda pos,x
-    lsr
-    lsr
-    lsr
+    lda rivalRow,x
     cmp row
-    bne NoActor
-    cpx #0
-    beq NoActor
-    lda pos,x
-    and #7
-    tay
-    lda Bits,y
-    sta mask
-    lda Colors,x
-    bne ActorColor
-NoActor
-    lda wallmask
-    sta mask
-    lda #$ae
-ActorColor
-    sta $08
-    jsr DrawMask
-    jsr DrawMask
+    bne RivalAbsent
+    ldy rivalReg,x
+    lda rivalShape,x
+    tax
+    lda Glyph0,x
+    ora hud,y
+    sta hud,y
+    lda Glyph1,x
+    ora hud+4,y
+    sta hud+4,y
+    sta $02
+    lda Glyph2,x
+    ora hud+8,y
+    sta hud+8,y
+    lda Glyph3,x
+    ora hud+12,y
+    sta hud+12,y
+    lda Glyph4,x
+    ora hud+16,y
+    sta hud+16,y
+    jmp RivalNext
+RivalAbsent
+    sta $02
+RivalNext
     ldx who
     inx
     cpx #5
-    bne Actor
-    sta $02
-    ldx row
-    lda stock,x
-    sta mask
-    cpx #7
-    bne NormalStock
-    ora #8
-    sta mask
-    lda #$0e
-    bne StockColor
-NormalStock
-    lda mask
-    bne HasStock
-    lda wallmask
-    sta mask
-    lda #$ae
-    bne StockColor
-HasStock
-    lda #$2e
-StockColor
+    bne ComposeRival
+    ; All four silhouettes share the same logical tile-center Y.
+    lda #$3e
     sta $08
-    jsr DrawMask
-    sta $02
-    lda wallmask
-    sta mask
-    lda moneylife
-    beq NoMoney
-    lda money
-    lsr
-    lsr
-    lsr
-    cmp row
-    bne NoMoney
-    lda money
-    and #7
-    tay
-    lda Bits,y
-    sta mask
-    lda #$ce
-    bne MoneyColor
-NoMoney
-    lda #$ae
-MoneyColor
-    sta $08
-    jsr DrawMask
+    ldy showplayer
+    ldx #0
+    jsr DrawGlyph
+    iny
+    ldx #4
+    jsr DrawGlyph
+    jsr DrawGlyph
+    iny
+    ldx #8
+    jsr DrawGlyph
+    jsr DrawGlyph
+    iny
+    ldx #12
+    jsr DrawGlyph
+    jsr DrawGlyph
+    iny
+    ldx #16
+    jsr DrawGlyph
+    ; stock and checkout occupy a distinct lower stripe.
     sta $02
     lda #0
     sta $1b
     sta $1c
+    ldx row
+    lda WallLeft1,x
+    sta $0e
+    lda WallLeft2,x
+    sta $0f
+    lda #$8a
+    sta $08
+    lda stock,x
+    sta mask
+    cpx #7
+    bne StockColor
+    lda #8
+    sta mask
+    lda #$0e
+    bne DrawStock
+StockColor
+    lda #$2e
+DrawStock
+    sta color
+    jsr DrawMask
+    sta $02
+    ldx row
+    lda WallLeft1,x
+    sta $0e
+    lda WallLeft2,x
+    sta $0f
+    lda #$8a
+    sta $08
+    lda #0
+    sta mask
+    cpx oldlo
+    bne MoneyColor
+    lda oldhi
+    sta mask
+MoneyColor
+    lda #$ce
+    sta color
+    jsr DrawMask
     inc row
     lda row
     cmp #8
     beq VisibleEnd
     jmp Band
+DrawGlyph
+    sta $02
+    lda hud,x
+    sta $0e
+    lda hud+1,x
+    sta $0f
+    lda Human,y
+    sta $1b
+    lda cartRender,y
+    sta $1c
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    lda hud+2,x
+    sta $0e
+    lda hud+3,x
+    sta $0f
+    rts
+
 VisibleEnd
     lda #2
     sta $01
-    lda #34
+    lda #33
     sta $296
     jsr Logic
 WaitOS
@@ -292,12 +402,12 @@ WaitOS
 DrawMask
     ldx mask
     sta $02
+    lda color
+    sta $08
     lda L1,x
     sta $0e
     lda L2,x
     sta $0f
-    nop
-    nop
     nop
     nop
     nop
@@ -523,6 +633,54 @@ Target
     ldx who
     ldy pos,x
     lda (ptr),y
+    sta oldlo
+    jsr RivalBlocked
+    bcc CommitRival
+    ; Try legal alternate neighbors, rotating direction order by rival ID.
+    lda who
+    and #3
+    sta direction
+    lda #4
+    sta oldhi
+TryAlternate
+    ldy direction
+    ldx who
+    lda pos,x
+    tax
+    cpy #0
+    bne TryDown
+    lda AdjU,x
+    jmp AlternateCandidate
+TryDown
+    cpy #1
+    bne TryLeft
+    lda AdjD,x
+    jmp AlternateCandidate
+TryLeft
+    cpy #2
+    bne TryRight
+    lda AdjL,x
+    jmp AlternateCandidate
+TryRight
+    lda AdjR,x
+AlternateCandidate
+    ldx who
+    cmp pos,x
+    beq NextAlternate
+    sta oldlo
+    jsr RivalBlocked
+    bcc CommitRival
+NextAlternate
+    inc direction
+    lda direction
+    and #3
+    sta direction
+    dec oldhi
+    bne TryAlternate
+    jmp Collide
+CommitRival
+    ldx who
+    lda oldlo
     sta pos,x
 Collide
     lda grace
@@ -657,6 +815,24 @@ ActorsDone
     lda #1
     sta delta+1
     jsr Apply
+    jmp MakeStock
+RivalBlocked
+    ldx #4
+BlockedLoop
+    cpx who
+    beq BlockedNext
+    lda pos,x
+    cmp oldlo
+    beq BlockedYes
+BlockedNext
+    dex
+    bne BlockedLoop
+    clc
+    rts
+BlockedYes
+    sec
+    rts
+
 MakeStock
     lda #0
     ldx #7
@@ -814,6 +990,7 @@ NotBanner
     ldx bestsign
 ScoreHUD
     lda #10
+    cpx #0
     beq Plus
     lda #11
 Plus
@@ -926,14 +1103,9 @@ HUDColor
     ldx #16
     jsr HudRaster
     jsr HudRaster
-    ldx #3
-HUDPad
-    sta $02
     lda #0
     sta $0e
     sta $0f
-    dex
-    bne HUDPad
     rts
 HudRaster
     sta $02
@@ -959,41 +1131,71 @@ HudRaster
     sta $0f
     rts
 '''
+# Split the actual engine over two standard F6 banks. Identical reset and
+# return gates at matching addresses are mandatory across all four banks.
+header,code=A.split('    seg CODE\n    org $0000\n    rorg $f000\n',1)
+boot,rest=code.split('\nFrame\n',1)
+render,rest=rest.split('\nNewGame\n',1)
+logic,hud=rest.split('\nMakeHUD\n',1)
+boot=boot.replace('    jsr NewGame','    jsr NewGame\n    jmp $ffd6')
+render=render.replace('    jsr Logic','    jsr $ffc0')
+A=header+'    seg LogicBank\n    org $0000\n    rorg $f000\n'+boot+'\nLogicEntry\n    jsr Logic\n    jmp $ffd2\nNewGame\n'+logic+'\n'
+# Game logic tables.
+for name,i in zip(['AdjU','AdjD','AdjL','AdjR'],range(4)):A+=table(name,[neighbors(p)[i] if p in walk else p for p in range(64)])
+for i,t in enumerate(spawn+[checkout]):A+=table('Route'+str(i),route(t))
+for part in ['Lo','Hi']:A+='Route'+part+'\n    .byte '+','.join(('<' if part=='Lo' else '>')+'Route'+str(i) for i in range(9))+'\n'
+for name,values in [('MoneySpawn',[1,6,16,23,33,38,48,54]),('LogicBits',[1<<i for i in range(8)]),('Spawn',spawn),('StartPos',[57,0,7,32,39]),('Caps',[4,1,2,3,4]),('Prices',[0x40,0x80,0,0x50,0,0x40,0x60,0x80]),('PriceHi',[0,0,1,1,2,2,1,1])]:A+=table(name,values)
+A=A.replace('lda Bits,y','lda LogicBits,y')
+A+='LogicEnd = *\n    IF LogicEnd > $ffb0\n    ERR\n    ENDIF\n'
+# All gates are at the same physical offsets in all four banks.
+def gate(bank):
+    p=bank*4096
+    return f"""    org ${p+0xfb0:04x}
+    rorg $ffb0
+    bit $fff6
+    jmp Start
+    org ${p+0xfc0:04x}
+    rorg $ffc0
+    bit $fff6
+    jmp LogicEntry
+    org ${p+0xfd2:04x}
+    rorg $ffd2
+    bit $fff8
+    rts
+    org ${p+0xfd6:04x}
+    rorg $ffd6
+    bit $fff8
+    jmp Frame
+    org ${p+0xffc:04x}
+    rorg $fffc
+    .word $ffb0,$ffb0
+"""
+A+=gate(0)+gate(1)
+A+='    seg VideoBank\n    org $2000\n    rorg $f000\nFrame\n'+render+'\nMakeHUD\n'+hud+'\n'
 # HUD row pointers are indexed by byte offset 0,4,...,16.
-font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','72727','74757','25755','57555','74747','75557','55552','65765','00000','65756','74744']
-# 3-bit glyphs are padded by one zero bit.
+font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','76737','74757','25755','57555','74747','75557','55552','65765','00000','65756','74744']
 for row in range(5): A+=table('Font'+str(row),[int(g[row])*2 for g in font])
 A+='FontLo\n    .byte '+','.join('<Font'+str(i//4) for i in range(20))+'\nFontHi\n    .byte '+','.join('>Font'+str(i//4) for i in range(20))+'\n'
-A+=table('MoneySpawn',[1,6,16,23,33,38,48,55])
 A+=table('Banner',[13,14,15,16,17,18,16,19])
+A+=table('BurstOffset',[i*5 for i in range(8)])
+A+=table('BurstFrames',[0,0,0,0,0,0,0x81,0,0x24,0,0x81,0x24,0x42,0x18,0x81,0x81,0x42,0x24,0x42,0x81,0x24,0x5a,0xff,0x5a,0x24,0x18,0x7e,0xff,0x7e,0x18,0x18,0x3c,0x7e,0x3c,0x18,0,0x42,0x7e,0x3c,0x24])
 A+=table('Reverse',[int(f'{i:08b}'[::-1],2) for i in range(256)])
 for name,shift,reverse in [('L1',0,False),('L2',2,True),('R1',4,False),('R2',6,True)]:
     A+='    align 256\n'
     A+=table(name,[((6 if reverse else 0x60) if n&(1<<shift) else 0)|((0x60 if reverse else 6) if n&(1<<(shift+1)) else 0) for n in range(256)])
+# 4-bit glyph in each tile. PF1 shifts normal, PF2 reverses bit order.
+def nibble_pattern(value,col):
+    reverse=(col//2)%2
+    if reverse:value=int(f'{value:04b}'[::-1],2)
+    shift=4 if ((col%2)==0) != bool(reverse) else 0
+    return value<<shift
+patterns=[[0]*5,[4,4,14,6,10],[2,2,7,3,5],[6,4,14,6,10],[2,6,7,3,5]]
+for glyph in range(5):
+    A+=table('Glyph'+str(glyph),[nibble_pattern(patterns[actor][glyph],col) for actor in range(5) for col in range(8)])
+A+=table('WallLeft1',[sum(nibble_pattern(15,col) for col in (0,1) if r[col]=='#') for r in MAP])
+A+=table('WallLeft2',[sum(nibble_pattern(15,col) for col in (2,3) if r[col]=='#') for r in MAP])
 A+=table('Walls',[sum(1<<x for x,c in enumerate(r) if c=='#') for r in MAP])
-for name,i in zip(['AdjU','AdjD','AdjL','AdjR'],range(4)):A+=table(name,[neighbors(p)[i] if p in walk else p for p in range(64)])
-for i,t in enumerate(spawn+[checkout]):A+=table('Route'+str(i),route(t))
-for part in ['Lo','Hi']:A+='Route'+part+'\n    .byte '+','.join(('<' if part=='Lo' else '>')+'Route'+str(i) for i in range(9))+'\n'
-for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('Human',[0x18,0x3c,0x18,0x3c,0x24]),('Cart',[0,0x42,0x7e,0x3c,0x24]),('Burst',[0x81,0x24,0x5a,0xff,0x3c,0x66,0x18,0x42]),('Bits',[1<<i for i in range(8)]),('Spawn',spawn),('StartPos',[56,0,7,32,39]),('Caps',[4,1,2,3,4]),('Colors',[14,70,134,198,54]),('Prices',[0x40,0x80,0,0x50,0,0x40,0x60,0x80]),('PriceHi',[0,0,1,1,2,2,1,1])]:A+=table(name,values)
-A+='''CodeEnd = *
-    IF CodeEnd > $ffb0
-    ERR
-    ENDIF
-    org $0ff0
-    rorg $fff0
-ResetGate
-    bit $fff6
-    jmp Start
-    org $0ffc
-    rorg $fffc
-    .word ResetGate,ResetGate
-'''
-for bank in range(1,4):A+=f'''    org ${bank*4096+0xff0:04x}
-    rorg $fff0
-    bit $fff6
-    jmp $f000
-    org ${bank*4096+0xffc:04x}
-    rorg $fffc
-    .word $fff0,$fff0
-'''
+for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('Human',[0x18,0x18,0x3c,0x18,0x24,0,0,0,0,0]),('Cart',[0,0x42,0x7e,0x3c,0x24]),('Bits',[1<<i for i in range(8)]),('Colors',[14,70,134,198,54])]:A+=table(name,values)
+A+='VideoEnd = *\n    IF VideoEnd > $ffb0\n    ERR\n    ENDIF\n'
+A+=gate(2)+gate(3)
 Path('maze.asm').write_text(A)

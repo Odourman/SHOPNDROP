@@ -1,0 +1,13 @@
+{
+  "human_roi_changed_pixels": 0,
+  "cart_roi_changed_pixels": 936,
+  "plus_lit_pixels": 720,
+  "minus_lit_pixels": 432,
+  "four_rival_cell_orange_pixels": [
+    1080,
+    1080,
+    1152,
+    1248
+  ],
+  "source": "Stella screenshot from frozen diagnostic variants, same renderer; not exact production ROM pixel fixtures"
+}

@@ -1,0 +1,433 @@
+[
+  {
+    "test": "partial_checkout",
+    "result": "PASS",
+    "score": -40,
+    "lives": 3,
+    "positions": [
+      59,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "full_checkout",
+    "result": "PASS",
+    "score": -370,
+    "lives": 3,
+    "positions": [
+      59,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "rival_checkout",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      57,
+      59,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "shared_stock",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      0,
+      0,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "empty_hit",
+    "result": "PASS",
+    "score": -150,
+    "lives": 2,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "loaded_hit",
+    "result": "PASS",
+    "score": -150,
+    "lives": 2,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "grace",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "last_life",
+    "result": "PASS",
+    "score": -150,
+    "lives": 0,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "money_negative_to_positive",
+    "result": "PASS",
+    "score": 60,
+    "lives": 3,
+    "positions": [
+      1,
+      2,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "money_negative_stays_negative",
+    "result": "PASS",
+    "score": -400,
+    "lives": 3,
+    "positions": [
+      1,
+      2,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "purchase_positive_to_negative",
+    "result": "PASS",
+    "score": -20,
+    "lives": 3,
+    "positions": [
+      59,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "positive_saturation",
+    "result": "PASS",
+    "score": 9999,
+    "lives": 3,
+    "positions": [
+      1,
+      2,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "negative_saturation",
+    "result": "PASS",
+    "score": -9999,
+    "lives": 3,
+    "positions": [
+      59,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "exact_zero",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      1,
+      2,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "record_keep_negative",
+    "result": "PASS",
+    "score": -150,
+    "lives": 0,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "record_replace_negative",
+    "result": "PASS",
+    "score": -250,
+    "lives": 0,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "record_negative_beats_positive",
+    "result": "PASS",
+    "score": -50,
+    "lives": 0,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "record_positive_lower_better",
+    "result": "PASS",
+    "score": 50,
+    "lives": 0,
+    "positions": [
+      1,
+      1,
+      6,
+      16,
+      23
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "rival_blocked_alternative",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      57,
+      24,
+      8,
+      32,
+      39
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ]
+  },
+  {
+    "test": "crowded_same_y_money_stock",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      22,
+      16,
+      17,
+      19,
+      20
+    ],
+    "cargo": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "move_during_grace",
+    "result": "PASS",
+    "score": 0,
+    "lives": 3,
+    "positions": [
+      58,
+      16,
+      18,
+      19,
+      20
+    ],
+    "cargo": [
+      0,
+      0,
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "test": "controller_right",
+    "result": "PASS",
+    "positions": [
+      58,
+      0,
+      15,
+      40,
+      38
+    ]
+  }
+]

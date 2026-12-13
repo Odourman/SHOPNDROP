@@ -1,3 +1,21 @@
-# Maze checkpoint 01 (developer experiment)
+# SHOP 'N DROP! — ROM DEVELOPMENT II, checkpoint 02
 
-Authority: issue #1. Build from `maze/` with `python3 maze.py && dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym`. Repeated native assembly byte-identical; 16,384-byte NTSC F6 layout; executable engine resides in bank 0, other banks hold reset gates. SHA-256 `f084d67f812c1831a22bff6458ad51d8a75278249c41eeb6301fdcaf04c64b9b`. Run `GOPHER2600=/path/to/gopher2600 python3 test_rom.py`. Four independent routing states, eight stock items, automatic checkout, player cap four, rival caps 1/2/3/4, score ±9999, three lives, visible grace, cart-only effect. Collision takes precedence; player movement into occupied tile tested before rival movement. Gopher2600 directed results 13 RAM-fixture cases and one direction-input case. Nominal TV FRAME total 262 on observed normal frames. Development experiment: PF rival stripes and wall gaps visually inadequate, HUD needs polish; true worst-scene pixel tests, longer raster/stress, full video/audio, and independent verification pending. No main integration or release. Drive checkpoint: https://drive.google.com/drive/folders/13EBfLYBOi5MTD0h3WKFruavySIyOaGKp
+Developer checkpoint, not a released or independently verified production candidate. Authority: https://github.com/Odourman/SHOPNDROP/issues/1
+
+Build inside this directory using the approved common ATARI2600 TOOLCHAIN:
+
+```
+python3 maze.py
+dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
+sha256sum maze.bin
+python3 test_rom.py
+python3 stress_rom.py 600
+```
+
+Set `GOPHER2600` to the approved executable if not on PATH. The test scripts generate logs in the working directory. Expected ROM size 16384, SHA256 `bd3c6a2a8ad52303bb4ca49ab2f6c7b0ad61dca75d2ff4faac01abae8ee3c29d`. `stella_maze.py` requires the existing repository's `tools/stella.py`, the pinned Stella libretro core and audio patch, Pillow and FFmpeg. `maze-ci.yml` is the proposed/installed CI campaign definition, not an observed passing run.
+
+## Gameplay decisions
+8x8 tile maze (48 walkable cells), joystick moves at discrete intervals. Eight distinct price slots share a single owner table. Player capacity 4, rivals 1/2/3/4. Automatic checkout at tile 59, without requiring Fire. Full or partial checkout valid. Purchases lower signed score, cash pickup raises it by 100. BCD range -9999 to +9999; zero canonicalized. More negative is better; best session record is retained across new games. Three lives, 60-frame grace after a collision, cargo respawns immediately and score is preserved. No round timer. Rival speed increases after eight player purchases. Rival pathfinding uses ROM BFS tables with a blocked-route alternative. Four rival glyphs composed simultaneously in playfield, with separate human P0 and cart P1. Final blast modifies cart, not human. Game Over/record and reset/restart logic are implemented; ordinary Fire input and full animation/audio still need end-to-end testing.
+
+## Known limitations
+Rivals are coarse same-color PF glyphs and HUD remains basic; not graphical release quality. Color ghost lines, tile-step movement, no full title polish. No 1M active-frame result, no authentic 5-minute audio/video result, no full timer/stack trace or independent validation. No physical hardware test. CI campaign is a continuation artifact only, until its exact results are obtained. Reference production branch must not be changed.

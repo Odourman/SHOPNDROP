@@ -1,0 +1,53 @@
+[
+  {
+    "seed": 47,
+    "frame_samples": 600,
+    "normal_scanlines": {
+      "262": 599
+    },
+    "ram_samples": 20,
+    "invariant_faults": [],
+    "positions_per_actor": [
+      7,
+      9,
+      12,
+      10,
+      7
+    ],
+    "errors": []
+  },
+  {
+    "seed": 915,
+    "frame_samples": 600,
+    "normal_scanlines": {
+      "262": 599
+    },
+    "ram_samples": 20,
+    "invariant_faults": [],
+    "positions_per_actor": [
+      6,
+      9,
+      10,
+      9,
+      7
+    ],
+    "errors": []
+  },
+  {
+    "seed": 123,
+    "frame_samples": 600,
+    "normal_scanlines": {
+      "262": 599
+    },
+    "ram_samples": 20,
+    "invariant_faults": [],
+    "positions_per_actor": [
+      10,
+      10,
+      10,
+      14,
+      8
+    ],
+    "errors": []
+  }
+]
