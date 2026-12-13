@@ -1,0 +1,5 @@
+# R9 delivery
+
+G0_PARTIAL / INTEGRATED_NATIVE_FEASIBILITY_DEMONSTRATED / NO_PRODUCT_PROMOTION.
+
+[Complete 1617-payload evidence ZIP](https://drive.google.com/file/d/1iCo69rmoiPGbANL-wg51_XG_u-rG0-wK/view) (10549524 bytes, SHA256 730a0d29e98662521f1c507e32f9f32cffe304a1f89bbf98796f52b0c25a3479), [Drive folder](https://drive.google.com/drive/folders/1vt5sZDhbj2wj9xRRdcrU9G6WPY6XOPQT), [gameplay with authentic TIA sound](https://drive.google.com/file/d/1QnEn1dTCdJO5io027MvUwohnFOuEWNLn/view), [full-cart replay](https://drive.google.com/file/d/1xQ4BxMpLdiHOZB84yrfz4TKh4p2ckrkj/view). Complete source/listing and raw evidence in ZIP. The generator needs the exact R5b research ASM included in the archive; this branch is a research snapshot, not an independently runnable production repo. Drive metadata size and SHA256 matches all 19 uploaded objects. R9k ROM 451b597658e80f7c752d66775d79a17266cfc874be59292490171a68962f0b21. No release or G1–G7 authorization.

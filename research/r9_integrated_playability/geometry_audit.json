@@ -1,0 +1,8 @@
+{
+  "legal_even_points": 236,
+  "poses": 6,
+  "mask_geometry_cases": 1416,
+  "wall_overlap_cases": 0,
+  "bad_examples": [],
+  "note": "analytical static wall mask excluding stock/checkout/cash, all pose/ref combinations on graph anchors; does not establish human navigation"
+}

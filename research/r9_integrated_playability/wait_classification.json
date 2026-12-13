@@ -1,0 +1,128 @@
+{
+  "random": [
+    {
+      "categories": {
+        "moving": 1700,
+        "other_stationary": 667,
+        "inactive": 832
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 51,
+        "inactive": 375
+      }
+    },
+    {
+      "categories": {
+        "moving": 1944,
+        "other_stationary": 423,
+        "inactive": 832
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 50,
+        "inactive": 375
+      }
+    }
+  ],
+  "route": [
+    {
+      "categories": {
+        "moving": 805,
+        "other_stationary": 436,
+        "inactive": 558
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 51,
+        "inactive": 140
+      }
+    },
+    {
+      "categories": {
+        "moving": 1068,
+        "other_stationary": 173,
+        "inactive": 558
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 20,
+        "inactive": 140
+      }
+    }
+  ],
+  "park": [
+    {
+      "categories": {
+        "moving": 1374,
+        "other_stationary": 425
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 51
+      }
+    },
+    {
+      "categories": {
+        "moving": 1474,
+        "other_stationary": 325
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 50
+      }
+    }
+  ],
+  "directed": [
+    {
+      "categories": {
+        "moving": 204,
+        "other_stationary": 88,
+        "empty_no_stock": 253,
+        "at_parking_goal": 1
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 51,
+        "empty_no_stock": 250,
+        "at_parking_goal": 1
+      }
+    },
+    {
+      "categories": {
+        "moving": 296,
+        "other_stationary": 37,
+        "empty_no_stock": 212,
+        "at_parking_goal": 1
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 20,
+        "empty_no_stock": 196,
+        "at_parking_goal": 1
+      }
+    }
+  ],
+  "park_long": [
+    {
+      "categories": {
+        "moving": 2484,
+        "other_stationary": 715
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 51
+      }
+    },
+    {
+      "categories": {
+        "moving": 2656,
+        "other_stationary": 543
+      },
+      "max_consecutive": {
+        "moving": 20,
+        "other_stationary": 50
+      }
+    }
+  ]
+}

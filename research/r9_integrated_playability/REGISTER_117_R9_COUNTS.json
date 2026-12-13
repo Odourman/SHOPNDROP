@@ -1,0 +1,21 @@
+{
+  "rows": 117,
+  "previous_columns_unchanged": true,
+  "previous_status_counts": {
+    "HUMAN_TEST_REQUIRED": 50,
+    "PARTIAL_NATIVE_DEMONSTRATION": 45,
+    "ANALYTICAL_ONLY": 17,
+    "SOLUTION_NATIVE_DEMONSTRATED": 5
+  },
+  "r9_scope_counts": {
+    "R9_OPEN_OR_HUMAN_REQUIRED": 53,
+    "R9_INTEGRATED_BOUNDED_EVIDENCE": 64
+  },
+  "executed_queries": 36,
+  "queries_with_usable_source": 25,
+  "unique_individual_search_calls": false,
+  "original_csv_sha256": "cd1d0aa1503eee09e553186f9878d43a05c1db8199334692687580a996ae81d8",
+  "original_wording_crosschecked_github_authority": 117,
+  "human_tests": 0,
+  "physical_hardware_tests": 0
+}

@@ -1,0 +1,37 @@
+﻿query_id,query_executed,usable_source_url,result_scope
+R9Q1,site:alienbill.com Atari 2600 playfield kernel asymmetric PF HMOVE sprite reflection,https://alienbill.com/2600/cookbook/playfield.html,asymmetrical PF
+R9Q2,site:8bitworkshop.com Atari 2600 playfield asymmetric kernel cycle timing,https://8bitworkshop.com/docs/posts/2025/versatile-playfield-kernel.html,76-cycle sprite/PF budget
+R9Q3,site:atariage.com Stella programmer guide RIOT timer HMOVE playfield,https://www.atariage.com/2600/programming/2600_101/docs/stella.html,hardware and timer
+R9Q4,site:ijcai.org cooperative pathfinding joint states simultaneous actions,https://ijcai.org/proceedings/2011/118,cooperative search; no import of their algorithm
+R9Q5,site:box2d.org continuous collision detection time of impact,,no useful distinct hit in first batch; Q26 requery
+R9Q6,site:developer.mozilla.org 2D collision detection pixel perfect,https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection,hitboxes vs mask contact
+R9Q7,site:learn.microsoft.com xbox accessibility guidelines contrast object visibility UI,https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102,contrast and visual visibility
+R9Q8,site:learn.microsoft.com xbox accessibility guidelines additional channels visual audio cues,https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103,multichannel cue principle
+R9Q9,site:gameaccessibilityguidelines.com clear language tutorial interactive elements,,no distinct usable returned result; reuse XAG and prior W09/W10
+R9Q10,site:randomterrain.com Atari 2600 pressure cooker manual score ingredients,,no distinct usable returned result; Q18 requery
+R9Q11,site:atariage.com pressure cooker manual shopping cashier atari,,no distinct usable returned result; Q18 requery
+R9Q12,site:randomterrain.com Atari 2600 6502 page crossing cycle timing,https://www.randomterrain.com/atari-2600-memories-tutorial-andrew-davie-22.html,page-cross branch cost; own R9e bug
+R9Q13,site:learn.microsoft.com xbox accessibility guideline 109 object clarity silhouettes,https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/109,objective clarity; not silhouette proof
+R9Q14,site:learn.microsoft.com xbox accessibility guideline 101 text display HUD,https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/101,text legibility and HUD
+R9Q15,site:learn.microsoft.com xbox accessibility guideline 108 game difficulty,https://learn.microsoft.com/en-us/gaming/accessibility/xbox-accessibility-guidelines/108,difficulty options; not mandated new canon
+R9Q16,site:gameaccessibilityguidelines.com tutorial clear objective interactive objects colour,,no distinct usable result in batch; use Q13 and previous W10
+R9Q17,site:box2d.org documentation time of impact tunnel collision,,no distinct usable result in batch; Q26 requery
+R9Q18,Atari 2600 Pressure Cooker game manual checkout ingredients scoring,https://atariage.com/manual_html_page.php?SoftwareID=1222,historical clear item/task scoring; analogy only
+R9Q19,site:atariage.com Atari 2600 Pac-Man manual maze directions,https://atariage.com/manual_html_page.php?SoftwareLabelID=342,maze joystick contract; no native ROM copied
+R9Q20,game usability playtesting think aloud first time player observation Nielsen Norman,https://academic.oup.com/book/26677/chapter-abstract/195457270,game think-aloud method abstract
+R9Q21,"site:gameaccessibilityguidelines.com ""Ensure"" colour gameplay information",,no useful distinct result; reuse Q7 Q8
+R9Q22,"site:gameaccessibilityguidelines.com ""tutorial"" interactive",,no useful distinct result; reuse Q13
+R9Q23,site:alienbill.com/2600/cookbook sprite animation reflection graphics pointer,https://alienbill.com/2600/cookbook/grafptr.html,preparing indirect art pointer
+R9Q24,site:randomterrain.com Atari 2600 sound AUDC AUDF AUDV,https://www.randomterrain.com/atari-2600-lets-make-a-game-spiceware-13.html,TIA event tones
+R9Q25,site:nngroup.com usability testing first time users task observation think aloud,https://www.nngroup.com/articles/usability-testing-101/,observe representative human tasks
+R9Q26,site:box2d.org time of impact tunneling collision,https://box2d.org/documentation/md_collision.html,continuous collision prevents tunneling; independent R9 mask math
+R9Q27,site:atariage.com Atari 2600 Lock N Chase manual money maze,https://atariage.com/manual_html_page.php?SoftwareID=1118,"historical maze/collectible design, manual search hit only"
+R9Q28,site:atariage.com Atari 2600 Seaquest manual divers surface,https://atariage.com/manual_html_page.php?SoftwareID=1270,"capacity/return tradeoff example, do not copy forced full rule"
+R9Q29,pixel art small sprite silhouette readability character animation negative space game art,https://www.wayline.io/learn/pixel-art/4,"strong outline at small sizes, practitioner guidance"
+R9Q30,wayfinding environmental landmarks visibility paths dead ends maze navigation game design,https://rationale.csail.mit.edu/pubs/mfoltz/mfoltz-thesis/node8.html,"continuous paths, landmarks at decision points"
+R9Q31,game interface negative score loss avoid collectible penalty sign feedback,,no directly applicable study surfaced; own live score and XAG objective/cue principles
+R9Q32,game user interface numeric inventory capacity readability icon count design,https://unity.com/blog/video-game-ui-ux-basics,familiar symbols/contrast; no specific capacity threshold
+R9Q33,video games risk reward player choice resource collection banking partial delivery,,no directly applicable empirical result; Q28 analogy and native tapes
+R9Q34,game animation anticipation readability direction movement silhouette,https://www.gamedeveloper.com/game-platforms/12-principles-for-game-animation,anticipation and pose; qualitative practitioner source
+R9Q35,game design tutorial clear goal interactive learn by doing usability,,no directly applicable result; Q13 Q25
+R9Q36,game audio event feedback player action auditory cues game user research,https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0361519,systematic review audio/experience; not evidence for constant sound or R9

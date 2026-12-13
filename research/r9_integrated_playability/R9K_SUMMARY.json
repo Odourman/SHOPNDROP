@@ -1,0 +1,435 @@
+{
+  "rom_sha256": "451b597658e80f7c752d66775d79a17266cfc874be59292490171a68962f0b21",
+  "callbacks": 10547,
+  "active_transitions": 9161,
+  "counts": {
+    "images": 10542,
+    "active_images": 9161,
+    "absent_r1": 0,
+    "absent_r2": 0,
+    "actor_exact": 10542,
+    "active_actor_exact": 9161,
+    "actor0_exact": 10542,
+    "actor1_exact": 10542,
+    "actor2_exact": 10542,
+    "pf_full_exact": 1381,
+    "pf_exact_except_hmove": 10542,
+    "hud_exact": 10542,
+    "timer_fault_frames": 0,
+    "inventory_errors": 0,
+    "separation_errors": 0,
+    "player_off_graph": 0,
+    "rival_teleports": 0,
+    "player_teleports": 0,
+    "contact_expected": 29,
+    "contact_actual": 29,
+    "contact_mismatch": 0,
+    "protected_overlap": 392,
+    "contested_counter_increment": 6,
+    "paid_score_changed_on_loss": 0,
+    "nonempty_drop": 4,
+    "drop_failed": 0,
+    "money_events": 6,
+    "money_score_mismatch": 0,
+    "player_score_mismatch": 0,
+    "fatal_images": 1381,
+    "fatal_person_missing_pixels": 0,
+    "fatal_mask_exact": 1381,
+    "restart": 9
+  },
+  "observed_score_values": [
+    -7,
+    -5,
+    -2,
+    0,
+    5
+  ],
+  "pose_samples": {
+    "0": 2088,
+    "3": 442,
+    "1": 6061,
+    "2": 575
+  },
+  "profiles": {
+    "directed": {
+      "callbacks": 547,
+      "active_transitions": 546,
+      "payments": [
+        {
+          "1": 1
+        },
+        {
+          "1": 1
+        },
+        {
+          "4": 1
+        }
+      ],
+      "stationary_max": [
+        251,
+        197
+      ],
+      "stationary_p95": [
+        140.99999999999986,
+        64.25
+      ],
+      "move_fraction": [
+        0.37362637362637363,
+        0.5421245421245421
+      ],
+      "min_timer_ticks": 4,
+      "min_visible": [
+        86,
+        28
+      ],
+      "acquisitions": [
+        {
+          "0": 1
+        },
+        {
+          "1": 1
+        },
+        {
+          "3": 1,
+          "2": 1,
+          "0": 1,
+          "1": 1
+        }
+      ],
+      "max_payment_gap": [
+        0,
+        0
+      ],
+      "visited": [
+        [
+          0,
+          1,
+          4,
+          7,
+          8,
+          12
+        ],
+        [
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          13
+        ]
+      ]
+    },
+    "park": {
+      "callbacks": 1800,
+      "active_transitions": 1799,
+      "payments": [
+        {
+          "1": 6
+        },
+        {
+          "2": 5
+        },
+        {}
+      ],
+      "stationary_max": [
+        51,
+        50
+      ],
+      "stationary_p95": [
+        47.0,
+        20.399999999999977
+      ],
+      "move_fraction": [
+        0.763757643135075,
+        0.8193440800444691
+      ],
+      "min_timer_ticks": 12,
+      "min_visible": [
+        86,
+        86
+      ],
+      "acquisitions": [
+        {
+          "0": 1,
+          "3": 3,
+          "1": 2
+        },
+        {
+          "1": 3,
+          "2": 6,
+          "0": 3
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        376,
+        473
+      ],
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          13
+        ]
+      ]
+    },
+    "park_long": {
+      "callbacks": 3200,
+      "active_transitions": 3199,
+      "payments": [
+        {
+          "1": 11
+        },
+        {
+          "2": 10
+        },
+        {}
+      ],
+      "stationary_max": [
+        51,
+        50
+      ],
+      "stationary_p95": [
+        47.0,
+        20.0
+      ],
+      "move_fraction": [
+        0.7764926539543607,
+        0.830259456080025
+      ],
+      "min_timer_ticks": 12,
+      "min_visible": [
+        86,
+        86
+      ],
+      "acquisitions": [
+        {
+          "0": 2,
+          "3": 5,
+          "1": 4
+        },
+        {
+          "1": 4,
+          "2": 10,
+          "0": 5,
+          "3": 3
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        376,
+        473
+      ],
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        [
+          0,
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ]
+      ]
+    },
+    "random": {
+      "callbacks": 3200,
+      "active_transitions": 2372,
+      "payments": [
+        {
+          "1": 5
+        },
+        {
+          "2": 4
+        },
+        {}
+      ],
+      "stationary_max": [
+        51,
+        50
+      ],
+      "stationary_p95": [
+        51.0,
+        20.0
+      ],
+      "move_fraction": [
+        0.7188026981450253,
+        0.8216694772344013
+      ],
+      "min_timer_ticks": 2,
+      "min_visible": [
+        28,
+        28
+      ],
+      "acquisitions": [
+        {
+          "0": 6,
+          "3": 3
+        },
+        {
+          "1": 8,
+          "2": 5
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        945,
+        1060
+      ],
+      "visited": [
+        [
+          0,
+          1,
+          4,
+          7,
+          8,
+          10,
+          11,
+          12
+        ],
+        [
+          1,
+          2,
+          4,
+          7,
+          8,
+          9,
+          10,
+          13
+        ]
+      ]
+    },
+    "route": {
+      "callbacks": 1800,
+      "active_transitions": 1245,
+      "payments": [
+        {
+          "1": 4
+        },
+        {},
+        {
+          "2": 5
+        }
+      ],
+      "stationary_max": [
+        51,
+        20
+      ],
+      "stationary_p95": [
+        51.0,
+        20.0
+      ],
+      "move_fraction": [
+        0.6497991967871486,
+        0.8610441767068273
+      ],
+      "min_timer_ticks": 6,
+      "min_visible": [
+        42,
+        42
+      ],
+      "acquisitions": [
+        {
+          "0": 5
+        },
+        {
+          "1": 5,
+          "2": 4
+        },
+        {
+          "2": 5,
+          "3": 5,
+          "0": 4
+        }
+      ],
+      "max_payment_gap": [
+        414,
+        0
+      ],
+      "visited": [
+        [
+          0,
+          1,
+          4,
+          7,
+          8,
+          12
+        ],
+        [
+          1,
+          2,
+          4,
+          7,
+          9,
+          10
+        ]
+      ]
+    }
+  },
+  "audio_diagnostic": {
+    "directed": {
+      "pcm_samples": 286104,
+      "low_variation_windows": 488,
+      "windows": 547,
+      "note": "equal partition diagnostic, not calibrated loudness or human listening"
+    },
+    "park": {
+      "pcm_samples": 942676,
+      "low_variation_windows": 1800,
+      "windows": 1800,
+      "note": "equal partition diagnostic, not calibrated loudness or human listening"
+    },
+    "park_long": {
+      "pcm_samples": 1676276,
+      "low_variation_windows": 3200,
+      "windows": 3200,
+      "note": "equal partition diagnostic, not calibrated loudness or human listening"
+    },
+    "random": {
+      "pcm_samples": 1676276,
+      "low_variation_windows": 2863,
+      "windows": 3200,
+      "note": "equal partition diagnostic, not calibrated loudness or human listening"
+    },
+    "route": {
+      "pcm_samples": 942676,
+      "low_variation_windows": 1314,
+      "windows": 1800,
+      "note": "equal partition diagnostic, not calibrated loudness or human listening"
+    }
+  },
+  "overlap_note": "park_long is extension of park; counted as separate execution, not independent scenario. 4 distinct tapes plus extended replay."
+}
