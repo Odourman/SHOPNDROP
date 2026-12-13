@@ -35,8 +35,21 @@ rivalPhaseBase ds 4
 rivalDest = rivalDestBase-1
 rivalPhase = rivalPhaseBase-1
 rivalFine = ptr
-; chars: low 3 bits selected rival ID, bits 6/7 free-stock flags.
+; Phase-local row codes reuse HUD and logic scratch; see RC3 research.
 hud ds 20
+rowCode0 = hud+4
+rowCode1 = hud+12
+rowCode2 = chars
+rowCode3 = ptr
+renderRow = moveX
+cashRow = oldtop
+cashMask = spriteY
+stockFlags = playerrow
+pfIndex1 = mask
+pfIndex2 = left
+pfIndex3 = idx
+pfIndex4 = right
+pfIndex5 = color
 chars ds 8
 idx ds 1
 rng ds 1
@@ -1111,6 +1124,10 @@ LogicEnd = *
     rorg $ffc6
     bit $fff7
     jmp HUDEntry
+    org $0fcc
+    rorg $ffcc
+    bit $fff9
+    jmp PrepareArenaEntry
     org $0fd2
     rorg $ffd2
     bit $fff8
@@ -1281,66 +1298,14 @@ FinalLabel
     rts
 
 FastHUD
-    ldx chars+0
-    lda Pair0L,x
+    lda chars+0
     sta hud+0
-    ldx chars+2
-    lda Pair0R,x
+    lda chars+2
     sta hud+1
-    ldx chars+4
-    lda Pair0L,x
+    lda chars+4
     sta hud+2
-    ldx chars+6
-    lda Pair0R,x
+    lda chars+6
     sta hud+3
-    ldx chars+0
-    lda Pair1L,x
-    sta hud+4
-    ldx chars+2
-    lda Pair1R,x
-    sta hud+5
-    ldx chars+4
-    lda Pair1L,x
-    sta hud+6
-    ldx chars+6
-    lda Pair1R,x
-    sta hud+7
-    ldx chars+0
-    lda Pair2L,x
-    sta hud+8
-    ldx chars+2
-    lda Pair2R,x
-    sta hud+9
-    ldx chars+4
-    lda Pair2L,x
-    sta hud+10
-    ldx chars+6
-    lda Pair2R,x
-    sta hud+11
-    ldx chars+0
-    lda Pair3L,x
-    sta hud+12
-    ldx chars+2
-    lda Pair3R,x
-    sta hud+13
-    ldx chars+4
-    lda Pair3L,x
-    sta hud+14
-    ldx chars+6
-    lda Pair3R,x
-    sta hud+15
-    ldx chars+0
-    lda Pair4L,x
-    sta hud+16
-    ldx chars+2
-    lda Pair4R,x
-    sta hud+17
-    ldx chars+4
-    lda Pair4L,x
-    sta hud+18
-    ldx chars+6
-    lda Pair4R,x
-    sta hud+19
     rts
 TitleText
     .byte 13,14,15,16,18,19,15,16
@@ -1379,21 +1344,49 @@ HUDColor
     sta $0d
     sta $1b
     sta $1c
+    lda mode
+    cmp #1
+    bne DirectScore
+    lda blast
+    bne DirectScore
+    lda clock
+    and #64
+    beq LabelRaster
+DirectScore
+    jsr DirectHud0
+    jsr DirectHud0
+    jsr DirectHud1
+    jsr DirectHud1
+    jsr DirectHud1
+    jsr DirectHud2
+    jsr DirectHud2
+    jsr DirectHud2
+    jsr DirectHud3
+    jsr DirectHud3
+    jsr DirectHud3
+    jsr DirectHud4
+    jsr DirectHud4
+    jmp HudClear
+LabelRaster
     ldx #0
     jsr HudRaster
     jsr HudRaster
     ldx #4
     jsr HudRaster
     jsr HudRaster
+    jsr HudRaster
     ldx #8
+    jsr HudRaster
     jsr HudRaster
     jsr HudRaster
     ldx #12
     jsr HudRaster
     jsr HudRaster
+    jsr HudRaster
     ldx #16
     jsr HudRaster
     jsr HudRaster
+HudClear
     lda #0
     sta $0e
     sta $0f
@@ -1466,6 +1459,116 @@ HudRaster
     sta $0f
     rts
 
+DirectHud0
+    sta $02
+    ldx hud+0
+    lda Pair0L,x
+    sta $0e
+    ldx hud+1
+    lda Pair0R,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    ldx hud+2
+    lda Pair0L,x
+    sta $0e
+    ldx hud+3
+    lda Pair0R,x
+    sta $0f
+    rts
+DirectHud1
+    sta $02
+    ldx hud+0
+    lda Pair1L,x
+    sta $0e
+    ldx hud+1
+    lda Pair1R,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    ldx hud+2
+    lda Pair1L,x
+    sta $0e
+    ldx hud+3
+    lda Pair1R,x
+    sta $0f
+    rts
+DirectHud2
+    sta $02
+    ldx hud+0
+    lda Pair2L,x
+    sta $0e
+    ldx hud+1
+    lda Pair2R,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    ldx hud+2
+    lda Pair2L,x
+    sta $0e
+    ldx hud+3
+    lda Pair2R,x
+    sta $0f
+    rts
+DirectHud3
+    sta $02
+    ldx hud+0
+    lda Pair3L,x
+    sta $0e
+    ldx hud+1
+    lda Pair3R,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    ldx hud+2
+    lda Pair3L,x
+    sta $0e
+    ldx hud+3
+    lda Pair3R,x
+    sta $0f
+    rts
+DirectHud4
+    sta $02
+    ldx hud+0
+    lda Pair4L,x
+    sta $0e
+    ldx hud+1
+    lda Pair4R,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    ldx hud+2
+    lda Pair4L,x
+    sta $0e
+    ldx hud+3
+    lda Pair4R,x
+    sta $0f
+    rts
     align 256
 Pair0L
     .byte 238,228,238,238,234,238,238,238,238,238,224,224,238,238,228,238
@@ -1678,6 +1781,10 @@ HUDEnd = *
     rorg $ffc6
     bit $fff7
     jmp HUDEntry
+    org $1fcc
+    rorg $ffcc
+    bit $fff9
+    jmp PrepareArenaEntry
     org $1fd2
     rorg $ffd2
     bit $fff8
@@ -1720,19 +1827,22 @@ Frame
     bne ArenaVBlank
     lda blast
     bne BlastVBlank
-    lda #41
+    lda #38
     bne SetVBlank
 BlastVBlank
-    lda #41
+    lda #38
     bne SetVBlank
 ArenaVBlank
-    lda #43
+    lda #38
     bne SetVBlank
 TitleVBlank
     lda #43
 SetVBlank
     sta $296
     lda #0
+    sta $0d
+    sta $0e
+    sta $0f
     sta $1b
     sta $1c
     jsr $ffc6
@@ -1747,272 +1857,8 @@ CheckResultScreen
     bne PrepareArena
     jmp WaitVB
 PrepareArena
-    lda #255
-    sta oldlo
-    lda moneylife
-    beq NoMoneyPrep
-    lda money
-    lsr
-    lsr
-    lsr
-    sta oldlo
-    lda money
-    and #7
-    tax
-    lda Bits,x
-    sta oldhi
-NoMoneyPrep
-    ; The HUD scratch has no live values during maze rendering.
-    lda #0
-    ldx #7
-ClearRivalMasks
-    sta rivalMasks,x
-    lda SlotRowBase,x
-    sta chars,x
-    lda #0
-    dex
-    bpl ClearRivalMasks
-    ; Stock flags only for even rows 0,2,4,6; row7 checkout is static.
-    ldx #6
-PrepStockFlags
-    lda owners,x
-    cmp #255
-    bne NoStockFirst
-    lda chars,x
-    ora #8
-    sta chars,x
-NoStockFirst
-    lda owners+1,x
-    cmp #255
-    bne NoStockSecond
-    lda chars,x
-    ora #16
-    sta chars,x
-NoStockSecond
-    dex
-    dex
-    bpl PrepStockFlags
-    lda #2
-    sta rivalFine
-    ldx #4
-PrepRivals
-    ; nearest contact tile is the mandatory PF fallback position.
-    lda rivalPhase,x
-    and #7
-    cmp #4
-    bcc PrepRivalOrigin
-    lda rivalDest,x
-    bne PrepRivalContact
-    beq PrepRivalContact
-PrepRivalOrigin
-    lda pos,x
-PrepRivalContact
-    sta oldtop
-    and #7
-    tay
-    lda Bits,y
-    sta item
-    lda oldtop
-    lsr
-    lsr
-    lsr
-    tay
-    lda rivalMasks,y
-    ora item
-    sta rivalMasks,y
-    lda chars,y
-    and #$f8
-    sta mask
-    txa
-    ora mask
-    sta chars,y
-    ; hardware detail X is interpolated at 2-clock resolution.
-    lda pos,x
-    and #7
-    tay
-    lda XPos,y
-    sta mask
-    lda rivalPhase,x
-    beq FineXDone
-    lda rivalDest,x
-    sec
-    sbc pos,x
-    cmp #1
-    beq FineRight
-    cmp #$ff
-    bne FineXDone
-    lda XPos,y
-    ldy rivalPhase,x
-    sta mask
-    lda XSteps,y
-    sta item
-    lda pos,x
-    and #7
-    cmp #4
-    bne FineLeftNormal
-    asl item
-FineLeftNormal
-    lda mask
-    sec
-    sbc item
-    sta mask
-    jmp FineXDone
-FineRight
-    ldy rivalPhase,x
-    lda XSteps,y
-    sta item
-    lda pos,x
-    and #7
-    cmp #3
-    bne FineRightNormal
-    asl item
-FineRightNormal
-    lda mask
-    clc
-    adc item
-    sta mask
-FineXDone
-    lda mask
-    lsr
-    tay
-    lda FinePosition,y
-    sta rivalFine,x
-    dex
-    beq PrepRivalsDone
-    jmp PrepRivals
-PrepRivalsDone
-    ; One double-width P0 contains independent human and cart nibbles.
-    ; P1 is available for vertically multiplexed rival detail.
-    lda #0
-    sta humanPtr
-    lda mode
-    cmp #1
-    bne ActivePlayerArt
-    ldx blast
-    lda #>PlayerBurstA
-    cpx #15
-    bcs SetPlayerArt
-    lda #>PlayerBurstB
-    bne SetPlayerArt
-ActivePlayerArt
-    lda pPhase
-    and #4
-    beq HumanA
-    lda #>PlayerWalkB
-    bne SetPlayerArt
-HumanA
-    lda #>PlayerWalkA
-SetPlayerArt
-    sta humanPtr+1
-    lda #5
-    sta $04
-    lda #0
-    sta $05
-    lda pos
-    lsr
-    lsr
-    lsr
-    tax
-    lda YPos,x
-    sta moveY
-    lda pos
-    and #7
-    tax
-    lda XPos,x
-    sta moveX
-    ldy pPhase
-    beq PlayerPositioned
-    lda pDest
-    sec
-    sbc pos
-    cmp #8
-    beq SlideDown
-    cmp #$f8
-    beq SlideUp
-    cmp #1
-    beq SlideRight
-    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.
-    lda XSteps,y
-    cpx #4
-    bne SlideLeftOffset
-    asl
-SlideLeftOffset
-    sta item
-    lda moveX
-    sec
-    sbc item
-    sta moveX
-    jmp PlayerPositioned
-SlideRight
-    lda XSteps,y
-    cpx #3
-    bne SlideRightOffset
-    asl
-SlideRightOffset
-    clc
-    adc moveX
-    sta moveX
-    jmp PlayerPositioned
-SlideDown
-    lda YSteps,y
-    clc
-    adc moveY
-    sta moveY
-    jmp PlayerPositioned
-SlideUp
-    lda moveY
-    sec
-    sbc YSteps,y
-    sta moveY
-PlayerPositioned
-    lda moveX
-    ldx #0
-    jsr Position
-    sta $02
-    sta $2a
-    sta $02
-    sta $2b
-    lda #0
-    sta $20
-    sta $21
-    lda #$0e
-    ldx mode
-    cpx #1
-    beq HumanColor
-    ldx grace
-    beq HumanColor
-    lda clock
-    and #8
-    beq GraceWhite
-    lda #$2e
-    bne HumanColor
-GraceWhite
-    lda #$0e
-HumanColor
-    sta $06
-    lda #$2e
-    ldx mode
-    cpx #1
-    bne CartColor
-    lda #$46
-CartColor
-    sta $07
-    lda #0
-    sta $09
-    sta $0a
-    sta $0d
-    sta $1b
-    sta $1c
-    sta $1d
-    sta $1e
-    sta $1f
-    lda #4
-    ldx mode
-    cpx #1
-    bne PriorityReady
-    lda #0
-PriorityReady
-    sta reserve
+    jsr $ffcc
+
 WaitVB
     lda $284
     bne WaitVB
@@ -2031,69 +1877,366 @@ NotTitleScreen
     jmp $ffdc
 ArenaScreen
     jsr $ffe8
+    MAC SETMASK
+    tax
+    and #15
+    sta left
+    txa
+    lsr
+    lsr
+    lsr
+    lsr
+    sta right
+    ENDM
     lda #0
-    sta row
+    sta renderRow
     sec
     sbc moveY
     tay
 Band
-    ; First prep line: choose a hardware P1 detail sprite in this row.
-    ; Other actors retain independent PF silhouettes; no temporal flicker.
-    jsr PrepLine
-    ldx row
-    lda chars,x
-    and #7
-    tax
-    lda DetailColor,x
-    sta $07
-    lda DetailEnable,x
-    sta spriteY
-    lda rivalFine,x
-    sta $21
-    and #15
-    tax
-    jsr PositionRival
-    ; The second reposition line has enough time to prepare the wall cap.
-    ldx row
-    lda Walls,x
+    ; Exact logical contact markers remain independent of fine-X glyphs.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda #0
+    sta $0d
+    sta $0e
+    sta $0f
+    sta $1c
+    ldx renderRow
+    lda rivalMasks,x
     SETMASK
-    jsr StripWall
-    jsr PrepareRivalArt
-    jsr PrepArtLine
-    ldx row
-    lda StockColors,x
-    sta color
-    lda rivalMasks,x
-    and #15
-    ora WallVariantL,x
-    tax
-    lda JointIndex,x
-    sta left
-    jsr PrepArtLine
-    ldx row
-    lda rivalMasks,x
-    lsr
-    lsr
-    lsr
-    lsr
-    ora WallVariantR,x
-    tax
-    lda JointIndex,x
-    sta right
     jsr StripHeadMarker
-    jsr StripHead
-    jsr StripBody
-    jsr StripBody
-    jsr StripCart
-    jsr StripCart
-    jsr StripFeet
-    jsr PrepStock
-    ldx row
-    lda chars,x
-    lsr
-    lsr
-    lsr
+    ; Decode four base-9 pair indices (seven low bits) and PF0-right state.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda #0
+    sta $0a
+    sta $0d
+    sta $0e
+    sta $0f
+    ldx renderRow
+    lda rowCode0,x
+    and #$7f
+    sta pfIndex1
+    lda rowCode1,x
+    and #$7f
+    sta pfIndex2
+    lda rowCode2,x
+    and #$7f
+    sta pfIndex4
+    lda rowCode3,x
+    sta pfIndex5
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    ldx renderRow
+    lda StockColors,x
+    sta who
+    lda #0
+    cpx cashRow
+    bne CashFlag
+    lda #255
+CashFlag
+    sta cashMask
+    lda rowCode2,x
+    asl
+    lda #0
+    rol
+    sta item
+    lda rowCode1,x
+    asl
+    lda item
+    rol
+    sta item
+    lda rowCode0,x
+    asl
+    lda item
+    rol
+    sta pfIndex3
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda ShoulderGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda ShoulderGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda ShoulderGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda ShoulderGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda ShoulderGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda ShoulderGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda ShoulderGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda ShoulderGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda ShoulderGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda ShoulderGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda RimGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda RimGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda RimGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda RimGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda RimGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda BasketGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda BasketGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda BasketGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda BasketGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda BasketGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda BasketGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda BasketGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda BasketGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda BasketGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda BasketGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda RimGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda RimGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda RimGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda RimGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda RimGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda WheelGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda WheelGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda WheelGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda WheelGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda WheelGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda WheelGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda WheelGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda WheelGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda WheelGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda WheelGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    ; Stock flags precomputed during VBLANK, never modify live inventory.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    ldx renderRow
+    txa
+    and #1
+    bne OddStock
+    lda stockFlags
+    and #3
+    sta item
+    lsr stockFlags
+    lsr stockFlags
+    txa
+    asl
+    asl
+    ora item
     tax
+    jmp StockReady
+OddStock
+    txa
+    asl
+    asl
+    tax
+StockReady
     lda StockLeft,x
     sta left
     lda StockRight,x
@@ -2102,48 +2245,20 @@ Band
     jsr StripStockMid
     jsr StripStockBottom
     jsr PrepArtLine
-    lda #0
-    ldx row
-    cpx oldlo
-    bne MoneyStripe
-    lda oldhi
-MoneyStripe
+    ldx renderRow
+    lda Walls,x
     SETMASK
-    jsr StripMoneyTop
-    jsr StripMoneyBottom
-    inc row
-    lda row
+    inc renderRow
+    jsr StripCashBottomA
+    jmp StripCashBottomB
+BandTail
+    lda renderRow
     cmp #8
     bne MoreBands
     jmp VisibleEnd
 MoreBands
     jmp Band
-; Clear playfield, but never interrupt human/cart raster rows.
-PrepareRivalArt
-    sta $02
-    lda (humanPtr),y
-    sta $1b
-    iny
-    sty showplayer
-    ldx row
-    lda chars,x
-    and #7
-    tax
-    beq NoRivalArt
-    lda rivalPhase,x
-    tax
-    lda ArtOffset,x
-    bne SetArtPointer
-NoRivalArt
-    lda #140
-SetArtPointer
-    sec
-    sbc showplayer
-    sta cartPtr
-    lda #>RivalArtHigh
-    sbc #0
-    sta cartPtr+1
-    rts
+
 PrepArtLine
     sta $02
     lda #0
@@ -2151,7 +2266,8 @@ PrepArtLine
     sta $0f
     lda (humanPtr),y
     sta $1b
-    lda (cartPtr),y
+    lda #$5a
+    and cashMask
     sta $1c
     iny
     rts
@@ -2163,7 +2279,8 @@ PrepStock
     sta $0f
     lda (humanPtr),y
     sta $1b
-    lda (cartPtr),y
+    lda #0
+    bit $80
     sta $1c
     iny
     rts
@@ -2181,39 +2298,13 @@ PrepCommon
     rts
 ; Position P1 at selected tile. Delay table is independently calibrated.
 ; Two fixed lines, including late X positions. P0 is updated on both.
-PositionRival
-    sta $02
-    lda (humanPtr),y
-    sta $1b
-DetailDelayLoop
-    dex
-    bne DetailDelayLoop
-    sta $11
-    sta $02
-    sta $2a
-    iny
-    lda (humanPtr),y
-    sta $1b
-    iny
-    rts
-    MAC SETMASK
-    tax
-    and #15
-    sta left
-    txa
-    lsr
-    lsr
-    lsr
-    lsr
-    sta right
-    ENDM
 ; Each strip uses its own pair of 16-entry tables. Beam write positions
 ; are identical, no conditional branch or table page crossing in kernel.
     MAC STRIP
 {1}
     sta $02
     IF {3} = 0
-    lda color
+    lda who
     sta $08
     ELSE
     IF {3} = $ff
@@ -2241,7 +2332,8 @@ DetailDelayLoop
     lda #0
     nop
     ELSE
-    lda (cartPtr),y
+    lda #{4}
+    and cashMask
     ENDIF
     sta $1c
     ENDIF
@@ -2253,25 +2345,31 @@ DetailDelayLoop
     lda {2}2,x
     sta $0f
     iny
+    IF {4} = $7f
+    jmp BandTail
+    ELSE
     rts
+    ENDIF
     ENDM
     STRIP StripWall,WallPF,$8a,0
     STRIP StripHeadMarker,HeadPF,$ff,0
-    STRIP StripHead,HeadPF,$fe,$60
-    STRIP StripBody,BodyPF,$8a,$60
-    STRIP StripCart,CartPF,$3e,$7f
-    STRIP StripFeet,FeetPF,$3e,$96
-    STRIP StripStockTop,StockTopPF,0,1
-    STRIP StripStockMid,StockMidPF,0,1
-    STRIP StripStockBottom,StockBottomPF,0,1
-    STRIP StripMoneyTop,MoneyTopPF,$ce,1
-    STRIP StripMoneyBottom,MoneyBottomPF,$ce,1
+    STRIP StripStockTop,StockTopPF,0,$7e
+    STRIP StripStockMid,StockMidPF,0,$42
+    STRIP StripStockBottom,StockBottomPF,0,$5a
+    STRIP StripCashBottomA,WallPF,$8a,$52
+    STRIP StripCashBottomB,WallPF,$8a,$7f
 
 VisibleEnd
     lda #2
     sta $01
     lda #36
     sta $296
+    lda mode
+    cmp #2
+    beq EndTimerDone
+    lda #34
+    sta $296
+EndTimerDone
     jsr $ffc0
 WaitOS
     lda $284
@@ -2279,20 +2377,6 @@ WaitOS
     sta $02
     jmp Frame
 
-Position
-    sec
-    sta $02
-PosLoop
-    sbc #15
-    bcs PosLoop
-    eor #7
-    asl
-    asl
-    asl
-    asl
-    sta $20,x
-    sta $10,x
-    rts
     align 16
 WallPF1
     .byte 0,240,15,255,0,240,15,255,0,240,15,255,0,240,15,255
@@ -2300,137 +2384,134 @@ WallPF1
 WallPF2
     .byte 0,0,0,0,15,15,15,15,240,240,240,240,255,255,255,255
     align 16
-MoneyTopPF1
-    .byte 0,112,7,119,0,112,7,119,0,112,7,119,0,112,7,119
-    align 16
-MoneyTopPF2
-    .byte 0,0,0,0,14,14,14,14,224,224,224,224,238,238,238,238
-    align 16
-MoneyBottomPF1
-    .byte 0,224,14,238,0,224,14,238,0,224,14,238,0,224,14,238
-    align 16
-MoneyBottomPF2
-    .byte 0,0,0,0,7,7,7,7,112,112,112,112,119,119,119,119
-    align 32
-StockTopPF1
-    .byte 0,32,0,0,0,0,0,0,0,96,0,0,0,0,0,0
-    .byte 0,0,0,0,0,5,0,0,0,0,0,0,0,5,0,0
-    align 32
-StockTopPF2
-    .byte 0,0,0,0,0,4,0,0,0,0,0,0,0,12,240,240
-    .byte 0,224,0,0,0,0,0,0,0,96,0,0,0,0,0,0
-    align 32
-StockMidPF1
-    .byte 0,96,0,0,0,0,0,0,0,240,0,0,0,0,0,0
-    .byte 0,0,0,0,0,7,0,0,0,0,0,0,0,7,0,0
-    align 32
-StockMidPF2
-    .byte 0,0,0,0,0,14,0,0,0,0,0,0,0,14,48,48
-    .byte 0,160,0,0,0,0,0,0,0,96,0,0,0,0,0,0
-    align 32
-StockBottomPF1
-    .byte 0,96,0,0,0,0,0,0,0,112,0,0,0,0,0,0
-    .byte 0,0,0,0,0,2,0,0,0,0,0,0,0,5,0,0
-    align 32
-StockBottomPF2
-    .byte 0,0,0,0,0,6,0,0,0,0,0,0,0,14,112,112
-    .byte 0,224,0,0,0,0,0,0,0,240,0,0,0,0,0,0
-    align 128
-JointIndex
-    .byte 0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
-    .byte 16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23
-    .byte 24,25,24,25,26,27,26,27,28,29,28,29,30,31,30,31
-    .byte 32,33,34,35,32,33,34,35,36,37,38,39,36,37,38,39
-    .byte 40,41,40,41,40,41,40,41,42,43,42,43,42,43,42,43
-    .byte 44,45,46,47,48,49,50,51,44,45,46,47,48,49,50,51
-    .byte 52,52,52,52,53,53,53,53,52,52,52,52,53,53,53,53
-WallVariantL
-    .byte 80,64,0,32,48,64,0,16
-WallVariantR
-    .byte 16,48,0,96,32,32,80,80
-    align 64
 HeadPF1
     .byte 0,128,8,136,0,128,8,136,0,128,8,136,0,128,8,136
-    .byte 0,8,0,8,0,8,0,8,0,128,0,128,0,128,0,128
-    .byte 0,128,8,136,0,128,8,136,0,128,0,128,0,128,8,136
-    .byte 0,128,8,136,0,0
-    align 64
+    align 16
 HeadPF2
     .byte 0,0,0,0,1,1,1,1,16,16,16,16,17,17,17,17
-    .byte 0,0,1,1,16,16,17,17,0,0,1,1,16,16,17,17
-    .byte 0,0,0,0,16,16,16,16,0,0,16,16,0,0,0,0
-    .byte 1,1,1,1,0,1
-    align 64
-BodyPF1
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 240,240,240,240,240,240,240,240,15,15,15,15,15,15,15,15
-    .byte 0,0,0,0,0,0,0,0,15,15,15,15,0,0,0,0
-    .byte 0,0,0,0,255,255
-    align 64
-BodyPF2
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 15,15,15,15,15,15,15,15,15,15,15,15,240,240,240,240
-    .byte 240,240,240,240,240,240
-    align 64
-CartPF1
-    .byte 0,176,11,187,0,176,11,187,0,176,11,187,0,176,11,187
-    .byte 0,11,0,11,0,11,0,11,0,176,0,176,0,176,0,176
-    .byte 0,176,11,187,0,176,11,187,0,176,0,176,0,176,11,187
-    .byte 0,176,11,187,0,0
-    align 64
-CartPF2
-    .byte 0,0,0,0,13,13,13,13,208,208,208,208,221,221,221,221
-    .byte 0,0,13,13,208,208,221,221,0,0,13,13,208,208,221,221
-    .byte 0,0,0,0,208,208,208,208,0,0,208,208,0,0,0,0
-    .byte 13,13,13,13,0,13
-    align 64
-FeetPF1
-    .byte 0,80,5,85,0,80,5,85,0,80,5,85,0,80,5,85
-    .byte 0,5,0,5,0,5,0,5,0,80,0,80,0,80,0,80
-    .byte 0,80,5,85,0,80,5,85,0,80,0,80,0,80,5,85
-    .byte 0,80,5,85,0,0
-    align 64
-FeetPF2
-    .byte 0,0,0,0,10,10,10,10,160,160,160,160,170,170,170,170
-    .byte 0,0,10,10,160,160,170,170,0,0,10,10,160,160,170,170
-    .byte 0,0,0,0,160,160,160,160,0,0,160,160,0,0,0,0
-    .byte 10,10,10,10,0,10
+    align 32
+StockTopPF1
+    .byte 0,32,15,15,0,0,15,15,0,96,15,15,0,0,240,240
+    .byte 240,240,0,0,0,5,255,255,15,15,15,15,0,5,0,0
+    align 32
+StockTopPF2
+    .byte 240,240,15,15,0,4,0,0,15,15,15,15,0,12,96,96
+    .byte 0,224,15,15,0,0,240,240,0,96,0,0,240,240,240,240
+    align 32
+StockMidPF1
+    .byte 0,96,15,15,0,0,15,15,0,240,15,15,0,0,240,240
+    .byte 240,240,0,0,0,7,255,255,15,15,15,15,0,7,0,0
+    align 32
+StockMidPF2
+    .byte 240,240,15,15,0,14,0,0,15,15,15,15,0,14,240,240
+    .byte 0,160,15,15,0,0,240,240,0,96,0,0,240,240,240,240
+    align 32
+StockBottomPF1
+    .byte 0,96,15,15,0,0,15,15,0,112,15,15,0,0,240,240
+    .byte 240,240,0,0,0,2,255,255,15,15,15,15,0,5,0,0
+    align 32
+StockBottomPF2
+    .byte 240,240,15,15,0,6,0,0,15,15,15,15,0,14,176,176
+    .byte 0,224,15,15,0,0,240,240,0,240,0,0,240,240,240,240
+    align 256
+HeadGlyphL
+    .byte 0,128,64,32,16,0,0,0,0,8,136,72,40,24,8,8
+    .byte 8,8,4,132,68,36,20,4,4,4,4,2,130,66,34,18
+    .byte 2,2,2,2,1,129,65,33,17,1,1,1,1,0,128,64
+    .byte 32,16,0,0,0,0,0,128,64,32,16,0,0,0,0,0
+    .byte 128,64,32,16,0,0,0,0,0,128,64,32,16,0,0,0
+    .byte 0
+HeadGlyphR
+    .byte 0,1,2,4,8,0,0,0,0,16,17,18,20,24,16,16
+    .byte 16,16,32,33,34,36,40,32,32,32,32,64,65,66,68,72
+    .byte 64,64,64,64,128,129,130,132,136,128,128,128,128,0,1,2
+    .byte 4,8,0,0,0,0,0,1,2,4,8,0,0,0,0,0
+    .byte 1,2,4,8,0,0,0,0,0,1,2,4,8,0,0,0
+    .byte 0
+ShoulderGlyphL
+    .byte 0,192,96,48,16,0,0,128,240,12,204,108,60,28,12,12
+    .byte 140,252,6,198,102,54,22,6,6,134,246,3,195,99,51,19
+    .byte 3,3,131,243,1,193,97,49,17,1,1,129,241,0,192,96
+    .byte 48,16,0,0,128,240,0,192,96,48,16,0,0,128,240,8
+    .byte 200,104,56,24,8,8,136,248,15,207,111,63,31,15,15,143
+    .byte 255
+    align 256
+ShoulderGlyphR
+    .byte 0,3,6,12,8,0,0,1,15,48,51,54,60,56,48,48
+    .byte 49,63,96,99,102,108,104,96,96,97,111,192,195,198,204,200
+    .byte 192,192,193,207,128,131,134,140,136,128,128,129,143,0,3,6
+    .byte 12,8,0,0,1,15,0,3,6,12,8,0,0,1,15,16
+    .byte 19,22,28,24,16,16,17,31,240,243,246,252,248,240,240,241
+    .byte 255
+RimGlyphL
+    .byte 0,224,112,48,16,0,128,192,240,14,238,126,62,30,14,142
+    .byte 206,254,7,231,119,55,23,7,135,199,247,3,227,115,51,19
+    .byte 3,131,195,243,1,225,113,49,17,1,129,193,241,0,224,112
+    .byte 48,16,0,128,192,240,8,232,120,56,24,8,136,200,248,12
+    .byte 236,124,60,28,12,140,204,252,15,239,127,63,31,15,143,207
+    .byte 255
+RimGlyphR
+    .byte 0,7,14,12,8,0,1,3,15,112,119,126,124,120,112,113
+    .byte 115,127,224,231,238,236,232,224,225,227,239,192,199,206,204,200
+    .byte 192,193,195,207,128,135,142,140,136,128,129,131,143,0,7,14
+    .byte 12,8,0,1,3,15,16,23,30,28,24,16,17,19,31,48
+    .byte 55,62,60,56,48,49,51,63,240,247,254,252,248,240,241,243
+    .byte 255
+    align 256
+BasketGlyphL
+    .byte 0,160,80,32,16,0,128,64,0,10,170,90,42,26,10,138
+    .byte 74,10,5,165,85,37,21,5,133,69,5,2,162,82,34,18
+    .byte 2,130,66,2,1,161,81,33,17,1,129,65,1,0,160,80
+    .byte 32,16,0,128,64,0,8,168,88,40,24,8,136,72,8,4
+    .byte 164,84,36,20,4,132,68,4,0,160,80,32,16,0,128,64
+    .byte 0
+BasketGlyphR
+    .byte 0,5,10,4,8,0,1,2,0,80,85,90,84,88,80,81
+    .byte 82,80,160,165,170,164,168,160,161,162,160,64,69,74,68,72
+    .byte 64,65,66,64,128,133,138,132,136,128,129,130,128,0,5,10
+    .byte 4,8,0,1,2,0,16,21,26,20,24,16,17,18,16,32
+    .byte 37,42,36,40,32,33,34,32,0,5,10,4,8,0,1,2
+    .byte 0
+WheelGlyphL
+    .byte 0,160,80,32,16,0,128,64,240,10,170,90,42,26,10,138
+    .byte 74,250,5,165,85,37,21,5,133,69,245,2,162,82,34,18
+    .byte 2,130,66,242,1,161,81,33,17,1,129,65,241,0,160,80
+    .byte 32,16,0,128,64,240,8,168,88,40,24,8,136,72,248,4
+    .byte 164,84,36,20,4,132,68,244,15,175,95,47,31,15,143,79
+    .byte 255
+    align 256
+WheelGlyphR
+    .byte 0,5,10,4,8,0,1,2,15,80,85,90,84,88,80,81
+    .byte 82,95,160,165,170,164,168,160,161,162,175,64,69,74,68,72
+    .byte 64,65,66,79,128,133,138,132,136,128,129,130,143,0,5,10
+    .byte 4,8,0,1,2,15,16,21,26,20,24,16,17,18,31,32
+    .byte 37,42,36,40,32,33,34,47,240,245,250,244,248,240,241,242
+    .byte 255
+    align 8
+HeadGlyphG
+    .byte 0,16,32,64,128,0,0,0
+    align 8
+ShoulderGlyphG
+    .byte 0,48,96,192,128,0,0,16
+    align 8
+RimGlyphG
+    .byte 0,112,224,192,128,0,16,48
+    align 8
+BasketGlyphG
+    .byte 0,80,160,64,128,0,16,32
+    align 8
+WheelGlyphG
+    .byte 0,80,160,64,128,0,16,32
 StockColors
-    .byte 46,46,174,46,78,46,142,14
+    .byte 140,138,174,138,140,138,156,14
 Walls
     .byte 24,70,0,178,36,38,128,129
-XPos
-    .byte 16,32,48,64,96,112,128,144
-YPos
-    .byte 7,28,49,70,91,112,133,154
-XSteps
-    .byte 0,2,4,6,8,10,12,14
-YSteps
-    .byte 0,3,5,8,10,13,16,18
-Bits
-    .byte 1,2,4,8,16,32,64,128
-DetailColor
-    .byte 0,78,158,206,110
-DetailEnable
-    .byte 0,255,255,255,255
-FinePosition
-    .byte 178,146,99,67,35,3,227,195,163,116,84,52,20,244,212,180
-    .byte 148,101,69,37,5,229,197,165,118,86,54,22,246,214,182,150
-    .byte 103,71,39,7,231,199,167,120,88,56,24,248,216,184,152,105
-    .byte 73,41,9,233,201,169,122,90,58,26,250,218,186,154,107,75
-    .byte 43,11,235,203,171,124,92,60,28,252,220,188,156,109,77,45
-SlotRowBase
-    .byte 0,32,64,96,128,160,192,224
 StockLeft
     .byte 0,1,0,1,2,3,2,3,4,5,4,5,6,7,6,7
     .byte 8,9,8,9,10,11,10,11,12,13,12,13,14,15,14,15
 StockRight
     .byte 16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23
     .byte 24,24,25,25,26,26,27,27,28,28,29,29,30,30,31,31
-ArtOffset
-    .byte 32,32,32,32,96,96,96,96,32,30,29,28,100,100,99,98
-    .byte 32,34,35,36,92,92,93,94
     align 256
 PlayerWalkA
     .byte 96,96,96,32,96,120,79,73,73,79,80,85,144,144,0,0
@@ -2503,32 +2584,6 @@ PlayerBurstB
     .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
     .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    align 256
-RivalArtMirror
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 96,96,96,32,96,120,79,73,79,69,80,144,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 96,96,96,32,96,120,79,73,79,69,96,64,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    align 256
-RivalArtHigh
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 96,96,96,32,96,120,79,73,79,69,80,144,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 96,96,96,32,96,120,79,73,79,69,96,64,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
-    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 VideoEnd = *
     IF VideoEnd > $ffb0
     ERR
@@ -2545,6 +2600,10 @@ VideoEnd = *
     rorg $ffc6
     bit $fff7
     jmp HUDEntry
+    org $2fcc
+    rorg $ffcc
+    bit $fff9
+    jmp PrepareArenaEntry
     org $2fd2
     rorg $ffd2
     bit $fff8
@@ -2713,6 +2772,357 @@ ScreenR2
     .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1
     .byte 1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0
     .byte 0,0,0,0,0,0,0,63,63,0,0
+
+PrepareArenaEntry
+    ; four row-code arrays use 32 bytes. rowCode3 is dead game-logic scratch.
+    ldx #7
+InitRowCodes
+    lda WallCode0,x
+    sta rowCode0,x
+    lda WallCode1,x
+    sta rowCode1,x
+    lda WallCode2,x
+    sta rowCode2,x
+    lda WallCode3,x
+    sta rowCode3,x
+    lda #0
+    sta rivalMasks,x
+    dex
+    bpl InitRowCodes
+    ldx #4
+PrepRivals
+    ; nearest contact tile is the mandatory PF fallback position.
+    lda rivalPhase,x
+    and #7
+    cmp #4
+    bcc PrepRivalOrigin
+    lda rivalDest,x
+    bne PrepRivalContact
+    beq PrepRivalContact
+PrepRivalOrigin
+    lda pos,x
+PrepRivalContact
+    sta oldtop
+    and #7
+    tay
+    lda Bits,y
+    sta item
+    lda oldtop
+    lsr
+    lsr
+    lsr
+    tay
+    lda rivalMasks,y
+    ora item
+    sta rivalMasks,y
+    tya
+    sta who
+    ; PF detail X uses 2-clock intermediate values, quantized to 4 clocks.
+    lda pos,x
+    and #7
+    tay
+    lda XPos,y
+    sta mask
+    lda rivalPhase,x
+    beq FineXDone
+    lda rivalDest,x
+    sec
+    sbc pos,x
+    cmp #1
+    beq FineRight
+    cmp #$ff
+    bne FineXDone
+    lda XPos,y
+    ldy rivalPhase,x
+    sta mask
+    lda XSteps,y
+    sta item
+    lda pos,x
+    and #7
+    cmp #4
+    bne FineLeftNormal
+    asl item
+FineLeftNormal
+    lda mask
+    sec
+    sbc item
+    sta mask
+    jmp FineXDone
+FineRight
+    ldy rivalPhase,x
+    lda XSteps,y
+    sta item
+    lda pos,x
+    and #7
+    cmp #3
+    bne FineRightNormal
+    asl item
+FineRightNormal
+    lda mask
+    clc
+    adc item
+    sta mask
+FineXDone
+    lda mask
+    lsr
+    lsr
+    tay
+    stx showplayer
+    ldx who
+    clc
+    lda Contribution0,y
+    adc rowCode0,x
+    sta rowCode0,x
+    clc
+    lda Contribution1,y
+    adc rowCode1,x
+    sta rowCode1,x
+    clc
+    lda Contribution2,y
+    adc rowCode2,x
+    sta rowCode2,x
+    clc
+    lda Contribution3,y
+    adc rowCode3,x
+    sta rowCode3,x
+    ldx showplayer
+    dex
+    beq PrepRivalsDone
+    jmp PrepRivals
+PrepRivalsDone
+    lda #0
+    sta stockFlags
+    lda owners+7
+    cmp #255
+    rol stockFlags
+    lda owners+6
+    cmp #255
+    rol stockFlags
+    lda owners+5
+    cmp #255
+    rol stockFlags
+    lda owners+4
+    cmp #255
+    rol stockFlags
+    lda owners+3
+    cmp #255
+    rol stockFlags
+    lda owners+2
+    cmp #255
+    rol stockFlags
+    lda owners+1
+    cmp #255
+    rol stockFlags
+    lda owners+0
+    cmp #255
+    rol stockFlags
+    lda #255
+    sta cashRow
+    lda moneylife
+    beq NoMoneyPrep
+    lda money
+    lsr
+    lsr
+    lsr
+    sta cashRow
+    lda money
+    and #7
+    tay
+    lda Bits,y
+    sta cashMask
+NoMoneyPrep
+    ; One double-width P0 contains independent human and cart nibbles.
+    ; P1 is reserved for the green banknote in this kernel.
+    lda #0
+    sta humanPtr
+    lda mode
+    cmp #1
+    bne ActivePlayerArt
+    ldx blast
+    lda #>PlayerBurstA
+    cpx #15
+    bcs SetPlayerArt
+    lda #>PlayerBurstB
+    bne SetPlayerArt
+ActivePlayerArt
+    lda pPhase
+    and #4
+    beq HumanA
+    lda #>PlayerWalkB
+    bne SetPlayerArt
+HumanA
+    lda #>PlayerWalkA
+SetPlayerArt
+    sta humanPtr+1
+    lda #5
+    sta $04
+    lda #0
+    sta $05
+    lda pos
+    lsr
+    lsr
+    lsr
+    tax
+    lda YPos,x
+    sta moveY
+    lda pos
+    and #7
+    tax
+    lda XPos,x
+    sta moveX
+    ldy pPhase
+    beq PlayerPositioned
+    lda pDest
+    sec
+    sbc pos
+    cmp #8
+    beq SlideDown
+    cmp #$f8
+    beq SlideUp
+    cmp #1
+    beq SlideRight
+    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.
+    lda XSteps,y
+    cpx #4
+    bne SlideLeftOffset
+    asl
+SlideLeftOffset
+    sta item
+    lda moveX
+    sec
+    sbc item
+    sta moveX
+    jmp PlayerPositioned
+SlideRight
+    lda XSteps,y
+    cpx #3
+    bne SlideRightOffset
+    asl
+SlideRightOffset
+    clc
+    adc moveX
+    sta moveX
+    jmp PlayerPositioned
+SlideDown
+    lda YSteps,y
+    clc
+    adc moveY
+    sta moveY
+    jmp PlayerPositioned
+SlideUp
+    lda moveY
+    sec
+    sbc YSteps,y
+    sta moveY
+PlayerPositioned
+    lda moneylife
+    beq NoCashPosition
+    lda money
+    and #7
+    tax
+    lda XPos,x
+    clc
+    adc #4
+    ldx #1
+    jsr Position
+NoCashPosition
+    lda moveX
+    ldx #0
+    jsr Position
+    sta $02
+    sta $2a
+    sta $02
+    sta $2b
+    lda #0
+    sta $20
+    sta $21
+    lda #$0e
+    ldx mode
+    cpx #1
+    beq HumanColor
+    ldx grace
+    beq HumanColor
+    lda clock
+    and #8
+    beq GraceWhite
+    lda #$2e
+    bne HumanColor
+GraceWhite
+    lda #$0e
+HumanColor
+    sta $06
+    lda #$ce
+    sta $07
+    lda #0
+    sta $09
+    sta $0a
+    sta $0d
+    sta $1b
+    sta $1c
+    sta $1d
+    sta $1e
+    sta $1f
+    lda #4
+    ldx mode
+    cpx #1
+    bne PriorityReady
+    lda #0
+PriorityReady
+    sta reserve
+    jmp $ffd2
+
+Position
+    sec
+    sta $02
+PosLoop
+    sbc #15
+    bcs PosLoop
+    eor #7
+    asl
+    asl
+    asl
+    asl
+    sta $20,x
+    sta $10,x
+    rts
+XPos
+    .byte 16,32,48,64,96,112,128,144
+YPos
+    .byte 7,29,51,73,95,117,139,161
+XSteps
+    .byte 0,2,4,6,8,10,12,14
+YSteps
+    .byte 0,3,6,8,11,14,16,19
+Bits
+    .byte 1,2,4,8,16,32,64,128
+WallCode0
+    .byte 0,72,0,72,0,72,0,8
+WallCode1
+    .byte 72,8,0,0,8,8,0,0
+WallCode2
+    .byte 8,0,0,80,72,72,0,0
+WallCode3
+    .byte 0,8,0,72,0,0,72,72
+    align 64
+Contribution0
+    .byte 0,5,6,7,1,47,57,67,9,18,27,36,0,0,0,0
+    .byte 0,128,0,128,128,0,128,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,0,0,0,0
+    align 64
+Contribution1
+    .byte 0,0,0,0,0,0,0,0,0,5,6,7,1,47,57,67
+    .byte 9,18,155,164,0,128,128,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,0,0,0,0
+    align 64
+Contribution2
+    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    .byte 0,128,128,128,0,5,6,135,1,47,57,67,9,18,27,36
+    .byte 0,0,0,0,0,0,0,0
+    align 64
+Contribution3
+    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    .byte 0,0,0,0,0,0,0,0,0,0,0,0,0,5,6,7
+    .byte 1,47,57,67,9,18,27,36
 PresentationEnd = *
     IF PresentationEnd > $ffb0
     ERR
@@ -2729,6 +3139,10 @@ PresentationEnd = *
     rorg $ffc6
     bit $fff7
     jmp HUDEntry
+    org $3fcc
+    rorg $ffcc
+    bit $fff9
+    jmp PrepareArenaEntry
     org $3fd2
     rorg $ffd2
     bit $fff8

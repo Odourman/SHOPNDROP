@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate an experimental grid-based NTSC F6 ROM, not a production release."""
+"""Generate Arcade RC3 F13, a development checkpoint, not a production release."""
 from collections import deque
 from pathlib import Path
 import os
@@ -63,8 +63,21 @@ rivalPhaseBase ds 4
 rivalDest = rivalDestBase-1
 rivalPhase = rivalPhaseBase-1
 rivalFine = ptr
-; chars: low 3 bits selected rival ID, bits 6/7 free-stock flags.
+; Phase-local row codes reuse HUD and logic scratch; see RC3 research.
 hud ds 20
+rowCode0 = hud+4
+rowCode1 = hud+12
+rowCode2 = chars
+rowCode3 = ptr
+renderRow = moveX
+cashRow = oldtop
+cashMask = spriteY
+stockFlags = playerrow
+pfIndex1 = mask
+pfIndex2 = left
+pfIndex3 = idx
+pfIndex4 = right
+pfIndex5 = color
 chars ds 8
 idx ds 1
 rng ds 1
@@ -133,19 +146,22 @@ Frame
     bne ArenaVBlank
     lda blast
     bne BlastVBlank
-    lda #41
+    lda #38
     bne SetVBlank
 BlastVBlank
-    lda #41
+    lda #38
     bne SetVBlank
 ArenaVBlank
-    lda #43
+    lda #38
     bne SetVBlank
 TitleVBlank
     lda #43
 SetVBlank
     sta $296
     lda #0
+    sta $0d
+    sta $0e
+    sta $0f
     sta $1b
     sta $1c
     jsr MakeHUD
@@ -160,272 +176,8 @@ CheckResultScreen
     bne PrepareArena
     jmp WaitVB
 PrepareArena
-    lda #255
-    sta oldlo
-    lda moneylife
-    beq NoMoneyPrep
-    lda money
-    lsr
-    lsr
-    lsr
-    sta oldlo
-    lda money
-    and #7
-    tax
-    lda Bits,x
-    sta oldhi
-NoMoneyPrep
-    ; The HUD scratch has no live values during maze rendering.
-    lda #0
-    ldx #7
-ClearRivalMasks
-    sta rivalMasks,x
-    lda SlotRowBase,x
-    sta chars,x
-    lda #0
-    dex
-    bpl ClearRivalMasks
-    ; Stock flags only for even rows 0,2,4,6; row7 checkout is static.
-    ldx #6
-PrepStockFlags
-    lda owners,x
-    cmp #255
-    bne NoStockFirst
-    lda chars,x
-    ora #8
-    sta chars,x
-NoStockFirst
-    lda owners+1,x
-    cmp #255
-    bne NoStockSecond
-    lda chars,x
-    ora #16
-    sta chars,x
-NoStockSecond
-    dex
-    dex
-    bpl PrepStockFlags
-    lda #2
-    sta rivalFine
-    ldx #4
-PrepRivals
-    ; nearest contact tile is the mandatory PF fallback position.
-    lda rivalPhase,x
-    and #7
-    cmp #4
-    bcc PrepRivalOrigin
-    lda rivalDest,x
-    bne PrepRivalContact
-    beq PrepRivalContact
-PrepRivalOrigin
-    lda pos,x
-PrepRivalContact
-    sta oldtop
-    and #7
-    tay
-    lda Bits,y
-    sta item
-    lda oldtop
-    lsr
-    lsr
-    lsr
-    tay
-    lda rivalMasks,y
-    ora item
-    sta rivalMasks,y
-    lda chars,y
-    and #$f8
-    sta mask
-    txa
-    ora mask
-    sta chars,y
-    ; hardware detail X is interpolated at 2-clock resolution.
-    lda pos,x
-    and #7
-    tay
-    lda XPos,y
-    sta mask
-    lda rivalPhase,x
-    beq FineXDone
-    lda rivalDest,x
-    sec
-    sbc pos,x
-    cmp #1
-    beq FineRight
-    cmp #$ff
-    bne FineXDone
-    lda XPos,y
-    ldy rivalPhase,x
-    sta mask
-    lda XSteps,y
-    sta item
-    lda pos,x
-    and #7
-    cmp #4
-    bne FineLeftNormal
-    asl item
-FineLeftNormal
-    lda mask
-    sec
-    sbc item
-    sta mask
-    jmp FineXDone
-FineRight
-    ldy rivalPhase,x
-    lda XSteps,y
-    sta item
-    lda pos,x
-    and #7
-    cmp #3
-    bne FineRightNormal
-    asl item
-FineRightNormal
-    lda mask
-    clc
-    adc item
-    sta mask
-FineXDone
-    lda mask
-    lsr
-    tay
-    lda FinePosition,y
-    sta rivalFine,x
-    dex
-    beq PrepRivalsDone
-    jmp PrepRivals
-PrepRivalsDone
-    ; One double-width P0 contains independent human and cart nibbles.
-    ; P1 is available for vertically multiplexed rival detail.
-    lda #0
-    sta humanPtr
-    lda mode
-    cmp #1
-    bne ActivePlayerArt
-    ldx blast
-    lda #>PlayerBurstA
-    cpx #15
-    bcs SetPlayerArt
-    lda #>PlayerBurstB
-    bne SetPlayerArt
-ActivePlayerArt
-    lda pPhase
-    and #4
-    beq HumanA
-    lda #>PlayerWalkB
-    bne SetPlayerArt
-HumanA
-    lda #>PlayerWalkA
-SetPlayerArt
-    sta humanPtr+1
-    lda #5
-    sta $04
-    lda #0
-    sta $05
-    lda pos
-    lsr
-    lsr
-    lsr
-    tax
-    lda YPos,x
-    sta moveY
-    lda pos
-    and #7
-    tax
-    lda XPos,x
-    sta moveX
-    ldy pPhase
-    beq PlayerPositioned
-    lda pDest
-    sec
-    sbc pos
-    cmp #8
-    beq SlideDown
-    cmp #$f8
-    beq SlideUp
-    cmp #1
-    beq SlideRight
-    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.
-    lda XSteps,y
-    cpx #4
-    bne SlideLeftOffset
-    asl
-SlideLeftOffset
-    sta item
-    lda moveX
-    sec
-    sbc item
-    sta moveX
-    jmp PlayerPositioned
-SlideRight
-    lda XSteps,y
-    cpx #3
-    bne SlideRightOffset
-    asl
-SlideRightOffset
-    clc
-    adc moveX
-    sta moveX
-    jmp PlayerPositioned
-SlideDown
-    lda YSteps,y
-    clc
-    adc moveY
-    sta moveY
-    jmp PlayerPositioned
-SlideUp
-    lda moveY
-    sec
-    sbc YSteps,y
-    sta moveY
-PlayerPositioned
-    lda moveX
-    ldx #0
-    jsr Position
-    sta $02
-    sta $2a
-    sta $02
-    sta $2b
-    lda #0
-    sta $20
-    sta $21
-    lda #$0e
-    ldx mode
-    cpx #1
-    beq HumanColor
-    ldx grace
-    beq HumanColor
-    lda clock
-    and #8
-    beq GraceWhite
-    lda #$2e
-    bne HumanColor
-GraceWhite
-    lda #$0e
-HumanColor
-    sta $06
-    lda #$2e
-    ldx mode
-    cpx #1
-    bne CartColor
-    lda #$46
-CartColor
-    sta $07
-    lda #0
-    sta $09
-    sta $0a
-    sta $0d
-    sta $1b
-    sta $1c
-    sta $1d
-    sta $1e
-    sta $1f
-    lda #4
-    ldx mode
-    cpx #1
-    bne PriorityReady
-    lda #0
-PriorityReady
-    sta reserve
+    jsr $ffcc
+
 WaitVB
     lda $284
     bne WaitVB
@@ -444,69 +196,366 @@ NotTitleScreen
     jmp $ffdc
 ArenaScreen
     jsr $ffe8
+    MAC SETMASK
+    tax
+    and #15
+    sta left
+    txa
+    lsr
+    lsr
+    lsr
+    lsr
+    sta right
+    ENDM
     lda #0
-    sta row
+    sta renderRow
     sec
     sbc moveY
     tay
 Band
-    ; First prep line: choose a hardware P1 detail sprite in this row.
-    ; Other actors retain independent PF silhouettes; no temporal flicker.
-    jsr PrepLine
-    ldx row
-    lda chars,x
-    and #7
-    tax
-    lda DetailColor,x
-    sta $07
-    lda DetailEnable,x
-    sta spriteY
-    lda rivalFine,x
-    sta $21
-    and #15
-    tax
-    jsr PositionRival
-    ; The second reposition line has enough time to prepare the wall cap.
-    ldx row
-    lda Walls,x
+    ; Exact logical contact markers remain independent of fine-X glyphs.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda #0
+    sta $0d
+    sta $0e
+    sta $0f
+    sta $1c
+    ldx renderRow
+    lda rivalMasks,x
     SETMASK
-    jsr StripWall
-    jsr PrepareRivalArt
-    jsr PrepArtLine
-    ldx row
-    lda StockColors,x
-    sta color
-    lda rivalMasks,x
-    and #15
-    ora WallVariantL,x
-    tax
-    lda JointIndex,x
-    sta left
-    jsr PrepArtLine
-    ldx row
-    lda rivalMasks,x
-    lsr
-    lsr
-    lsr
-    lsr
-    ora WallVariantR,x
-    tax
-    lda JointIndex,x
-    sta right
     jsr StripHeadMarker
-    jsr StripHead
-    jsr StripBody
-    jsr StripBody
-    jsr StripCart
-    jsr StripCart
-    jsr StripFeet
-    jsr PrepStock
-    ldx row
-    lda chars,x
-    lsr
-    lsr
-    lsr
+    ; Decode four base-9 pair indices (seven low bits) and PF0-right state.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda #0
+    sta $0a
+    sta $0d
+    sta $0e
+    sta $0f
+    ldx renderRow
+    lda rowCode0,x
+    and #$7f
+    sta pfIndex1
+    lda rowCode1,x
+    and #$7f
+    sta pfIndex2
+    lda rowCode2,x
+    and #$7f
+    sta pfIndex4
+    lda rowCode3,x
+    sta pfIndex5
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    ldx renderRow
+    lda StockColors,x
+    sta who
+    lda #0
+    cpx cashRow
+    bne CashFlag
+    lda #255
+CashFlag
+    sta cashMask
+    lda rowCode2,x
+    asl
+    lda #0
+    rol
+    sta item
+    lda rowCode1,x
+    asl
+    lda item
+    rol
+    sta item
+    lda rowCode0,x
+    asl
+    lda item
+    rol
+    sta pfIndex3
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda ShoulderGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda ShoulderGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda ShoulderGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda ShoulderGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda ShoulderGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda HeadGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda ShoulderGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda ShoulderGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda ShoulderGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda ShoulderGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda ShoulderGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda RimGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda RimGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda RimGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda RimGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda RimGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda BasketGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda BasketGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda BasketGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda BasketGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda BasketGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$3e
+    sta $08
+    ldx pfIndex1
+    lda BasketGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda BasketGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda BasketGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda BasketGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda BasketGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8e
+    sta $08
+    ldx pfIndex1
+    lda RimGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda RimGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda RimGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda RimGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda RimGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda WheelGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda WheelGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda WheelGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda WheelGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda WheelGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    sta $02
+    lda #$8a
+    sta $08
+    ldx pfIndex1
+    lda WheelGlyphL,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    ldx pfIndex2
+    lda WheelGlyphR,x
+    sta $0f
+    ldx pfIndex3
+    lda WheelGlyphG,x
+    sta $0d
+    ldx pfIndex4
+    lda WheelGlyphL,x
+    sta $0e
+    ldx pfIndex5
+    lda WheelGlyphR,x
+    sta $0f
+    lda #0
+    sta $0d
+    iny
+    ; Stock flags precomputed during VBLANK, never modify live inventory.
+    sta $02
+    lda (humanPtr),y
+    sta $1b
+    iny
+    ldx renderRow
+    txa
+    and #1
+    bne OddStock
+    lda stockFlags
+    and #3
+    sta item
+    lsr stockFlags
+    lsr stockFlags
+    txa
+    asl
+    asl
+    ora item
     tax
+    jmp StockReady
+OddStock
+    txa
+    asl
+    asl
+    tax
+StockReady
     lda StockLeft,x
     sta left
     lda StockRight,x
@@ -515,48 +564,20 @@ Band
     jsr StripStockMid
     jsr StripStockBottom
     jsr PrepArtLine
-    lda #0
-    ldx row
-    cpx oldlo
-    bne MoneyStripe
-    lda oldhi
-MoneyStripe
+    ldx renderRow
+    lda Walls,x
     SETMASK
-    jsr StripMoneyTop
-    jsr StripMoneyBottom
-    inc row
-    lda row
+    inc renderRow
+    jsr StripCashBottomA
+    jmp StripCashBottomB
+BandTail
+    lda renderRow
     cmp #8
     bne MoreBands
     jmp VisibleEnd
 MoreBands
     jmp Band
-; Clear playfield, but never interrupt human/cart raster rows.
-PrepareRivalArt
-    sta $02
-    lda (humanPtr),y
-    sta $1b
-    iny
-    sty showplayer
-    ldx row
-    lda chars,x
-    and #7
-    tax
-    beq NoRivalArt
-    lda rivalPhase,x
-    tax
-    lda ArtOffset,x
-    bne SetArtPointer
-NoRivalArt
-    lda #140
-SetArtPointer
-    sec
-    sbc showplayer
-    sta cartPtr
-    lda #>RivalArtHigh
-    sbc #0
-    sta cartPtr+1
-    rts
+
 PrepArtLine
     sta $02
     lda #0
@@ -564,7 +585,8 @@ PrepArtLine
     sta $0f
     lda (humanPtr),y
     sta $1b
-    lda (cartPtr),y
+    lda #$5a
+    and cashMask
     sta $1c
     iny
     rts
@@ -576,7 +598,8 @@ PrepStock
     sta $0f
     lda (humanPtr),y
     sta $1b
-    lda (cartPtr),y
+    lda #0
+    bit $80
     sta $1c
     iny
     rts
@@ -594,39 +617,13 @@ PrepCommon
     rts
 ; Position P1 at selected tile. Delay table is independently calibrated.
 ; Two fixed lines, including late X positions. P0 is updated on both.
-PositionRival
-    sta $02
-    lda (humanPtr),y
-    sta $1b
-DetailDelayLoop
-    dex
-    bne DetailDelayLoop
-    sta $11
-    sta $02
-    sta $2a
-    iny
-    lda (humanPtr),y
-    sta $1b
-    iny
-    rts
-    MAC SETMASK
-    tax
-    and #15
-    sta left
-    txa
-    lsr
-    lsr
-    lsr
-    lsr
-    sta right
-    ENDM
 ; Each strip uses its own pair of 16-entry tables. Beam write positions
 ; are identical, no conditional branch or table page crossing in kernel.
     MAC STRIP
 {1}
     sta $02
     IF {3} = 0
-    lda color
+    lda who
     sta $08
     ELSE
     IF {3} = $ff
@@ -654,7 +651,8 @@ DetailDelayLoop
     lda #0
     nop
     ELSE
-    lda (cartPtr),y
+    lda #{4}
+    and cashMask
     ENDIF
     sta $1c
     ENDIF
@@ -666,25 +664,31 @@ DetailDelayLoop
     lda {2}2,x
     sta $0f
     iny
+    IF {4} = $7f
+    jmp BandTail
+    ELSE
     rts
+    ENDIF
     ENDM
     STRIP StripWall,WallPF,$8a,0
     STRIP StripHeadMarker,HeadPF,$ff,0
-    STRIP StripHead,HeadPF,$fe,$60
-    STRIP StripBody,BodyPF,$8a,$60
-    STRIP StripCart,CartPF,$3e,$7f
-    STRIP StripFeet,FeetPF,$3e,$96
-    STRIP StripStockTop,StockTopPF,0,1
-    STRIP StripStockMid,StockMidPF,0,1
-    STRIP StripStockBottom,StockBottomPF,0,1
-    STRIP StripMoneyTop,MoneyTopPF,$ce,1
-    STRIP StripMoneyBottom,MoneyBottomPF,$ce,1
+    STRIP StripStockTop,StockTopPF,0,$7e
+    STRIP StripStockMid,StockMidPF,0,$42
+    STRIP StripStockBottom,StockBottomPF,0,$5a
+    STRIP StripCashBottomA,WallPF,$8a,$52
+    STRIP StripCashBottomB,WallPF,$8a,$7f
 
 VisibleEnd
     lda #2
     sta $01
     lda #36
     sta $296
+    lda mode
+    cmp #2
+    beq EndTimerDone
+    lda #34
+    sta $296
+EndTimerDone
     jsr Logic
 WaitOS
     lda $284
@@ -692,20 +696,6 @@ WaitOS
     sta $02
     jmp Frame
 
-Position
-    sec
-    sta $02
-PosLoop
-    sbc #15
-    bcs PosLoop
-    eor #7
-    asl
-    asl
-    asl
-    asl
-    sta $20,x
-    sta $10,x
-    rts
 NewGame
     lda #3
     sta life
@@ -1715,21 +1705,49 @@ HUDColor
     sta $0d
     sta $1b
     sta $1c
+    lda mode
+    cmp #1
+    bne DirectScore
+    lda blast
+    bne DirectScore
+    lda clock
+    and #64
+    beq LabelRaster
+DirectScore
+    jsr DirectHud0
+    jsr DirectHud0
+    jsr DirectHud1
+    jsr DirectHud1
+    jsr DirectHud1
+    jsr DirectHud2
+    jsr DirectHud2
+    jsr DirectHud2
+    jsr DirectHud3
+    jsr DirectHud3
+    jsr DirectHud3
+    jsr DirectHud4
+    jsr DirectHud4
+    jmp HudClear
+LabelRaster
     ldx #0
     jsr HudRaster
     jsr HudRaster
     ldx #4
     jsr HudRaster
     jsr HudRaster
+    jsr HudRaster
     ldx #8
+    jsr HudRaster
     jsr HudRaster
     jsr HudRaster
     ldx #12
     jsr HudRaster
     jsr HudRaster
+    jsr HudRaster
     ldx #16
     jsr HudRaster
     jsr HudRaster
+HudClear
     lda #0
     sta $0e
     sta $0f
@@ -1842,6 +1860,10 @@ def gate(bank):
     rorg $ffc6
     bit $fff7
     jmp HUDEntry
+    org ${p+0xfcc:04x}
+    rorg $ffcc
+    bit $fff9
+    jmp PrepareArenaEntry
     org ${p+0xfd2:04x}
     rorg $ffd2
     bit $fff8
@@ -1870,7 +1892,7 @@ hudbuild,huddraw=hud.split('\nDrawHUD\n',1)
 render=render.replace('jsr MakeHUD','jsr $ffc6')
 A+=gate(0)
 A+='    seg HudBank\n    org $1000\n    rorg $f000\nHUDEntry\n    jsr MakeHUD\n    jmp $ffd2\nMakeHUD\n'+hudbuild+'\n'
-A+='FastHUD\n'+''.join(f'    ldx chars+{2*j}\n    lda Pair{r}{"R" if j%2 else "L"},x\n    sta hud+{4*r+j}\n' for r in range(5) for j in range(4))+'    rts\n' 
+A+='FastHUD\n'+''.join(f'    lda chars+{2*j}\n    sta hud+{j}\n' for j in range(4))+'    rts\n'
 # HUD row pointers are indexed by byte offset 0,4,...,16.
 font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','76737']
 letters={'S':'74717','H':'55755','O':'75557','P':'75744','N':'57755','D':'65556','R':'75655','F':'74744','I':'72227','E':'74747','G':'74557','A':'25755','M':'57755','V':'55552','U':'55557','T':'72222','!':'22202',' ':'00000','B':'65656','L':'44447','Y':'55522'}
@@ -1886,6 +1908,12 @@ for name,label in [('FinalMask','FINAL   '),('BestMask','BEST    ')]:
             out.append(int(f'{v:08b}'[::-1],2) if j%2 else v)
     A+=table(name,out)
 A+='HUDDrawEntry\n    jsr DrawHUD\n    lda mode\n    cmp #1\n    bne DrawNormalStatus\n    lda blast\n    beq HUDDrawDone\nDrawNormalStatus\n    jsr DrawStatus\nHUDDrawDone\n    jmp $ffd2\nDrawHUD\n'+huddraw+'\n'
+for r in range(5):
+    A+=f'DirectHud{r}\n    sta $02\n'
+    for j in range(4):
+        if j==2:A+='    nop\n'*7
+        A+=f'    ldx hud+{j}\n    lda Pair{r}{"R" if j%2 else "L"},x\n    sta ${0x0e+j%2:02x}\n'
+    A+='    rts\n'
 for r in range(5):
     p=[(int(font[(i>>4)%13][r])*2<<4)|(int(font[(i&15)%13][r])*2) for i in range(256)]
     A+='    align 256\n'+table(f'Pair{r}L',p)
@@ -1905,7 +1933,7 @@ A+='HUDEnd = *\n    IF HUDEnd > $ffb0\n    ERR\n    ENDIF\n'
 A+=gate(1)
 A+='    seg VideoBank\n    org $2000\n    rorg $f000\nFrame\n'+render+'\n'
 # Regular left/right halves each span four 16-clock tiles. PF2 bit order is reversed.
-for prefix,patterns in [('WallPF',[15]*4),('MoneyTopPF',[7]*4),('MoneyBottomPF',[14]*4)]:
+for prefix,patterns in [('WallPF',[15]*4),('HeadPF',[8]*4)]:
     def half(mask,base,reverse):
         n=sum((patterns[base+i] << (4*(1-i))) if mask&(1<<(base+i)) else 0 for i in range(2))
         return int(f'{n:08b}'[::-1],2) if reverse else n
@@ -1921,48 +1949,37 @@ for ri,prefix in enumerate(['StockTopPF','StockMidPF','StockBottomPF']):
                 for present in range(2):
                     bits=0
                     if r==7 and side==0:
-                        col=3;pat=(15,12,14)[ri]
+                        col=3;pat=(6,15,13)[ri]
                     elif r%2==0 and present:
                         j=r+side;col=spawn[j]%4;pat=item_art[j][ri]
                     else:col=0;pat=0
                     if col//2==reg:bits=pat << (4*(1-col%2))
+                    w=sum(1<<i for i,c in enumerate(MAP[r]) if c=='#') >> (4*side)
+                    for k in range(reg*2,reg*2+2):
+                        if w&(1<<k):bits |= 15 << (4*(1-k%2))
                     vals.append(int(f'{bits:08b}'[::-1],2) if reg else bits)
         A+='    align 32\n'+table(prefix+str(reg+1),vals)
-# Encode only legal combinations (rivals and shelves never share a tile).
-walls=[sum(1<<i for i,c in enumerate(r) if c=='#') for r in MAP]
-variants=sorted(set((w>>i)&15 for w in walls for i in [0,4]))
-valid=[(w,r) for w in variants for r in range(16) if not w&r]
-A+='    align 128\n'+table('JointIndex',[valid.index((w,r)) if not w&r else valid.index((w,r&~w)) for w in variants for r in range(16)])
-A+=table('WallVariantL',[16*variants.index(w&15) for w in walls])
-A+=table('WallVariantR',[16*variants.index(w>>4) for w in walls])
-for prefix,pattern,shelf in [('HeadPF',8,0),('BodyPF',0,15),('CartPF',11,0),('FeetPF',5,0)]:
-    for reg in range(2):
-        def joint(w,r):
-            v=sum(((shelf if w&(1<<i) else pattern if r&(1<<i) else 0) << (4*(1-i%2))) for i in range(reg*2,reg*2+2))
-            return int(f'{v:08b}'[::-1],2) if reg else v
-        A+='    align 64\n'+table(prefix+str(reg+1),[joint(w,r) for w,r in valid])
-A+=table('StockColors',[0x2e,0x2e,0xae,0x2e,0x4e,0x2e,0x8e,0x0e])
+# Base-9 pair codes: 0=empty, 1..4=origin offset, 5..7=spill,
+# 8=solid shelf. Both tile fragments are composed before visible rendering.
+def glyphpart(state,pat,wall):
+    if state==0:return 0
+    if state==8:return wall
+    if state<=4:return pat>>(state-1)
+    return (pat<<(8-state))&15
+glyphTables=[];gapTables=[]
+for name,pat,wall in [('HeadGlyph',8,0),('ShoulderGlyph',12,15),('RimGlyph',14,15),('BasketGlyph',10,0),('WheelGlyph',10,15)]:
+    vals=[(glyphpart(i%9,pat,wall)<<4)|glyphpart(i//9,pat,wall) for i in range(81)]
+    glyphTables.extend([(name+'L',vals),(name+'R',[int(f'{i:08b}'[::-1],2) for i in vals])])
+    gapTables.append((name+'G',[int(f'{glyphpart(i,pat,wall):04b}'[::-1],2)<<4 for i in range(8)]))
+for i,(n,v) in enumerate(glyphTables):
+    if i%3==0:A+='    align 256\n'
+    A+=table(n,v)
+for n,v in gapTables:A+='    align 8\n'+table(n,v)
+A+=table('StockColors',[0x8c,0x8a,0xae,0x8a,0x8c,0x8a,0x9c,0x0e])
 A+=table('Walls',[sum(1<<x for x,c in enumerate(r) if c=='#') for r in MAP])
-for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('YPos',[i*21+7 for i in range(8)]),('XSteps',[i*2 for i in range(8)]),('YSteps',[round(i*21/8) for i in range(8)]),('Bits',[1<<i for i in range(8)])]:A+=table(name,values)
-# RESP1 timing: after P0 draw (8 cycles), loop n times, then RESP1.
-# Approximate coarse X = 15*n-35; calibrate exact using emulator.
-xs=[16,32,48,64,96,112,128,144]
-ns=[round((x+35)/15) for x in xs]
-A+=table('DetailColor',[0,0x4e,0x9e,0xce,0x6e])
-A+=table('DetailEnable',[0,255,255,255,255])
 # Each index denotes 2 color clocks. Packed HMP high nibble, coarse delay low nibble.
-A+=table('FinePosition',[(((15*max(1,round((x+35)/15))-35-x)&15)<<4)|max(1,round((x+35)/15)) for x in range(0,160,2)])
-A+=table('SlotRowBase',[32*r for r in range(8)])
 A+=table('StockLeft',[r*2+(v&1) for r in range(8) for v in range(4)])
 A+=table('StockRight',[16+r*2+((v>>1)&1) for r in range(8) for v in range(4)])
-# P1 art pointer offsets. Vertical phase shifts toward the actual contact band,
-# capped at 4 raster lines to retain enough detail in the band. PF remains visible.
-art_offsets=[]
-for direction in range(3):
-    for phase in range(8):
-        shift=0 if direction==0 else [0,2,3,4,-4,-4,-3,-2][phase]*(1 if direction==1 else -1)
-        art_offsets.append((96 if phase&4 else 32)-shift)
-A+=table('ArtOffset',art_offsets)
 # Page-aligned sprite rows followed by zeros: a wrapped Y coordinate has
 # no accidental pixels anywhere outside the 10-line silhouette.
 # 8-bit double-width P0, human occupies high nibble and cart low nibble.
@@ -1973,13 +1990,6 @@ burstA=[1,4,10,15,6,15,5,9,2,8,4,1,0,0];burstB=[8,0,1,4,0,2,8,0,4,0,1,0,0,0]
 for name,h,c in [('PlayerWalkA',humanA,cart),('PlayerWalkB',humanB,cart),('PlayerBurstA',humanA,burstA),('PlayerBurstB',humanA,burstB)]:
     shape=[(a<<4)|b for a,b in zip(h,c)]
     A+='    align 256\n'+table(name,shape+[0]*(256-len(shape)))
-# Two identical sparse art pages; Y wrap jumps exactly 256 bytes, retaining data.
-rivalart=[0]*176
-ra=[0x60,0x60,0x60,0x20,0x60,0x78,0x4f,0x49,0x4f,0x45,0x50,0x90]
-rb=ra[:9]+[0x45,0x60,0x40]
-rivalart[32:44]=ra;rivalart[96:108]=rb
-A+='    align 256\n'+table('RivalArtMirror',rivalart)
-A+='    align 256\n'+table('RivalArtHigh',rivalart)
 A+='VideoEnd = *\n    IF VideoEnd > $ffb0\n    ERR\n    ENDIF\n'
 A+=gate(2)
 A+='    seg PresentationBank\n    org $3000\n    rorg $f000\nPresentation\n    lda #0\n    sta $1b\n    sta $1c\n    sta $0a\n    ldx #0\n    lda mode\n    cmp #2\n    beq PresentationRows\n    ldx #96\nPresentationRows\n    ldy #2\nPresentationLine\n    sta $02\n    lda ScreenColor,x\n    sta $08\n    lda ScreenL0,x\n    sta $0d\n    lda ScreenL1,x\n    sta $0e\n    lda ScreenL2,x\n    sta $0f\n    nop\n    nop\n    nop\n    lda ScreenR0,x\n    sta $0d\n    lda ScreenR1,x\n    sta $0e\n    lda ScreenR2,x\n    sta $0f\n    dey\n    bne PresentationLine\n    inx\n    cpx #96\n    beq PresentationDone\n    cpx #187\n    bne PresentationRows\nPresentationDone\n    lda #0\n    sta $0d\n    sta $0e\n    sta $0f\n    jmp $ffe2\n'
@@ -2020,6 +2030,24 @@ screens=[screen(True),screen(False)]
 rows=[r for data,c in screens for r in data];colors=[v for data,c in screens for v in c]
 for name,vals in [('ScreenColor',colors)]+[(n,[sum(r[o+j] << sh for j,sh in enumerate(shifts)) for r in rows]) for n,o,shifts in [('ScreenL0',0,[4,5,6,7]),('ScreenL1',4,list(range(7,-1,-1))),('ScreenL2',12,list(range(8))),('ScreenR0',20,[4,5,6,7]),('ScreenR1',24,list(range(7,-1,-1))),('ScreenR2',32,list(range(8)))]]:
     A+='    align 256\n'+table(name,vals)
+A+='\nPrepareArenaEntry\n    ; four row-code arrays use 32 bytes. rowCode3 is dead game-logic scratch.\n    ldx #7\nInitRowCodes\n    lda WallCode0,x\n    sta rowCode0,x\n    lda WallCode1,x\n    sta rowCode1,x\n    lda WallCode2,x\n    sta rowCode2,x\n    lda WallCode3,x\n    sta rowCode3,x\n    lda #0\n    sta rivalMasks,x\n    dex\n    bpl InitRowCodes\n    ldx #4\nPrepRivals\n    ; nearest contact tile is the mandatory PF fallback position.\n    lda rivalPhase,x\n    and #7\n    cmp #4\n    bcc PrepRivalOrigin\n    lda rivalDest,x\n    bne PrepRivalContact\n    beq PrepRivalContact\nPrepRivalOrigin\n    lda pos,x\nPrepRivalContact\n    sta oldtop\n    and #7\n    tay\n    lda Bits,y\n    sta item\n    lda oldtop\n    lsr\n    lsr\n    lsr\n    tay\n    lda rivalMasks,y\n    ora item\n    sta rivalMasks,y\n    tya\n    sta who\n    ; PF detail X uses 2-clock intermediate values, quantized to 4 clocks.\n    lda pos,x\n    and #7\n    tay\n    lda XPos,y\n    sta mask\n    lda rivalPhase,x\n    beq FineXDone\n    lda rivalDest,x\n    sec\n    sbc pos,x\n    cmp #1\n    beq FineRight\n    cmp #$ff\n    bne FineXDone\n    lda XPos,y\n    ldy rivalPhase,x\n    sta mask\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #4\n    bne FineLeftNormal\n    asl item\nFineLeftNormal\n    lda mask\n    sec\n    sbc item\n    sta mask\n    jmp FineXDone\nFineRight\n    ldy rivalPhase,x\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #3\n    bne FineRightNormal\n    asl item\nFineRightNormal\n    lda mask\n    clc\n    adc item\n    sta mask\nFineXDone\n    lda mask\n    lsr\n    lsr\n    tay\n    stx showplayer\n    ldx who\n    clc\n    lda Contribution0,y\n    adc rowCode0,x\n    sta rowCode0,x\n    clc\n    lda Contribution1,y\n    adc rowCode1,x\n    sta rowCode1,x\n    clc\n    lda Contribution2,y\n    adc rowCode2,x\n    sta rowCode2,x\n    clc\n    lda Contribution3,y\n    adc rowCode3,x\n    sta rowCode3,x\n    ldx showplayer\n    dex\n    beq PrepRivalsDone\n    jmp PrepRivals\nPrepRivalsDone\n    lda #0\n    sta stockFlags\n    lda owners+7\n    cmp #255\n    rol stockFlags\n    lda owners+6\n    cmp #255\n    rol stockFlags\n    lda owners+5\n    cmp #255\n    rol stockFlags\n    lda owners+4\n    cmp #255\n    rol stockFlags\n    lda owners+3\n    cmp #255\n    rol stockFlags\n    lda owners+2\n    cmp #255\n    rol stockFlags\n    lda owners+1\n    cmp #255\n    rol stockFlags\n    lda owners+0\n    cmp #255\n    rol stockFlags\n    lda #255\n    sta cashRow\n    lda moneylife\n    beq NoMoneyPrep\n    lda money\n    lsr\n    lsr\n    lsr\n    sta cashRow\n    lda money\n    and #7\n    tay\n    lda Bits,y\n    sta cashMask\nNoMoneyPrep\n    ; One double-width P0 contains independent human and cart nibbles.\n    ; P1 is reserved for the green banknote in this kernel.\n    lda #0\n    sta humanPtr\n    lda mode\n    cmp #1\n    bne ActivePlayerArt\n    ldx blast\n    lda #>PlayerBurstA\n    cpx #15\n    bcs SetPlayerArt\n    lda #>PlayerBurstB\n    bne SetPlayerArt\nActivePlayerArt\n    lda pPhase\n    and #4\n    beq HumanA\n    lda #>PlayerWalkB\n    bne SetPlayerArt\nHumanA\n    lda #>PlayerWalkA\nSetPlayerArt\n    sta humanPtr+1\n    lda #5\n    sta $04\n    lda #0\n    sta $05\n    lda pos\n    lsr\n    lsr\n    lsr\n    tax\n    lda YPos,x\n    sta moveY\n    lda pos\n    and #7\n    tax\n    lda XPos,x\n    sta moveX\n    ldy pPhase\n    beq PlayerPositioned\n    lda pDest\n    sec\n    sbc pos\n    cmp #8\n    beq SlideDown\n    cmp #$f8\n    beq SlideUp\n    cmp #1\n    beq SlideRight\n    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.\n    lda XSteps,y\n    cpx #4\n    bne SlideLeftOffset\n    asl\nSlideLeftOffset\n    sta item\n    lda moveX\n    sec\n    sbc item\n    sta moveX\n    jmp PlayerPositioned\nSlideRight\n    lda XSteps,y\n    cpx #3\n    bne SlideRightOffset\n    asl\nSlideRightOffset\n    clc\n    adc moveX\n    sta moveX\n    jmp PlayerPositioned\nSlideDown\n    lda YSteps,y\n    clc\n    adc moveY\n    sta moveY\n    jmp PlayerPositioned\nSlideUp\n    lda moveY\n    sec\n    sbc YSteps,y\n    sta moveY\nPlayerPositioned\n    lda moneylife\n    beq NoCashPosition\n    lda money\n    and #7\n    tax\n    lda XPos,x\n    clc\n    adc #4\n    ldx #1\n    jsr Position\nNoCashPosition\n    lda moveX\n    ldx #0\n    jsr Position\n    sta $02\n    sta $2a\n    sta $02\n    sta $2b\n    lda #0\n    sta $20\n    sta $21\n    lda #$0e\n    ldx mode\n    cpx #1\n    beq HumanColor\n    ldx grace\n    beq HumanColor\n    lda clock\n    and #8\n    beq GraceWhite\n    lda #$2e\n    bne HumanColor\nGraceWhite\n    lda #$0e\nHumanColor\n    sta $06\n    lda #$ce\n    sta $07\n    lda #0\n    sta $09\n    sta $0a\n    sta $0d\n    sta $1b\n    sta $1c\n    sta $1d\n    sta $1e\n    sta $1f\n    lda #4\n    ldx mode\n    cpx #1\n    bne PriorityReady\n    lda #0\nPriorityReady\n    sta reserve\n    jmp $ffd2\n\nPosition\n    sec\n    sta $02\nPosLoop\n    sbc #15\n    bcs PosLoop\n    eor #7\n    asl\n    asl\n    asl\n    asl\n    sta $20,x\n    sta $10,x\n    rts\n'
+for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('YPos',[i*22+7 for i in range(8)]),('XSteps',[i*2 for i in range(8)]),('YSteps',[round(i*22/8) for i in range(8)]),('Bits',[1<<i for i in range(8)])]:A+=table(name,values)
+# RESP1 timing: after P0 draw (8 cycles), loop n times, then RESP1.
+# Approximate coarse X = 15*n-35; calibrate exact using emulator.
+xs=[16,32,48,64,96,112,128,144]
+ns=[round((x+35)/15) for x in xs]
+
+for i in range(4):
+    A+=table('WallCode'+str(i),[8*(1 if r[2*i]=='#' else 0)+72*(1 if r[2*i+1]=='#' else 0) for r in MAP])
+contrib=[[] for _ in range(4)]
+for q in range(40):
+    tile,off=divmod(q,4);states=[0]*10;states[tile]=1+off
+    if off and tile<9:states[tile+1]=4+off
+    codes=[states[1]+9*states[2],states[3]+9*states[4],states[6]+9*states[7],states[8]+9*states[9]]
+    gap=states[5]
+    for i in range(3):codes[i]|=((gap>>i)&1)<<7
+    for i in range(4):contrib[i].append(codes[i])
+for i in range(4):A+='    align 64\n'+table('Contribution'+str(i),contrib[i])
 A+='PresentationEnd = *\n    IF PresentationEnd > $ffb0\n    ERR\n    ENDIF\n'
 A+=gate(3)
 Path('maze.asm').write_text(A)

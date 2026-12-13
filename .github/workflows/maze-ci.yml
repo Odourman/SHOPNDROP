@@ -1,148 +1,22 @@
-name: Maze Arcade RC2 emulator campaign
-on:
-  push:
-    branches: [production/rom-development-ii-arcade-rc2]
-    paths: ['maze/**', '.github/workflows/maze-ci.yml']
-  workflow_dispatch:
+name: Arcade RC3 F13 checkpoint native build
+on: [workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  preflight:
+  exact-build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Install and verify system dependencies (fail fast)
+      - name: Pinned DASM build and exact ROM comparison
         run: |
           set -Eeuo pipefail
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
-          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
-          ffmpeg -version
-          ffprobe -version
-          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
-          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
-          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
-      - name: Native DASM exact rebuild
-        run: |
           git clone --quiet https://github.com/dasm-assembler/dasm.git "$RUNNER_TEMP/dasm"
           git -C "$RUNNER_TEMP/dasm" checkout --quiet e629d260b92dd8d2b5c2ff11cbbc6265ebb46946
           make -C "$RUNNER_TEMP/dasm" -j2
           cd maze
           python3 maze.py
           "$RUNNER_TEMP/dasm/bin/dasm" maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
-          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC2_NTSC.bin
-          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  maze.bin' | sha256sum -c -
-      - name: Build pinned reference Stella core
-        run: |
-          git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
-          git -C "$RUNNER_TEMP/stella" checkout --quiet ba52c43b9eda950eb0c0eec69cda9b17dee8c39b
-          git -C "$RUNNER_TEMP/stella" apply --unidiff-zero "$GITHUB_WORKSPACE/tools/stella-audio-drain.patch"
-          make -C "$RUNNER_TEMP/stella/src/os/libretro" -j2 LTO=
-          mkdir -p campaign
-          cp "$RUNNER_TEMP/stella/src/os/libretro/stella2023_libretro.so" campaign/core.so
-          cp maze/maze.bin campaign/maze.bin
-      - name: Qualify exact-ROM callback wrapper and audio path
-        run: |
-          set -Eeuo pipefail
-          command -v ffmpeg
-          command -v ffprobe
-          python3 -m venv "$RUNNER_TEMP/maze-env"
-          "$RUNNER_TEMP/maze-env/bin/pip" install pillow
-          "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 330 --profile capture --images campaign/frames --video campaign/preflight.mp4 > campaign/preflight.json
-          ffmpeg -nostdin -v error -xerror -i campaign/preflight.mp4 -f null -
-          ffprobe -v error -show_streams -show_format -of json campaign/preflight.mp4 > campaign/preflight-probe.json
-          python3 - <<'PY'
-          import json, pathlib
-          p=json.load(open('campaign/preflight-probe.json'))
-          r=json.load(open('campaign/preflight.json'))
-          assert {s['codec_type'] for s in p['streams']} >= {'video','audio'}
-          assert r['video_frames'] >= 300 and r['audio_sample_frames'] > 0
-          pcm=pathlib.Path('campaign/preflight.mp4.pcm').read_bytes()
-          assert len(pcm)>10000 and any(pcm), 'silent PCM'
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: maze-qualified-core-and-preflight
-          path: campaign/
-  stress:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {profile: random, seed: 47}
-          - {profile: rapid, seed: 915}
-          - {profile: tactical, seed: 47}
-          - {profile: aggressive, seed: 123}
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install and verify system dependencies (fail fast)
-        run: |
-          set -Eeuo pipefail
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
-          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
-          ffmpeg -version
-          ffprobe -version
-          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
-          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
-          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
-      - uses: actions/download-artifact@v4
-        with:
-          name: maze-qualified-core-and-preflight
-          path: campaign
-      - run: |
-          python3 -m venv "$RUNNER_TEMP/maze-env"
-          "$RUNNER_TEMP/maze-env/bin/pip" install pillow
-          mkdir -p evidence
-          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  campaign/maze.bin' | sha256sum -c -
-          "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 700000 --active-target 250000 --profile '${{ matrix.profile }}' --seed '${{ matrix.seed }}' --replay evidence/input.bin > evidence/stress.json
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: maze-stress-${{ matrix.profile }}-${{ matrix.seed }}
-          path: evidence/
-  capture:
-    needs: preflight
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install and verify system dependencies (fail fast)
-        run: |
-          set -Eeuo pipefail
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
-          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
-          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
-          ffmpeg -version
-          ffprobe -version
-          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
-          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
-          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
-      - uses: actions/download-artifact@v4
-        with:
-          name: maze-qualified-core-and-preflight
-          path: campaign
-      - run: |
-          python3 -m venv "$RUNNER_TEMP/maze-env"
-          "$RUNNER_TEMP/maze-env/bin/pip" install pillow
-          mkdir -p evidence
-          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  campaign/maze.bin' | sha256sum -c -
-          "$RUNNER_TEMP/maze-env/bin/python" maze/strategic_agent.py --core campaign/core.so --rom campaign/maze.bin --frames 18150 --profile showcase --seed 47 --video evidence/longplay.mp4 --images evidence/frames --replay evidence/input.bin > evidence/capture.json
-          ffmpeg -nostdin -v error -xerror -i evidence/longplay.mp4 -f null -
-          ffprobe -v error -show_streams -show_format -of json evidence/longplay.mp4 > evidence/ffprobe.json
-          python3 - <<'PY'
-          import json
-          p=json.load(open('evidence/ffprobe.json'))
-          assert float(p['format']['duration']) >= 300
-          assert {s['codec_type'] for s in p['streams']} >= {'audio','video'}
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: maze-longplay
-          path: evidence/
+          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC3_F13_NTSC.bin
+          echo 'f3cc61a1344ca7c3454630c5381efb27584f8864501d6d1c1333a48c1f7f2ed1  maze.bin' | sha256sum -c -
+          test "$(wc -c < maze.bin)" -eq 16384

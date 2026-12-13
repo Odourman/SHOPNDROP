@@ -28,18 +28,19 @@ scenarios={
  'fast_rival_pay':state([57,59,16,20,23],[1]+[255]*7,[0,1,0,0,0],a94=[1],ade=[12]),
 }
 def run(name,commands):
- seq=[f'BREAK PC {F}','RUN','RUN','RUN','RUN',f'BREAK DROP PC {F}',*commands,'BREAK SP 0xf8',f'BREAK PC {VB}','RUN','CPU','TV','RIOT TIMER',f'BREAK DROP PC {VB}',f'BREAK PC {E}','RUN','CPU','TV',f'BREAK DROP PC {E}',f'BREAK PC {OS}','RUN','CPU','TV','RIOT TIMER',f'BREAK DROP PC {OS}',f'BREAK PC {F}','RUN','CPU','TV FRAME','QUIT']
+ seq=[f'BREAK PC {F}','RUN','RUN','RUN','RUN',f'BREAK DROP PC {F}',*commands,'BREAK SP 0xf8',f'BREAK PC {VB}','RUN','CPU','TV','RIOT TIMER',f'BREAK DROP PC {VB}',f'BREAK PC {E}','RUN','CPU','TV',f'BREAK DROP PC {E}',f'BREAK PC {OS}','RUN','CPU','TV','RIOT TIMER',f'BREAK DROP PC {OS}',f'BREAK PC {F}','RUN','CPU','TV FRAME',f'BREAK DROP PC {F}','STEP FRAME','TV FRAME','STEP FRAME','TV FRAME','QUIT']
  f=D/(name+'.script');f.write_text('\n'.join(seq)+'\n');p=subprocess.run([G,'headless',ROM],input=f'SCRIPT {f}\n',text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=25);o=p.stdout;(D/(name+'.log')).write_text(o)
  timers=re.findall(r'INTIM=0x([0-9a-f]+) remn=0x([0-9a-f]+).*?TIMINT=(\w+)',o)
  assert len(timers)==2,(name,o)
  vals=[dict(intim=int(i,16),remaining=int(j,16),underflow=k=='true',conservative_cycles=max(0,(int(i,16)-1)*64+int(j,16))) for i,j,k in timers]
  assert all(v['intim']>0 and not v['underflow'] for v in vals),(name,vals,o)
  assert 'break on SP' not in o and 'SP=f8' not in o,(name,o)
- assert 'total: 262' in o,(name,o)
- return dict(name=name,vblank=vals[0],overscan=vals[1],frame_lines=262,stack_floor_guard='PASS')
+ totals=[int(v) for v in re.findall(r'total: (\d+)',o)]
+ assert len(totals)==3 and totals[-2:]==[262,262],(name,totals,o)
+ return dict(name=name,vblank=vals[0],overscan=vals[1],frame_lines=262,actual_following_frame_totals=totals[-2:],stack_floor_guard='PASS')
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:res=list(ex.map(lambda t:run(*t),scenarios.items()))
 b=Path(ROM).read_bytes();assert len(b)==16384
-for off,n in [(0xfb0,6),(0xfc0,6),(0xfc6,6),(0xfd2,4),(0xfd6,6),(0xfdc,6),(0xfe2,6),(0xfe8,6),(0xffc,4)]:assert len({b[i*4096+off:i*4096+off+n] for i in range(4)})==1
+for off,n in [(0xfb0,6),(0xfc0,6),(0xfc6,6),(0xfcc,6),(0xfd2,4),(0xfd6,6),(0xfdc,6),(0xfe2,6),(0xfe8,6),(0xffc,4)]:assert len({b[i*4096+off:i*4096+off+n] for i in range(4)})==1
 assert b[-4:]==bytes([0xb0,0xff,0xb0,0xff]);assert sym['RamEnd']==0xf8
 out=dict(rom_sha256=hashlib.sha256(b).hexdigest(),fixtures=res,bank_gate_bytes='PASS',ram_end=hex(sym['RamEnd']),stack_reserved=8,classification='directed debugger fixtures, stack floor guard and actual RIOT timer samples; not exhaustive cycle trace')
 (D/'results.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))
