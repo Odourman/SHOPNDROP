@@ -1153,10 +1153,21 @@ Target
     ldy pos,x
     lda (ptr),y
     sta oldlo
+    ; An occasional exploratory legal turn breaks cycles even when the
+    ; preferred edge is unoccupied. Never explore while already at target.
+    cmp pos,x
+    beq CommitRival
+    lda rng
+    and #7
+    beq ExploreRival
     jsr RivalBlocked
     bcc CommitRival
-    ; Try legal alternate neighbors, rotating direction order by rival ID.
-    lda who
+ExploreRival
+    ; Break repeated reservation cycles: vary the first legal alternate
+    ; with the long-period RNG, clock and actor identity, not a fixed order.
+    lda rng
+    eor clock
+    eor who
     and #3
     sta direction
     lda #4

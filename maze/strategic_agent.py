@@ -38,7 +38,9 @@ def predict(r,horizon):
                     else:t=min(free,key=lambda j:(j-(rng^steps))&7)
                 else:t=8 if loads[k] else rng&7
             targets[k]=t;dest=SPAWN[t] if t<8 else CASH;q=ROUTE[dest][p[k]];other={p[j] for j in range(4) if j!=k}|{dests[j] for j in range(4) if j!=k and phases[j]}
-            if q in other:q=next((ADJ[p[k]][(who+j)&3] for j in range(4) if ADJ[p[k]][(who+j)&3] not in other and ADJ[p[k]][(who+j)&3]!=p[k]),p[k])
+            if q!=p[k] and (q in other or (rng&7)==0):
+                d0=(rng^clock^who)&3
+                q=next((ADJ[p[k]][(d0+j)&3] for j in range(4) if ADJ[p[k]][(d0+j)&3] not in other and ADJ[p[k]][(d0+j)&3]!=p[k]),p[k])
             if tick:
                 if MOTION and q!=p[k]:dests[k]=q;phases[k]=1
                 elif not MOTION:p[k]=q

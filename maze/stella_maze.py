@@ -88,7 +88,7 @@ def verify(r):
 def run(a):
     m=Stella(a.core,a.rom,bool(a.video or a.images));driver=Driver(a.profile,a.seed);counts=Counter();timeline=[];kinds=set();prev=None;tape=bytearray();pending=None
     if a.images:Path(a.images).mkdir(parents=True,exist_ok=True)
-    i=0
+    i=0; stall=0; rival_stall=0
     while i<a.frames and (not a.active_target or counts['active']<a.active_target):
         if i==30 and a.video:
             assert m.image is not None
@@ -103,6 +103,12 @@ def run(a):
             counts['best_observed']=min(counts.get('best_observed',0),s);counts['max_score']=max(counts.get('max_score',0),s);counts['max_progress']=max(counts.get('max_progress',0),r[0x5e]);events=[]
             if prev is not None:
                 ps=score(prev)
+                if r[30]==0 and prev[30]==0 and action!=RESET:
+                    stall=stall+1 if r[5:13]==prev[5:13] else 0
+                    rival_stall=rival_stall+1 if r[14:18]==prev[14:18] else 0
+                    counts['max_inventory_stall_frames']=max(counts['max_inventory_stall_frames'],stall)
+                    counts['max_rival_transaction_gap_frames']=max(counts['max_rival_transaction_gap_frames'],rival_stall)
+                else:stall=0;rival_stall=0
                 if prev[30] and not r[30]:events.append('start' if prev[30]==2 else 'restart')
                 if r[18]<prev[18]:events.append('hit');counts['spill']+=bool(prev[13])
                 if r[30]==1 and not prev[30]:events.append('game_over')

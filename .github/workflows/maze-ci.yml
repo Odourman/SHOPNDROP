@@ -32,7 +32,7 @@ jobs:
           python3 maze.py
           "$RUNNER_TEMP/dasm/bin/dasm" maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
           cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC2_NTSC.bin
-          echo '76202e85fe49128665205b9e5eb6380589f71376983b48edb28fbcfcf0907bce  maze.bin' | sha256sum -c -
+          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  maze.bin' | sha256sum -c -
       - name: Build pinned reference Stella core
         run: |
           git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
@@ -99,7 +99,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/maze-env"
           "$RUNNER_TEMP/maze-env/bin/pip" install pillow
           mkdir -p evidence
-          echo '76202e85fe49128665205b9e5eb6380589f71376983b48edb28fbcfcf0907bce  campaign/maze.bin' | sha256sum -c -
+          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  campaign/maze.bin' | sha256sum -c -
           "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 700000 --active-target 250000 --profile '${{ matrix.profile }}' --seed '${{ matrix.seed }}' --replay evidence/input.bin > evidence/stress.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -131,7 +131,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/maze-env"
           "$RUNNER_TEMP/maze-env/bin/pip" install pillow
           mkdir -p evidence
-          echo '76202e85fe49128665205b9e5eb6380589f71376983b48edb28fbcfcf0907bce  campaign/maze.bin' | sha256sum -c -
+          echo 'c2b67c1c231c3fef3efad3701bdc8a3fda3fd6923a91b9a89c92b63971e04864  campaign/maze.bin' | sha256sum -c -
           "$RUNNER_TEMP/maze-env/bin/python" maze/strategic_agent.py --core campaign/core.so --rom campaign/maze.bin --frames 18150 --profile showcase --seed 47 --video evidence/longplay.mp4 --images evidence/frames --replay evidence/input.bin > evidence/capture.json
           ffmpeg -nostdin -v error -xerror -i evidence/longplay.mp4 -f null -
           ffprobe -v error -show_streams -show_format -of json evidence/longplay.mp4 > evidence/ffprobe.json
