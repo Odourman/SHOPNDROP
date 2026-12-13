@@ -1,0 +1,25 @@
+{
+  "status": "GRAPHICS_LAB_I_RESEARCH_COMPLETE_WITH_LIMITATIONS / NO_PROMOTION",
+  "authority": "https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7676903673",
+  "frozen_commit": "6171411066c3358b282f39d677f8c96baa119dcb",
+  "baseline_rom_sha256": "fc60649ac41a0fe0a613ccc87926f5298786f008624dfb2a5d52bc2e8d6c1a5f",
+  "archive": {
+    "url": "https://drive.google.com/file/d/1s5fQPxR-0QxEX35VXn1zjdhk2wpn3MBU/view",
+    "sha256": "40c28d7652a29743dc9781c97775688e86298fd190667f43920aeedc2755ac2b",
+    "verified_entries": 2529,
+    "manifest_sha256": "702eb58774f683ceb6ee9e876b9d7b6741d749f77ea778b535df0ef22f05f460",
+    "bytes": 5943041
+  },
+  "source_generator_sha256": "986262f3742cde84eee78f5638731eb2b5740490da7dd6cd715283b4b0a16ef0",
+  "report_sha256": "17d0644d5e7bd82f5c0f6532fc3be73d723e01bece9d1331330e8c58130a69eb",
+  "roms": {
+    "A_outline": "a5d5a6e2787a44ede79b156eeb2dbcf17c23210311d6fef57de731132fdd953f",
+    "B_color_separation": "f2a6260f67fa94268f06829c33af2ca740d9471dbd46e98490d53e2a99b1eefd",
+    "C_anchor_outline": "2d0264294a09fc5a3ff242236a1b86a7de9aed90df745e00785cd244c8fb43d2",
+    "D_hybrid": "462762f4cb9155656edde662bde5ec8c7b74cf5a9108385d2d7617a6f3764aec",
+    "E_solid_hybrid": "4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8"
+  },
+  "recommendation": "E only after separate MAIN approval; no product acceptance; contact fairness open",
+  "format": "NTSC standard F6; 16384 bytes",
+  "readme": "The generator expects the root layout of the verified evidence archive, not the production branch layout. Exact binary artifacts, generated source, raw captures, videos, tests and full manifest are in the archive."
+}
