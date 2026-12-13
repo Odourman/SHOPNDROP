@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Gopher2600 developer tests; fixtures are explicit, not controller-only."""
+import os,re,subprocess,sys,json
+from pathlib import Path
+G=os.environ.get('GOPHER2600','gopher2600')
+ROM='maze.bin'
+FRAME='0xf018'
+# Execute to game-frame entry, modify RAM only when requested, then run one frame.
+def probe(commands,n=1):
+    seq=[f'BREAK PC {FRAME}','RUN',*commands,*(['RUN']*n),'RAM','TV FRAME','QUIT']
+    out=subprocess.check_output([G,'headless',ROM],input=('\n'.join(seq)+'\n').encode(),stderr=subprocess.STDOUT,timeout=20).decode()
+    if '* unrecognised' in out or '* ports:' in out: raise AssertionError(out)
+    ram=[]
+    for line in out.splitlines():
+        if re.match(r'^000000[0-7]0 ',line):
+            ram.extend(int(x,16) for x in line.split('|')[0].split()[1:])
+    assert len(ram)==128,out
+    return ram,out
+
+def poke(addr,*values):return f'POKE 0x{addr:02x} '+' '.join(str(v) for v in values)
+def base(pos,owners=None,cargo=None,**kwargs):
+    return [poke(0x80,*pos),poke(0x85,*(owners or [255]*8)),poke(0x8d,*(cargo or [0]*5)),poke(0x94,1),*([poke(int(k[1:],16),*v) for k,v in kwargs.items()])]
+def value(r):return (-1 if r[0x17] else 1)*(int(f'{r[0x16]:02x}{r[0x15]:02x}'))
+def invariant(r):
+    assert all(v in [0,1,2,3,4,255] for v in r[5:13]);assert [r[5:13].count(i) for i in range(5)]==r[13:18]
+results=[]
+def check(name,cmd,expect,n=1):
+    r,out=probe(cmd,n);invariant(r);assert expect(r),f'{name}: {r[:40]}\n{out}'
+    results.append({'test':name,'result':'PASS','score':value(r),'lives':r[18],'positions':r[:5],'cargo':r[13:18]})
+    Path('fixture-'+name+'.log').write_text(out)
+# Avoid spawn at unrelated actors unless test deliberately requests it.
+check('partial_checkout',base([59,1,6,16,23],[0]+[255]*7,[1,0,0,0,0]),lambda r:value(r)==-40 and r[13]==0 and r[5]==255)
+check('full_checkout',base([59,1,6,16,23],[0]*4+[255]*4,[4,0,0,0,0]),lambda r:value(r)==-370 and r[13]==0 and r[5:9]==[255]*4)
+check('rival_checkout',base([56,59,6,16,23],[1]+[255]*7,[0,1,0,0,0]),lambda r:value(r)==0 and r[14]==0 and r[5]==255)
+# Player first wins shared stock; grace prevents contact penalty in this isolated test.
+check('shared_stock',base([0,0,6,16,23],a93=[10]),lambda r:r[5]==0 and r[13]==1 and r[14]==0)
+check('empty_hit',base([1,1,6,16,23],a95=[0x50,1,1]),lambda r:r[18]==2 and r[19]==60 and value(r)==-150 and r[0]==1)
+check('loaded_hit',base([1,1,6,16,23],[0,0,255,255,255,255,255,255],[2,0,0,0,0],a95=[0x50,1,1]),lambda r:r[18]==2 and r[13]==0 and r[5:7]==[255,255] and value(r)==-150)
+check('grace',base([1,1,6,16,23],a93=[10]),lambda r:r[18]==3 and r[19]==9)
+check('last_life',base([1,1,6,16,23],a92=[1],a95=[0x50,1,1]),lambda r:r[18]==0 and r[30]==1 and r[31]==30 and r[24:27]==[0x50,1,1])
+check('money_negative_to_positive',base([1,2,6,16,23],a95=[0x40,0,1],a9c=[1,100]),lambda r:value(r)==60 and r[29]==0)
+check('money_negative_stays_negative',base([1,2,6,16,23],a95=[0,5,1],a9c=[1,100]),lambda r:value(r)==-400 and r[29]==0)
+check('purchase_positive_to_negative',base([59,1,6,16,23],[0]+[255]*7,[1,0,0,0,0],a95=[0x20,0,0]),lambda r:value(r)==-20)
+check('positive_saturation',base([1,2,6,16,23],a95=[0x90,0x99,0],a9c=[1,100]),lambda r:value(r)==9999)
+check('negative_saturation',base([59,1,6,16,23],[0]+[255]*7,[1,0,0,0,0],a95=[0x90,0x99,1]),lambda r:value(r)==-9999)
+# Controller direction is qualified independently of RAM fixtures.
+r,out=probe(['STICK LEFT RIGHT'],12);invariant(r);assert r[0]==57,r[:5];results.append({'test':'controller_right','result':'PASS','positions':r[:5]});Path('controller-right.log').write_text(out)
+print(json.dumps(results,indent=2));Path('fixture-results.json').write_text(json.dumps(results,indent=2)+'\n')
