@@ -132,7 +132,10 @@ Frame
     cmp #1
     bne ArenaVBlank
     lda blast
-    bne ArenaVBlank
+    bne BlastVBlank
+    lda #41
+    bne SetVBlank
+BlastVBlank
     lda #41
     bne SetVBlank
 ArenaVBlank
