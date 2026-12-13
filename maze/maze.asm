@@ -155,7 +155,6 @@ ResetItems
     sta owners,x
     dex
     bpl ResetItems
-    jsr MakeStock
     rts
 Logic
     inc clock
@@ -667,7 +666,7 @@ Fatal
     lda #0
     sta clock
     jsr Record
-    jmp MakeStock
+    rts
 Pickups
     ldx #0
     lda pPhase
@@ -792,9 +791,9 @@ ActorsDone
     lda #1
     sta delta+1
     jsr Apply
-    jmp MakeStock
+    rts
 MakeStockJump
-    jmp MakeStock
+    rts
 RivalBlocked
     ldx #4
 BlockedLoop
@@ -1137,10 +1136,6 @@ SoundFrequency
     .byte 0,7,4,18,12
 MoneySpawn
     .byte 1,6,16,23,33,38,48,54
-LogicBits
-    .byte 1,2,4,8,16,32,64,128
-Spawn
-    .byte 0,7,18,21,32,39,50,53
 StartPos
     .byte 57,0,7,32,39
 Caps
@@ -1208,24 +1203,6 @@ MakeHUD
     cmp #2
     bne NotTitle
     rts
-    lda clock
-    and #64
-    bne TitlePrompt
-    ldx #7
-TitleCopy
-    lda TitleText,x
-    sta chars,x
-    dex
-    bpl TitleCopy
-    jmp HUDStart
-TitlePrompt
-    ldx #7
-PromptCopy
-    lda PromptText,x
-    sta chars,x
-    dex
-    bpl PromptCopy
-    jmp HUDStart
 NotTitle
     lda scorelo
     sta oldlo
@@ -1353,10 +1330,6 @@ FastHUD
     lda chars+6
     sta hud+3
     rts
-TitleText
-    .byte 13,14,15,16,18,19,15,16
-PromptText
-    .byte 20,21,19,22,16,32,24,33
 Banner
     .byte 20,21,17,24,32,30,30,30
 BestText
@@ -2768,8 +2741,6 @@ WheelGlyphG
     .byte 0,160,64,128,0,16,32,80
 StockColors
     .byte 42,168,42,168,42,168,42,14
-Walls
-    .byte 24,70,0,178,36,38,128,129
     align 256
 PlayerWalkA
     .byte 96,96,96,32,96,120,79,73,73,79,80,85,144,144,0,0
@@ -3033,6 +3004,7 @@ ScreenR2
 
 PrepareArenaEntry
     ; four row-code arrays use 32 bytes. rowCode3 is dead game-logic scratch.
+    ldy #0
     ldx #7
 InitRowCodes
     lda WallCode0,x
@@ -3043,8 +3015,7 @@ InitRowCodes
     sta rowCode2,x
     lda WallCode3,x
     sta rowCode3,x
-    lda #0
-    sta rivalMasks,x
+    sty rivalMasks,x
     dex
     bpl InitRowCodes
     ldx #4
@@ -3055,8 +3026,7 @@ PrepRivals
     cmp #4
     bcc PrepRivalOrigin
     lda rivalDest,x
-    bne PrepRivalContact
-    beq PrepRivalContact
+    jmp PrepRivalContact
 PrepRivalOrigin
     lda pos,x
 PrepRivalContact
@@ -3090,9 +3060,7 @@ PrepRivalContact
     beq FineRight
     cmp #$ff
     bne FineXDone
-    lda XPos,y
     ldy rivalPhase,x
-    sta mask
     lda XSteps,y
     sta item
     lda pos,x
@@ -3131,15 +3099,12 @@ FineXDone
     lda Contribution0,y
     adc rowCode0,x
     sta rowCode0,x
-    clc
     lda Contribution1,y
     adc rowCode1,x
     sta rowCode1,x
-    clc
     lda Contribution2,y
     adc rowCode2,x
     sta rowCode2,x
-    clc
     lda Contribution3,y
     adc rowCode3,x
     sta rowCode3,x
@@ -3148,8 +3113,6 @@ FineXDone
     beq PrepRivalsDone
     jmp PrepRivals
 PrepRivalsDone
-    lda #0
-    sta stockFlags
     lda owners+7
     cmp #255
     rol stockFlags
@@ -3183,11 +3146,6 @@ PrepRivalsDone
     lsr
     lsr
     sta cashRow
-    lda money
-    and #7
-    tay
-    lda Bits,y
-    sta cashMask
 NoMoneyPrep
     ; One double-width P0 contains independent human and cart nibbles.
     ; P1 is reserved for the green banknote in this kernel.

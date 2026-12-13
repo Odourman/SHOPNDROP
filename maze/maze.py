@@ -981,7 +981,6 @@ ResetItems
     sta owners,x
     dex
     bpl ResetItems
-    jsr MakeStock
     rts
 Logic
     inc clock
@@ -1493,7 +1492,7 @@ Fatal
     lda #0
     sta clock
     jsr Record
-    jmp MakeStock
+    rts
 Pickups
     ldx #0
     lda pPhase
@@ -1618,9 +1617,9 @@ ActorsDone
     lda #1
     sta delta+1
     jsr Apply
-    jmp MakeStock
+    rts
 MakeStockJump
-    jmp MakeStock
+    rts
 RivalBlocked
     ldx #4
 BlockedLoop
@@ -1840,24 +1839,6 @@ MakeHUD
     cmp #2
     bne NotTitle
     rts
-    lda clock
-    and #64
-    bne TitlePrompt
-    ldx #7
-TitleCopy
-    lda TitleText,x
-    sta chars,x
-    dex
-    bpl TitleCopy
-    jmp HUDStart
-TitlePrompt
-    ldx #7
-PromptCopy
-    lda PromptText,x
-    sta chars,x
-    dex
-    bpl PromptCopy
-    jmp HUDStart
 NotTitle
     lda scorelo
     sta oldlo
@@ -2123,9 +2104,8 @@ A+=table('RivalSchedule',[0 if i in ticks else 1 for ticks in schedules[PROFILE]
 A+=table('ValueOrder' ,[5,4,7,6,3,2,1,0])
 A+=table('SoundControl',[0,4,4,7,8])
 A+=table('SoundFrequency',[0,7,4,18,12])
-for name,values in [('MoneySpawn',[1,6,16,23,33,38,48,54]),('LogicBits',[1<<i for i in range(8)]),('Spawn',spawn),('StartPos',[57,0,7,32,39]),('Caps',[4,1,2,3,4]),('Prices',[0x40,0x80,0,0x50,0,0x40,0x60,0x80]),('PriceHi',[0,0,1,1,2,2,1,1])]:A+=table(name,values)
+for name,values in [('MoneySpawn',[1,6,16,23,33,38,48,54]),('StartPos',[57,0,7,32,39]),('Caps',[4,1,2,3,4]),('Prices',[0x40,0x80,0,0x50,0,0x40,0x60,0x80]),('PriceHi',[0,0,1,1,2,2,1,1])]:A+=table(name,values)
 A+=table('ItemAtTile',[spawn.index(i) if i in spawn else 255 for i in range(64)])
-A=A.replace('lda Bits,y','lda LogicBits,y')
 A+='LogicEnd = *\n    IF LogicEnd > $ffb0\n    ERR\n    ENDIF\n'
 # All gates are at the same physical offsets in all four banks.
 def gate(bank):
@@ -2180,7 +2160,7 @@ font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','7
 letters={'S':'74717','H':'55755','O':'75557','P':'75744','N':'57755','D':'65556','R':'75655','F':'74744','I':'72227','E':'74747','G':'74557','A':'25755','M':'57755','V':'55552','U':'55557','T':'72222','!':'22202',' ':'00000','B':'65656','L':'44447','Y':'55522'}
 letter_index={k:i+len(font) for i,k in enumerate(letters)}
 font+=list(letters.values())
-for name,label in [('TitleText','SHOPDROP'),('PromptText','FIREPLAY'),('Banner','FINAL   '),('BestText','BEST    ')]:
+for name,label in [('Banner','FINAL   '),('BestText','BEST    ')]:
     A+=table(name,[letter_index[c] for c in label])
 for name,label in [('FinalMask','FINAL   '),('BestMask','BEST    ')]:
     out=[]
@@ -2260,7 +2240,6 @@ for i,(n,v) in enumerate(glyphTables):
     A+=table(n,v)
 for n,v in gapTables:A+='    align 8\n'+table(n,v)
 A+=table('StockColors',[0x2a,0xa8,0x2a,0xa8,0x2a,0xa8,0x2a,0x0e])
-A+=table('Walls',[sum(1<<x for x,c in enumerate(r) if c=='#') for r in MAP])
 # Each index denotes 2 color clocks. Packed HMP high nibble, coarse delay low nibble.
 # Page-aligned sprite rows followed by zeros: a wrapped Y coordinate has
 # no accidental pixels anywhere outside the 10-line silhouette.
@@ -2324,7 +2303,7 @@ screens=[screen(True),screen(False)]
 rows=[r for data,c in screens for r in data];colors=[v for data,c in screens for v in c]
 for name,vals in [('ScreenColor',colors)]+[(n,[sum(r[o+j] << sh for j,sh in enumerate(shifts)) for r in rows]) for n,o,shifts in [('ScreenL0',0,[4,5,6,7]),('ScreenL1',4,list(range(7,-1,-1))),('ScreenL2',12,list(range(8))),('ScreenR0',20,[4,5,6,7]),('ScreenR1',24,list(range(7,-1,-1))),('ScreenR2',32,list(range(8)))]]:
     A+='    align 256\n'+table(name,vals)
-A+='\nPrepareArenaEntry\n    ; four row-code arrays use 32 bytes. rowCode3 is dead game-logic scratch.\n    ldx #7\nInitRowCodes\n    lda WallCode0,x\n    sta rowCode0,x\n    lda WallCode1,x\n    sta rowCode1,x\n    lda WallCode2,x\n    sta rowCode2,x\n    lda WallCode3,x\n    sta rowCode3,x\n    lda #0\n    sta rivalMasks,x\n    dex\n    bpl InitRowCodes\n    ldx #4\nPrepRivals\n    ; nearest contact tile is the mandatory PF fallback position.\n    lda rivalPhase,x\n    and #7\n    cmp #4\n    bcc PrepRivalOrigin\n    lda rivalDest,x\n    bne PrepRivalContact\n    beq PrepRivalContact\nPrepRivalOrigin\n    lda pos,x\nPrepRivalContact\n    sta oldtop\n    and #7\n    tay\n    lda Bits,y\n    sta item\n    lda oldtop\n    lsr\n    lsr\n    lsr\n    tay\n    lda rivalMasks,y\n    ora item\n    sta rivalMasks,y\n    tya\n    sta who\n    ; PF detail X uses 2-clock intermediate values, quantized to 4 clocks.\n    lda pos,x\n    and #7\n    tay\n    lda XPos,y\n    sta mask\n    lda rivalPhase,x\n    beq FineXDone\n    lda rivalDest,x\n    sec\n    sbc pos,x\n    cmp #1\n    beq FineRight\n    cmp #$ff\n    bne FineXDone\n    lda XPos,y\n    ldy rivalPhase,x\n    sta mask\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #4\n    bne FineLeftNormal\n    asl item\nFineLeftNormal\n    lda mask\n    sec\n    sbc item\n    sta mask\n    jmp FineXDone\nFineRight\n    ldy rivalPhase,x\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #3\n    bne FineRightNormal\n    asl item\nFineRightNormal\n    lda mask\n    clc\n    adc item\n    sta mask\nFineXDone\n    lda mask\n    lsr\n    lsr\n    tay\n    stx showplayer\n    ldx who\n    clc\n    lda Contribution0,y\n    adc rowCode0,x\n    sta rowCode0,x\n    clc\n    lda Contribution1,y\n    adc rowCode1,x\n    sta rowCode1,x\n    clc\n    lda Contribution2,y\n    adc rowCode2,x\n    sta rowCode2,x\n    clc\n    lda Contribution3,y\n    adc rowCode3,x\n    sta rowCode3,x\n    ldx showplayer\n    dex\n    beq PrepRivalsDone\n    jmp PrepRivals\nPrepRivalsDone\n    lda #0\n    sta stockFlags\n    lda owners+7\n    cmp #255\n    rol stockFlags\n    lda owners+6\n    cmp #255\n    rol stockFlags\n    lda owners+5\n    cmp #255\n    rol stockFlags\n    lda owners+4\n    cmp #255\n    rol stockFlags\n    lda owners+3\n    cmp #255\n    rol stockFlags\n    lda owners+2\n    cmp #255\n    rol stockFlags\n    lda owners+1\n    cmp #255\n    rol stockFlags\n    lda owners+0\n    cmp #255\n    rol stockFlags\n    lda #255\n    sta cashRow\n    lda moneylife\n    beq NoMoneyPrep\n    lda money\n    lsr\n    lsr\n    lsr\n    sta cashRow\n    lda money\n    and #7\n    tay\n    lda Bits,y\n    sta cashMask\nNoMoneyPrep\n    ; One double-width P0 contains independent human and cart nibbles.\n    ; P1 is reserved for the green banknote in this kernel.\n    lda #0\n    sta humanPtr\n    lda mode\n    cmp #1\n    bne ActivePlayerArt\n    ldx blast\n    lda #>PlayerBurstA\n    cpx #15\n    bcs SetPlayerArt\n    lda #>PlayerBurstB\n    bne SetPlayerArt\nActivePlayerArt\n    lda pPhase\n    and #4\n    beq HumanA\n    lda #>PlayerWalkB\n    bne SetPlayerArt\nHumanA\n    lda #>PlayerWalkA\nSetPlayerArt\n    sta humanPtr+1\n    lda #5\n    sta $04\n    lda #0\n    sta $05\n    lda pos\n    lsr\n    lsr\n    lsr\n    tax\n    lda YPos,x\n    sta moveY\n    lda pos\n    and #7\n    tax\n    lda XPos,x\n    sta moveX\n    ldy pPhase\n    beq PlayerPositioned\n    lda pDest\n    sec\n    sbc pos\n    cmp #8\n    beq SlideDown\n    cmp #$f8\n    beq SlideUp\n    cmp #1\n    beq SlideRight\n    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.\n    lda XSteps,y\n    cpx #4\n    bne SlideLeftOffset\n    asl\nSlideLeftOffset\n    sta item\n    lda moveX\n    sec\n    sbc item\n    sta moveX\n    jmp PlayerPositioned\nSlideRight\n    lda XSteps,y\n    cpx #3\n    bne SlideRightOffset\n    asl\nSlideRightOffset\n    clc\n    adc moveX\n    sta moveX\n    jmp PlayerPositioned\nSlideDown\n    lda YSteps,y\n    clc\n    adc moveY\n    sta moveY\n    jmp PlayerPositioned\nSlideUp\n    lda moveY\n    sec\n    sbc YSteps,y\n    sta moveY\nPlayerPositioned\n    lda moneylife\n    beq NoCashPosition\n    lda money\n    and #7\n    tax\n    lda XPos,x\n    clc\n    adc #4\n    ldx #1\n    jsr Position\nNoCashPosition\n    lda moveX\n    ldx #0\n    jsr Position\n    sta $02\n    sta $2a\n    sta $02\n    sta $2b\n    lda #0\n    sta $20\n    sta $21\n    lda #$0e\n    ldx mode\n    cpx #1\n    beq HumanColor\n    ldx grace\n    beq HumanColor\n    lda clock\n    and #8\n    beq GraceWhite\n    lda #$2e\n    bne HumanColor\nGraceWhite\n    lda #$0e\nHumanColor\n    sta $06\n    lda #$ce\n    sta $07\n    lda #0\n    sta $09\n    sta $0a\n    sta $0d\n    sta $1b\n    sta $1c\n    sta $1d\n    sta $1e\n    sta $1f\n    lda #4\n    ldx mode\n    cpx #1\n    bne PriorityReady\n    lda #0\nPriorityReady\n    sta reserve\n    jmp $ffd2\n\nPosition\n    sec\n    sta $02\nPosLoop\n    sbc #15\n    bcs PosLoop\n    eor #7\n    asl\n    asl\n    asl\n    asl\n    sta $20,x\n    sta $10,x\n    rts\n'
+A+='\nPrepareArenaEntry\n    ; four row-code arrays use 32 bytes. rowCode3 is dead game-logic scratch.\n    ldy #0\n    ldx #7\nInitRowCodes\n    lda WallCode0,x\n    sta rowCode0,x\n    lda WallCode1,x\n    sta rowCode1,x\n    lda WallCode2,x\n    sta rowCode2,x\n    lda WallCode3,x\n    sta rowCode3,x\n    sty rivalMasks,x\n    dex\n    bpl InitRowCodes\n    ldx #4\nPrepRivals\n    ; nearest contact tile is the mandatory PF fallback position.\n    lda rivalPhase,x\n    and #7\n    cmp #4\n    bcc PrepRivalOrigin\n    lda rivalDest,x\n    jmp PrepRivalContact\nPrepRivalOrigin\n    lda pos,x\nPrepRivalContact\n    sta oldtop\n    and #7\n    tay\n    lda Bits,y\n    sta item\n    lda oldtop\n    lsr\n    lsr\n    lsr\n    tay\n    lda rivalMasks,y\n    ora item\n    sta rivalMasks,y\n    tya\n    sta who\n    ; PF detail X uses 2-clock intermediate values, quantized to 4 clocks.\n    lda pos,x\n    and #7\n    tay\n    lda XPos,y\n    sta mask\n    lda rivalPhase,x\n    beq FineXDone\n    lda rivalDest,x\n    sec\n    sbc pos,x\n    cmp #1\n    beq FineRight\n    cmp #$ff\n    bne FineXDone\n    ldy rivalPhase,x\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #4\n    bne FineLeftNormal\n    asl item\nFineLeftNormal\n    lda mask\n    sec\n    sbc item\n    sta mask\n    jmp FineXDone\nFineRight\n    ldy rivalPhase,x\n    lda XSteps,y\n    sta item\n    lda pos,x\n    and #7\n    cmp #3\n    bne FineRightNormal\n    asl item\nFineRightNormal\n    lda mask\n    clc\n    adc item\n    sta mask\nFineXDone\n    lda mask\n    lsr\n    lsr\n    tay\n    stx showplayer\n    ldx who\n    clc\n    lda Contribution0,y\n    adc rowCode0,x\n    sta rowCode0,x\n    lda Contribution1,y\n    adc rowCode1,x\n    sta rowCode1,x\n    lda Contribution2,y\n    adc rowCode2,x\n    sta rowCode2,x\n    lda Contribution3,y\n    adc rowCode3,x\n    sta rowCode3,x\n    ldx showplayer\n    dex\n    beq PrepRivalsDone\n    jmp PrepRivals\nPrepRivalsDone\n    lda owners+7\n    cmp #255\n    rol stockFlags\n    lda owners+6\n    cmp #255\n    rol stockFlags\n    lda owners+5\n    cmp #255\n    rol stockFlags\n    lda owners+4\n    cmp #255\n    rol stockFlags\n    lda owners+3\n    cmp #255\n    rol stockFlags\n    lda owners+2\n    cmp #255\n    rol stockFlags\n    lda owners+1\n    cmp #255\n    rol stockFlags\n    lda owners+0\n    cmp #255\n    rol stockFlags\n    lda #255\n    sta cashRow\n    lda moneylife\n    beq NoMoneyPrep\n    lda money\n    lsr\n    lsr\n    lsr\n    sta cashRow\nNoMoneyPrep\n    ; One double-width P0 contains independent human and cart nibbles.\n    ; P1 is reserved for the green banknote in this kernel.\n    lda #0\n    sta humanPtr\n    lda mode\n    cmp #1\n    bne ActivePlayerArt\n    ldx blast\n    lda #>PlayerBurstA\n    cpx #15\n    bcs SetPlayerArt\n    lda #>PlayerBurstB\n    bne SetPlayerArt\nActivePlayerArt\n    lda pPhase\n    and #4\n    beq HumanA\n    lda #>PlayerWalkB\n    bne SetPlayerArt\nHumanA\n    lda #>PlayerWalkA\nSetPlayerArt\n    sta humanPtr+1\n    lda #5\n    sta $04\n    lda #0\n    sta $05\n    lda pos\n    lsr\n    lsr\n    lsr\n    tax\n    lda YPos,x\n    sta moveY\n    lda pos\n    and #7\n    tax\n    lda XPos,x\n    sta moveX\n    ldy pPhase\n    beq PlayerPositioned\n    lda pDest\n    sec\n    sbc pos\n    cmp #8\n    beq SlideDown\n    cmp #$f8\n    beq SlideUp\n    cmp #1\n    beq SlideRight\n    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.\n    lda XSteps,y\n    cpx #4\n    bne SlideLeftOffset\n    asl\nSlideLeftOffset\n    sta item\n    lda moveX\n    sec\n    sbc item\n    sta moveX\n    jmp PlayerPositioned\nSlideRight\n    lda XSteps,y\n    cpx #3\n    bne SlideRightOffset\n    asl\nSlideRightOffset\n    clc\n    adc moveX\n    sta moveX\n    jmp PlayerPositioned\nSlideDown\n    lda YSteps,y\n    clc\n    adc moveY\n    sta moveY\n    jmp PlayerPositioned\nSlideUp\n    lda moveY\n    sec\n    sbc YSteps,y\n    sta moveY\nPlayerPositioned\n    lda moneylife\n    beq NoCashPosition\n    lda money\n    and #7\n    tax\n    lda XPos,x\n    clc\n    adc #4\n    ldx #1\n    jsr Position\nNoCashPosition\n    lda moveX\n    ldx #0\n    jsr Position\n    sta $02\n    sta $2a\n    sta $02\n    sta $2b\n    lda #0\n    sta $20\n    sta $21\n    lda #$0e\n    ldx mode\n    cpx #1\n    beq HumanColor\n    ldx grace\n    beq HumanColor\n    lda clock\n    and #8\n    beq GraceWhite\n    lda #$2e\n    bne HumanColor\nGraceWhite\n    lda #$0e\nHumanColor\n    sta $06\n    lda #$ce\n    sta $07\n    lda #0\n    sta $09\n    sta $0a\n    sta $0d\n    sta $1b\n    sta $1c\n    sta $1d\n    sta $1e\n    sta $1f\n    lda #4\n    ldx mode\n    cpx #1\n    bne PriorityReady\n    lda #0\nPriorityReady\n    sta reserve\n    jmp $ffd2\n\nPosition\n    sec\n    sta $02\nPosLoop\n    sbc #15\n    bcs PosLoop\n    eor #7\n    asl\n    asl\n    asl\n    asl\n    sta $20,x\n    sta $10,x\n    rts\n'
 for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('YPos',[i*22+7 for i in range(8)]),('XSteps',[i*2 for i in range(8)]),('YSteps',[round(i*22/8) for i in range(8)]),('Bits',[1<<i for i in range(8)])]:A+=table(name,values)
 # RESP1 timing: after P0 draw (8 cycles), loop n times, then RESP1.
 # Approximate coarse X = 15*n-35; calibrate exact using emulator.
