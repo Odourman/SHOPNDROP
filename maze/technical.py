@@ -7,7 +7,7 @@ F='0xf000 & BANK 2';VB=f'0x{sym["WaitVB"]:04x} & BANK 2';OS=f'0x{sym["WaitOS"]:0
 D=Path('technical');D.mkdir(exist_ok=True)
 def poke(addr,*v):return f'POKE 0x{addr:02x} '+' '.join(str(x) for x in v)
 def state(pos,owners=None,cargo=None,**kw):
- return [poke(0x80,*pos),poke(0x85,*(owners or [255]*8)),poke(0x8d,*(cargo or [0]*5)),poke(0x92,3,0,1),poke(0x9c,23,0,0,0),poke(0xeb,pos[0],0,255,pos[0]),*[poke(int(k[1:],16),*v) for k,v in kw.items()]]
+ return [poke(0x80,*pos),poke(0x85,*(owners or [255]*8)),poke(0x8d,*(cargo or [0]*5)),poke(0x92,3,0,1),poke(0x9c,23,0,0,0),poke(0xeb,pos[0],0,255,pos[0]),poke(0xae,*pos[1:]),poke(0xb2,0,0,0,0),*[poke(int(k[1:],16),*v) for k,v in kw.items()]]
 scenarios={
  'title':[],
  'crowded_money':state([22,16,17,19,20],a93=[60,0],a9c=[23,100]),
@@ -22,6 +22,9 @@ scenarios={
  'gameover_blast':state([57,0,7,16,23],a92=[0,60,1],a9e=[1,30],aeb=[58,4,255,58]),
  'gameover_record':state([57,0,7,16,23],a92=[0,60,128],a9e=[1,0],a98=[0x99,0x99,1,1],af0=[0x99]),
  'reset':state([57,0,7,16,23])+['PANEL HOLD RESET'],
+ 'all_moving':state([18,16,20,22,23],a93=[60,1],aae=[17,19,30,15],ab2=[3,3,11,19],a9c=[23,100]),
+ 'reverse_mid_edge':state([57,0,7,32,39],a93=[60,1],aeb=[58,3,255,57],af6=[3])+['STICK LEFT LEFT'],
+ 'moving_highest_x':state([47,16,17,19,30],a93=[60,1],aae=[16,17,19,31],ab2=[0,0,0,7]),
  'fast_rival_pay':state([57,59,16,20,23],[1]+[255]*7,[0,1,0,0,0],a94=[1],ade=[12]),
 }
 def run(name,commands):
@@ -36,7 +39,7 @@ def run(name,commands):
  return dict(name=name,vblank=vals[0],overscan=vals[1],frame_lines=262,stack_floor_guard='PASS')
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:res=list(ex.map(lambda t:run(*t),scenarios.items()))
 b=Path(ROM).read_bytes();assert len(b)==16384
-for off,n in [(0xfb0,6),(0xfc0,6),(0xfc6,6),(0xfd2,4),(0xfd6,6),(0xffc,4)]:assert len({b[i*4096+off:i*4096+off+n] for i in range(4)})==1
+for off,n in [(0xfb0,6),(0xfc0,6),(0xfc6,6),(0xfd2,4),(0xfd6,6),(0xfdc,6),(0xfe2,6),(0xfe8,6),(0xffc,4)]:assert len({b[i*4096+off:i*4096+off+n] for i in range(4)})==1
 assert b[-4:]==bytes([0xb0,0xff,0xb0,0xff]);assert sym['RamEnd']==0xf8
 out=dict(rom_sha256=hashlib.sha256(b).hexdigest(),fixtures=res,bank_gate_bytes='PASS',ram_end=hex(sym['RamEnd']),stack_reserved=8,classification='directed debugger fixtures, stack floor guard and actual RIOT timer samples; not exhaustive cycle trace')
 (D/'results.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))

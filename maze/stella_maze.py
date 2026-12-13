@@ -63,6 +63,14 @@ class Driver:
 def verify(r):
     assert set(r[:5])<=WALK,('position',list(r[:5]))
     assert len(set(r[1:5]))==4,('rival_overlap',list(r[:5]))
+    reservations=[]
+    for i in range(4):
+        q,d,f=r[1+i],r[0x2e+i],r[0x32+i]
+        if f:
+            assert (f&7) and f<24 and d in {n for n,_ in neighbors(q)},('rival_edge',i,q,d,f)
+            assert d not in r[1:5],('rival_destination',i,q,d)
+            reservations.append(d)
+    assert len(set(reservations))==len(reservations),('reserved_overlap',reservations)
     assert all(v in (0,1,2,3,4,255) for v in r[5:13]),('owner',list(r[5:13]))
     assert [r[5:13].count(i) for i in range(5)]==list(r[13:18]),('cargo',list(r[:18]))
     assert all(v<=cap for v,cap in zip(r[13:18],CAPS))

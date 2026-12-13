@@ -8,7 +8,7 @@ FRAME='0xf000 & BANK 2'
 # Execute to game-frame entry, modify RAM only when requested, then run one frame.
 def probe(commands,n=1):
     seq=[f'BREAK PC {FRAME}','RUN',*commands,*(['RUN']*n),'RAM','TV FRAME','QUIT']
-    out=subprocess.check_output([G,'headless',ROM],input=('\n'.join(seq)+'\n').encode(),stderr=subprocess.STDOUT,timeout=20).decode()
+    Path('directed.script').write_text('\n'.join(seq)+'\n');out=subprocess.check_output([G,'headless',ROM],input=b'SCRIPT directed.script\n',stderr=subprocess.STDOUT,timeout=30).decode()
     if '* unrecognised' in out or '* ports:' in out: raise AssertionError(out)
     ram=[]
     for line in out.splitlines():
@@ -19,7 +19,7 @@ def probe(commands,n=1):
 
 def poke(addr,*values):return f'POKE 0x{addr:02x} '+' '.join(str(v) for v in values)
 def base(pos,owners=None,cargo=None,**kwargs):
-    return [poke(0x80,*pos),poke(0x85,*(owners or [255]*8)),poke(0x8d,*(cargo or [0]*5)),poke(0x94,1),poke(0x9e,0),poke(0xec,0),*([poke(int(k[1:],16),*v) for k,v in kwargs.items()])]
+    return [poke(0x80,*pos),poke(0x85,*(owners or [255]*8)),poke(0x8d,*(cargo or [0]*5)),poke(0x94,1),poke(0x9e,0),poke(0xec,0),poke(0xae,*pos[1:]),poke(0xb2,0,0,0,0),*([poke(int(k[1:],16),*v) for k,v in kwargs.items()])]
 def value(r):return (-1 if r[0x17] else 1)*(int(f'{r[0x6f]:02x}{r[0x16]:02x}{r[0x15]:02x}'))
 def invariant(r):
     assert all(v in [0,1,2,3,4,255] for v in r[5:13]);assert [r[5:13].count(i) for i in range(5)]==r[13:18]
@@ -48,7 +48,7 @@ check('record_keep_negative',base([1,1,6,16,23],a92=[1],a95=[0x50,1,1],a98=[0,2,
 check('record_replace_negative',base([1,1,6,16,23],a92=[1],a95=[0x50,2,1],a98=[0,2,1,1]),lambda r:r[24:27]==[0x50,2,1])
 check('record_negative_beats_positive',base([1,1,6,16,23],a92=[1],a95=[0x50,0,1],a98=[0,1,0,1]),lambda r:r[24:27]==[0x50,0,1])
 check('record_positive_lower_better',base([1,1,6,16,23],a92=[1],a95=[0x50,0,0],a98=[0,1,0,1]),lambda r:r[24:27]==[0x50,0,0])
-check('rival_blocked_alternative',base([57,16,8,32,39],ad4=[3],ad6=[0])+[poke(0x94,3)],lambda r:r[1]!=16 and r[1]!=8 and len(set(r[1:5]))==4)
+check('rival_blocked_alternative',base([57,16,8,32,39],ad4=[3],ad6=[0])+[poke(0x94,3)],lambda r:r[1]==16 and r[0x2e] not in (16,8,32,39) and (r[0x32]&7)==1)
 check('crowded_same_y_money_stock',base([22,16,17,19,20],a93=[10],a9c=[23,100])+[poke(0x94,0)],lambda r:r[:5]==[22,16,17,19,20] and r[7]==255 and r[8]==255 and r[29]>0,3)
 # Check the actual normal frame total in the crowded fixture log.
 assert 'total: 262' in Path('fixture-crowded_same_y_money_stock.log').read_text()

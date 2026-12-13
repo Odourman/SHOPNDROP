@@ -1,7 +1,7 @@
-name: Maze Arcade RC1 emulator campaign
+name: Maze Arcade RC2 emulator campaign
 on:
   push:
-    branches: [production/rom-development-ii-maze]
+    branches: [production/rom-development-ii-arcade-rc2]
     paths: ['maze/**', '.github/workflows/maze-ci.yml']
   workflow_dispatch:
 permissions:
@@ -31,8 +31,8 @@ jobs:
           cd maze
           python3 maze.py
           "$RUNNER_TEMP/dasm/bin/dasm" maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
-          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC1_NTSC.bin
-          echo '22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec  maze.bin' | sha256sum -c -
+          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC2_NTSC.bin
+          echo 'db0c3895c64c0479cc44752c9c4060f9a3917e01ae22b7ca2fb0d6bf70a8b1ad  maze.bin' | sha256sum -c -
       - name: Build pinned reference Stella core
         run: |
           git clone --quiet https://github.com/libretro/stella.git "$RUNNER_TEMP/stella"
@@ -99,7 +99,7 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/maze-env"
           "$RUNNER_TEMP/maze-env/bin/pip" install pillow
           mkdir -p evidence
-          echo '22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec  campaign/maze.bin' | sha256sum -c -
+          echo 'db0c3895c64c0479cc44752c9c4060f9a3917e01ae22b7ca2fb0d6bf70a8b1ad  campaign/maze.bin' | sha256sum -c -
           "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 700000 --active-target 250000 --profile '${{ matrix.profile }}' --seed '${{ matrix.seed }}' --replay evidence/input.bin > evidence/stress.json
       - uses: actions/upload-artifact@v4
         if: always()
@@ -131,8 +131,8 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/maze-env"
           "$RUNNER_TEMP/maze-env/bin/pip" install pillow
           mkdir -p evidence
-          echo '22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec  campaign/maze.bin' | sha256sum -c -
-          "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 18150 --profile capture --seed 47 --video evidence/longplay.mp4 --images evidence/frames --replay evidence/input.bin > evidence/capture.json
+          echo 'db0c3895c64c0479cc44752c9c4060f9a3917e01ae22b7ca2fb0d6bf70a8b1ad  campaign/maze.bin' | sha256sum -c -
+          "$RUNNER_TEMP/maze-env/bin/python" maze/strategic_agent.py --core campaign/core.so --rom campaign/maze.bin --frames 18150 --profile showcase --seed 47 --video evidence/longplay.mp4 --images evidence/frames --replay evidence/input.bin > evidence/capture.json
           ffmpeg -nostdin -v error -xerror -i evidence/longplay.mp4 -f null -
           ffprobe -v error -show_streams -show_format -of json evidence/longplay.mp4 > evidence/ffprobe.json
           python3 - <<'PY'
