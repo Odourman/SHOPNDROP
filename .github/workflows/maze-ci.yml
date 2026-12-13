@@ -15,8 +15,8 @@ jobs:
       - name: Install and verify system dependencies (fail fast)
         run: |
           set -Eeuo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
           for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
           ffmpeg -version
           ffprobe -version
@@ -83,8 +83,8 @@ jobs:
       - name: Install and verify system dependencies (fail fast)
         run: |
           set -Eeuo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
           for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
           ffmpeg -version
           ffprobe -version
@@ -115,8 +115,8 @@ jobs:
       - name: Install and verify system dependencies (fail fast)
         run: |
           set -Eeuo pipefail
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- update
+          sudo apt-get -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=- install -y --no-install-recommends ffmpeg python3-venv build-essential git
           for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
           ffmpeg -version
           ffprobe -version
