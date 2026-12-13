@@ -12,6 +12,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Install and verify system dependencies (fail fast)
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
+          ffmpeg -version
+          ffprobe -version
+          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
+          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
+          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
       - name: Native DASM exact rebuild
         run: |
           git clone --quiet https://github.com/dasm-assembler/dasm.git "$RUNNER_TEMP/dasm"
@@ -33,10 +44,13 @@ jobs:
           cp maze/maze.bin campaign/maze.bin
       - name: Qualify exact-ROM callback wrapper and audio path
         run: |
-          command -v ffmpeg && command -v ffprobe
+          set -Eeuo pipefail
+          command -v ffmpeg
+          command -v ffprobe
           python3 -m venv "$RUNNER_TEMP/maze-env"
           "$RUNNER_TEMP/maze-env/bin/pip" install pillow
           "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 330 --profile capture --images campaign/frames --video campaign/preflight.mp4 > campaign/preflight.json
+          ffmpeg -nostdin -v error -xerror -i campaign/preflight.mp4 -f null -
           ffprobe -v error -show_streams -show_format -of json campaign/preflight.mp4 > campaign/preflight-probe.json
           python3 - <<'PY'
           import json, pathlib
@@ -48,6 +62,7 @@ jobs:
           assert len(pcm)>10000 and any(pcm), 'silent PCM'
           PY
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: maze-qualified-core-and-preflight
           path: campaign/
@@ -65,6 +80,17 @@ jobs:
           - {profile: aggressive, seed: 123}
     steps:
       - uses: actions/checkout@v4
+      - name: Install and verify system dependencies (fail fast)
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
+          ffmpeg -version
+          ffprobe -version
+          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
+          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
+          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
       - uses: actions/download-artifact@v4
         with:
           name: maze-qualified-core-and-preflight
@@ -86,6 +112,17 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Install and verify system dependencies (fail fast)
+        run: |
+          set -Eeuo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv build-essential git
+          for dep in ffmpeg ffprobe python3 make gcc g++ git; do command -v "$dep"; done
+          ffmpeg -version
+          ffprobe -version
+          ffmpeg -nostdin -v error -f lavfi -i testsrc2=size=160x120:rate=60 -f lavfi -i sine=frequency=440:sample_rate=44100 -t 1 -c:v libx264 -pix_fmt yuv420p -c:a aac /tmp/encoder-check.mp4
+          ffprobe -v error -show_streams -of json /tmp/encoder-check.mp4
+          ffmpeg -nostdin -v error -xerror -i /tmp/encoder-check.mp4 -f null -
       - uses: actions/download-artifact@v4
         with:
           name: maze-qualified-core-and-preflight
@@ -96,6 +133,7 @@ jobs:
           mkdir -p evidence
           echo 'bd3c6a2a8ad52303bb4ca49ab2f6c7b0ad61dca75d2ff4faac01abae8ee3c29d  campaign/maze.bin' | sha256sum -c -
           "$RUNNER_TEMP/maze-env/bin/python" maze/stella_maze.py --core campaign/core.so --rom campaign/maze.bin --frames 18150 --profile capture --seed 47 --video evidence/longplay.mp4 --images evidence/frames --replay evidence/input.bin > evidence/capture.json
+          ffmpeg -nostdin -v error -xerror -i evidence/longplay.mp4 -f null -
           ffprobe -v error -show_streams -show_format -of json evidence/longplay.mp4 > evidence/ffprobe.json
           python3 - <<'PY'
           import json
