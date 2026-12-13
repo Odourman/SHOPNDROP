@@ -301,13 +301,13 @@ CashFlag
     sta cartPtr
     lda #0
     sta cartPtr+1
-    ldx #$a8
+    ldx #$3a
     jmp (wallmask)
 AccentContinuation
     ; Template has already issued WSYNC; this line starts at cycle 3.
     lda #0
     sta $0d
-    lda #$a8
+    lda #$3a
     sta $08
     lda hud
     sta $0e
@@ -399,7 +399,7 @@ AfterHead
     ldx pfIndex4
     lda BasketGlyphL,x
     sta hud+3
-    ldx #$a8
+    ldx #$3a
     jmp (wallmask)
 AfterBasket
     sta $02
@@ -2229,7 +2229,7 @@ def glyphpart(state,pat,wall):
     if state<=4:return pat>>(state-1)
     return (pat<<(8-state))&15
 glyphTables=[];gapTables=[]
-for name,pat,wall in [('HeadGlyph', 8, 15), ('ShoulderGlyph', 14, 15), ('BasketGlyph', 11, 15), ('WheelGlyph', 5, 15)]:
+for name,pat,wall in [('HeadGlyph', 8, 0), ('ShoulderGlyph', 14, 15), ('BasketGlyph', 11, 0), ('WheelGlyph', 5, 15)]:
     vals=[(glyphpart(i%9,pat,wall)<<4)|glyphpart(i//9,pat,wall) for i in range(81)]
     glyphTables.extend([(name+'L',vals),(name+'R',[int(f'{i:08b}'[::-1],2) for i in vals])])
     gapTables.append((name+'G',[int(f'{glyphpart(i,pat,wall):04b}'[::-1],2)<<4 for i in range(8)]))

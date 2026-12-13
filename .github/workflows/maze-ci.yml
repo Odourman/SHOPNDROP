@@ -1,9 +1,9 @@
-name: HEALTH II exact native build
+name: Stage A Solid Hybrid exact native build
 on:
   workflow_dispatch:
   push:
     branches:
-      - repair/health-ii-collision
+      - production/rom-development-iii-solid-hybrid
 permissions:
   contents: read
 jobs:
@@ -22,7 +22,7 @@ jobs:
           python3 maze.py
           git diff --exit-code -- maze.asm
           "$RUNNER_TEMP/dasm/bin/dasm" maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
-          cmp maze.bin SHOPNDROP_HEALTH_II_NTSC.bin
-          echo 'fc60649ac41a0fe0a613ccc87926f5298786f008624dfb2a5d52bc2e8d6c1a5f  maze.bin' | sha256sum -c -
+          cmp maze.bin SHOPNDROP_STAGE_A_NTSC.bin
+          echo '4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8  maze.bin' | sha256sum -c -
           test "$(wc -c < maze.bin)" -eq 16384
           python3 audit_rc4.py
