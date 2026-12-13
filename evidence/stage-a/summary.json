@@ -1,0 +1,455 @@
+{
+  "rom_sha256": "4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8",
+  "frozen_parent": "6171411066c3358b282f39d677f8c96baa119dcb",
+  "source_pins": 20,
+  "shelf": {
+    "base": {
+      "actor_pixels": 1260,
+      "linked_actor_pixels": 543,
+      "shelf_pixels": 9880
+    },
+    "E_solid_hybrid": {
+      "actor_pixels": 1260,
+      "linked_actor_pixels": 324,
+      "shelf_pixels": 7320
+    }
+  },
+  "phase_placements": 21,
+  "all_paired_positions_and_gaps_equal": true,
+  "shelf_tile_samples_still_nonblack": 255,
+  "new_empty_shelves": [],
+  "matched_frames": 4800,
+  "matched_persistent_bytes": 273600,
+  "counts": {
+    "active_frames": 4326,
+    "stage3_frames": 196,
+    "crowd_frames": 48,
+    "sampled_active_frames": 1450,
+    "marker_samples": 5800,
+    "marker_visible": 5800,
+    "near_unprotected_samples": 335,
+    "near_unprotected_visible": 335,
+    "checkout_samples": 1450,
+    "checkout_visible": 1450,
+    "stock_samples": 3630,
+    "stock_nonblack": 3630,
+    "vertical_snap_transitions": 525,
+    "horizontal_render_moves": 1497,
+    "money_samples": 789,
+    "money_visible": 789,
+    "natural_hits": 11,
+    "protected_contact_frames": 61
+  },
+  "natural_hit_gap_comparison": [
+    {
+      "profile": "survival-3049",
+      "frame": 268,
+      "body_gap": 7,
+      "marker_gap": 3,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 6
+    },
+    {
+      "profile": "survival-3049",
+      "frame": 342,
+      "body_gap": 1,
+      "marker_gap": 12,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 4
+    },
+    {
+      "profile": "survival-3049",
+      "frame": 823,
+      "body_gap": 8,
+      "marker_gap": 4,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 6
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 385,
+      "body_gap": 16,
+      "marker_gap": 28,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 3
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 458,
+      "body_gap": 1,
+      "marker_gap": 13,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 6
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 524,
+      "body_gap": 16,
+      "marker_gap": 28,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 4
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 723,
+      "body_gap": 15,
+      "marker_gap": 29,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 7
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 850,
+      "body_gap": 8,
+      "marker_gap": 20,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 1
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 968,
+      "body_gap": 1,
+      "marker_gap": 19,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 4
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 1220,
+      "body_gap": 1,
+      "marker_gap": 15,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 5
+    },
+    {
+      "profile": "blind7-4517",
+      "frame": 2281,
+      "body_gap": 5,
+      "marker_gap": 35,
+      "nearest": true,
+      "swept": false,
+      "post_distance": 8
+    }
+  ],
+  "fixture_sequences": 11,
+  "fixture_frames": 66,
+  "fixture_marker_samples": 264,
+  "fixture_hud_equal": true,
+  "identical_title_result_shots": {
+    "survival-3049/title": true,
+    "survival-3049/gameover": true
+  },
+  "pcm": [
+    {
+      "variant": "base",
+      "tape_sha256": "44f7b3735d2a7aac06a50f17d87aff45d13dd18acab62ca9af6436d5b25a4f4c",
+      "frames": 4800,
+      "state_sha256": "0e7e202f1d957e89d18776c7e0d10461fab9623668b236bcf3656da94e79ad39",
+      "rgb_sha256": "5529546fc5cb777adf560eeac04087c4b04dc411641f19d3d9cc35cabc060a5b",
+      "pcm_sha256": "b3409181936bcacbb979e172695f0e7af25f77c5f16f00dc4ab033c7db53264b",
+      "audio_samples": 2514676,
+      "video_frames": 4800,
+      "nonzero": true
+    },
+    {
+      "variant": "base_repeat",
+      "tape_sha256": "44f7b3735d2a7aac06a50f17d87aff45d13dd18acab62ca9af6436d5b25a4f4c",
+      "frames": 4800,
+      "state_sha256": "0e7e202f1d957e89d18776c7e0d10461fab9623668b236bcf3656da94e79ad39",
+      "rgb_sha256": "5529546fc5cb777adf560eeac04087c4b04dc411641f19d3d9cc35cabc060a5b",
+      "pcm_sha256": "b3409181936bcacbb979e172695f0e7af25f77c5f16f00dc4ab033c7db53264b",
+      "audio_samples": 2514676,
+      "video_frames": 4800,
+      "nonzero": true
+    },
+    {
+      "variant": "E_solid_hybrid",
+      "tape_sha256": "44f7b3735d2a7aac06a50f17d87aff45d13dd18acab62ca9af6436d5b25a4f4c",
+      "frames": 4800,
+      "state_sha256": "0e7e202f1d957e89d18776c7e0d10461fab9623668b236bcf3656da94e79ad39",
+      "rgb_sha256": "c5e8048b135b0392f1af063327221de464a86c0e0856695806e1389762719304",
+      "pcm_sha256": "b3409181936bcacbb979e172695f0e7af25f77c5f16f00dc4ab033c7db53264b",
+      "audio_samples": 2514676,
+      "video_frames": 4800,
+      "nonzero": true
+    }
+  ],
+  "pcm_byte_identical": true,
+  "rules": 29,
+  "motion": [
+    {
+      "test": "eight_step_rival_arrival",
+      "result": "PASS",
+      "states": [
+        [
+          16,
+          17,
+          2
+        ],
+        [
+          16,
+          17,
+          3
+        ],
+        [
+          16,
+          17,
+          4
+        ],
+        [
+          16,
+          17,
+          5
+        ],
+        [
+          16,
+          17,
+          6
+        ],
+        [
+          16,
+          17,
+          7
+        ],
+        [
+          17,
+          17,
+          0
+        ]
+      ]
+    },
+    {
+      "test": "mid_edge_reverse",
+      "result": "PASS",
+      "before": [
+        57,
+        58,
+        3
+      ],
+      "after": [
+        58,
+        57,
+        6
+      ],
+      "end": [
+        57,
+        0
+      ]
+    },
+    {
+      "test": "simultaneous_rival_motion",
+      "result": "PASS",
+      "origins": [
+        16,
+        20,
+        22,
+        23
+      ],
+      "destinations": [
+        17,
+        19,
+        30,
+        15
+      ],
+      "phases": [
+        3,
+        3,
+        11,
+        19
+      ]
+    },
+    {
+      "test": "cart_only_burst",
+      "result": "PASS",
+      "human_white_pixels": 56,
+      "human_delta": 0,
+      "cart_delta": 50
+    },
+    {
+      "test": "ordinary_restart",
+      "result": "PASS"
+    }
+  ],
+  "h01_cases": 50355,
+  "h01_hits": 21992,
+  "h01_mismatch": 0,
+  "timing_cases": 111,
+  "lab_timing_cases_covered": 20,
+  "timing_normal_frames": 222,
+  "timing_min_vb": 171,
+  "timing_min_os": 117,
+  "raster": {
+    "rom_sha256": "4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8",
+    "input_sha256": "efbe56a7ffbde7310059d66067ac32da1fbbafe6468ccb76a7e587c147d5fbc1",
+    "frames": 1800,
+    "raster": {
+      "262": 1800
+    },
+    "ram_samples": 90,
+    "active_ram_samples": 78,
+    "errors": [],
+    "classification": "Gopher modified controller replay; FIRE mapped to RESET; no RAM writes; stack guard; not identical Stella tape"
+  },
+  "static": {
+    "rom_sha256": "4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8",
+    "reachable_tile_positions": 47,
+    "single_actor_phases": 887,
+    "legal_same_row_pairs": 37101,
+    "pairwise_digit_conflict": 0,
+    "page_local_tables": {
+      "HeadGlyphL": {
+        "address": "0xf700",
+        "entries": 81,
+        "page_local": true
+      },
+      "HeadGlyphR": {
+        "address": "0xf751",
+        "entries": 81,
+        "page_local": true
+      },
+      "ShoulderGlyphL": {
+        "address": "0xf7a2",
+        "entries": 81,
+        "page_local": true
+      },
+      "ShoulderGlyphR": {
+        "address": "0xf800",
+        "entries": 81,
+        "page_local": true
+      },
+      "BasketGlyphL": {
+        "address": "0xf851",
+        "entries": 81,
+        "page_local": true
+      },
+      "BasketGlyphR": {
+        "address": "0xf8a2",
+        "entries": 81,
+        "page_local": true
+      },
+      "WheelGlyphL": {
+        "address": "0xf900",
+        "entries": 81,
+        "page_local": true
+      },
+      "WheelGlyphR": {
+        "address": "0xf951",
+        "entries": 81,
+        "page_local": true
+      },
+      "HeadGlyphG": {
+        "address": "0xf9a8",
+        "entries": 8,
+        "page_local": true
+      },
+      "ShoulderGlyphG": {
+        "address": "0xf9b0",
+        "entries": 8,
+        "page_local": true
+      },
+      "BasketGlyphG": {
+        "address": "0xf9b8",
+        "entries": 8,
+        "page_local": true
+      },
+      "WheelGlyphG": {
+        "address": "0xf9c0",
+        "entries": 8,
+        "page_local": true
+      },
+      "AccentLo": {
+        "address": "0xf410",
+        "entries": 8,
+        "page_local": true
+      },
+      "AccentHi": {
+        "address": "0xf418",
+        "entries": 8,
+        "page_local": true
+      },
+      "StockLeft": {
+        "address": "0xf6c0",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockRight": {
+        "address": "0xf6e0",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockTopPF1": {
+        "address": "0xf600",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockTopPF2": {
+        "address": "0xf620",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockMidPF1": {
+        "address": "0xf640",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockMidPF2": {
+        "address": "0xf660",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockBottomPF1": {
+        "address": "0xf680",
+        "entries": 32,
+        "page_local": true
+      },
+      "StockBottomPF2": {
+        "address": "0xf6a0",
+        "entries": 32,
+        "page_local": true
+      }
+    },
+    "banks_free_before_ffb0": {
+      "LogicEnd": 848,
+      "HUDEnd": 567,
+      "VideoEnd": 432,
+      "PresentationEnd": 1160
+    },
+    "limitations": "Pairwise proof of row-code occupancy under distinct origin/reservation invariant. Does not prove every hardware write or emulator scanline; actual raster fixtures and tapes separate."
+  },
+  "video": {
+    "rom_sha256": "4418aa4b3a3d1ce7affefeccd8540187c4c31d1585a06d61fdbac9ea946447d8",
+    "source_sha256": "f0dfc2e6ee65ff56cc0f63d7ccb57f8a5d6da3212a412f0b62f1752c9d2496a4",
+    "classification": "natural controller replay, no RAM writes",
+    "start": 30,
+    "frames": 18120,
+    "event": null,
+    "video_sha256": "fa6e6caab8fa1ced762b5cdf3a1e2c9d8ecb92bbdbfa2098a017020cb8f813dd",
+    "pcm_sha256": "5f842a5a976eeff5ef17d60a7d0566027bb08e37c67b821656d9aa4787226c3a",
+    "pcm_nonzero": true,
+    "duration": "302.000000",
+    "streams": [
+      "h264",
+      "aac"
+    ],
+    "active_frames": 17965,
+    "life_losses": 15,
+    "gameover_entries": 5
+  },
+  "CI": {
+    "run": 49145984267,
+    "job": 151181636356,
+    "commit": "d57ce08add7ea63c9ea9924138b65421dfdb7119",
+    "conclusion": "success",
+    "scope": "native build, byte match, static audit; not runtime"
+  }
+}
