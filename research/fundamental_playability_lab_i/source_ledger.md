@@ -1,0 +1,63 @@
+# Käll- och söklogg, 2026-12-13
+
+Metod: GitHub och Drive lästa via anslutna verktyg. Externa sökningar gjordes i tematiska batcher; de individuella forskningsfrågorna i 117-registret är kartlagda till dessa sökningar, inte 117 separata webbanrop. Källornas tillgänglighet varierar; en manual beskriver spelmekanik, inte cykelexakt kernel. Ingen kommersiell referens-ROM emulerades eller kopierades. Ingen ny kod från andra projekt importerades.
+
+## Primära projektkällor
+
+- P01: [Bindande uppdrag](https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7679088057), [exakt register](https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7679061308), [originalcanon](https://github.com/Odourman/SHOPNDROP/issues/1), [tidigare tekniska beslut](https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7678660869). Lästa direkt. Frysning, produktavslag, mandat, alla 117 ursprungliga observationer.
+- P02: [Stage A](https://drive.google.com/drive/folders/1u57YKGs3xomPeklzrN3BKC9HOoN-6RTb). Fryst commit fff5901f513cb62dc78bdb8898177caf83f95470, source archive och ROM återhämtade. Original generator, ASM, källgraf, 8 stockpositioner, priser, 4 rivaler, 47 gångbara noder. Native återbyggd. Originalkällor finns i baseline/ och referensarkiven.
+- P03: [VERIFICATION II](https://drive.google.com/drive/folders/18XywRB-dIJXT9eu_tExX9_67QHUGO0X2), [exakt video](https://drive.google.com/file/d/1v4WvaPJ4Qb0UkCr2Sfn9C3zmAqvzdY-M/view), [råarkiv](https://drive.google.com/file/d/1BpfhXc-A1DEO4gI_V3CbiYGhfYrfD2JM/view). SHA för video och ZIP kontrollerade. Rå tape/state/PCM och actual report lästa; alla 18 120 frames avkodade och ny native replay. Tidigare 1,040,000 aktiva frames är historiska, inte ny kampanj här. Tidigare 132 fulla leveranser bevisar förekomst, inte mänsklig optimalitet.
+- P04: [GRAPHICS LAB I](https://drive.google.com/drive/folders/1A-IMKVrZ4UopVcj0vuUXvOKplA5W_K5Z), [GitHub](https://github.com/Odourman/SHOPNDROP/tree/research/graphics-lab-i). E:s 40,3% proxyförbättring, 71 ändrade bytes, kvarstående Y-snap och maskblandning. Tidigare RC3/F13/RC4 negative evidence samt [COMPACT OPT](https://drive.google.com/drive/folders/1WrzLHoiCWSIvKE6Vdcjl4ZqkkK1rGuK7) granskad i hämtade arkiv/researchdokument. Hela tidigare arkiven sparade för spårbarhet, inte omräknade till ny PASS.
+- P05: [CONTACT FAIRNESS LAB I](https://drive.google.com/drive/folders/1Q3yoGQuNnfUbiaPnNMlZKTkIKs_7KJuG). Faktisk N4 ändring tar bort 10 886 av 41 183 matematiska kontakter, men behåller 16px gap och tar bort intilliggande kontakter; E-Bridge dubblerar markör, reject. 22-line snap verifierad i 7 faser. Inga nya slutsatser om mänsklig upplevelse.
+- P06: [Gemensam toolchain](https://drive.google.com/drive/folders/1Kk5e-WePyS9Abz8On0nRBGpcWVuBvh4F), [X11 helper](https://drive.google.com/file/d/1gRmPef2MdPmMY-9YrJYJRSOFPG-vaeNC/view). Aktuell V1 hämtad, faktisk SMOKE_PASS, logg och återbyggnad. Projektets instrumenterade Stella separat kvalificerad mot arkiverade 8 statefält i 18 120 frames. Inte likställd med fristående officiell Stella.
+- P07: [HEALTH II](https://drive.google.com/drive/folders/1OkWCqGDcqndU6tMnihDzwQGstM8Zy85m), [VERIFICATION I](https://drive.google.com/drive/folders/160e-DojNddJeGGv4i42BgurQ3ZxPx6pg). Bevarade referenser; omfattande tidigare teknisk evidens, inte nytt produktbevis.
+
+## Cross-project: källor faktiskt öppnade
+
+- X01 LET ME OUT: [30 trick](https://github.com/Odourman/let-me-out/blob/main/docs/RESEARCH_30_ORIGINAL_ATARI_TRICKS_2026-11-16.md), [cross-object](https://github.com/Odourman/let-me-out/blob/main/docs/MAIN_VI_30_TRICKS_CROSS_OBJECT_REASSESSMENT_2026-11-17.md), [Berzerk source review](https://github.com/Odourman/let-me-out/blob/main/docs/gates/G5J_BERZERK_PRIMARY_SOURCE_LANE_KERNEL_AND_FIVE_NPC_SCOPE_OPTIONS_SOURCE_ONLY_2026-11-17.md). Faktisk projektrapport om Berzerk med källradshänvisningar: P1 robots i vertikalt skilda band, grann-Y-spärr, förberedda grafpekare. Originaldisassembly öppnades i det tidigare projektet, ej direkt helt omgranskad här. Begränsning: ingen garanti för fri same-Y. Överföring: R2 två zoner, separat positionsfas; R3 zonrestriktion avviker från SHOP canon.
+- X02 THE SKRAUN: [30 trick och kombinationer](https://github.com/Odourman/the-skraun/blob/main/docs/MAIN_III_SECOND_PASS_ALL_30_ATARI_TRICKS_AND_COMBINATIONS_2026-11-17.md), [PLAY1-X negativ timing](https://github.com/Odourman/the-skraun/blob/main/docs/MAIN_III_PLAY1_X_NTSC_TIMING_NEGATIVE_REVIEW_2026-11-22.md). Faktiska 273/285/297 scanlines trots NTSC*-etikett; minst 81/76 c i kärnrad. Lärdom: art och frame timing båda; separata maskägare, verklig worst-scene. Överföring: kill gate och fasta deadlines.
+- X03 THE CABIN: [tekniska lärdomar](https://github.com/Odourman/The-Cabin-Atari2600/blob/main/docs/TECHNICAL_LESSONS_2026-11-07.md). P0/P1/M0/PF, 8.8-rörelse, separat AABB/swept, NUSIZ/HMOVE bieffekter, atomär reset; tidigare 93 osäkra bildpresentationer uteslutna. Överföring: gemensam koordinatmodell, separata test- och gameplay-signaler, fryst personmask.
+- X04 SLUICE PANIC: [TIA resource map](https://github.com/Odourman/SLUICE-PANIC/blob/health/e1e-final-source-cleanup/graphics/V1/04_TIA_RESOURCE_MAP.md), [E1E cleanup](https://github.com/Odourman/SLUICE-PANIC/blob/health/e1e-final-source-cleanup/docs/RC5_E1E_HEALTH_FINAL.md). P1 per aktiv zon, ball/PF delar färg, inga generella same-Y lösningar. E1E 2687 kompletta 262-intervall, 1508 uppmätta 76c segment och 8B stack, ingen speedvinst hävdad från DCE. Överföring: zonägande, cycle and bus guards, inte specifik kod.
+- X05 WRONG TRACK: [research notes](https://github.com/Odourman/WRONG-TRACK/blob/main/docs/RESEARCH_NOTES.md). Fyralane design: P0/P1/ball, fast rails, separerad HUD, företräde för synlig fara; enkel radtabell, ingen universell cykelproof. Överföring: förenklad geometri frigör rendering, men tåg-lane är inte butikscanon.
+- X06 MELLANRUM: [HEALTH X stop gate](https://github.com/Odourman/mellanrum/blob/main/docs/MAIN_VIII_HEALTH_X_INTAKE_AND_RENDERER_STOP_GATE_2026-12-13.md). BEAM underkänd på art trots 112/112 stationary maskprover; +2127B bank0, 38B min tail; CODA262 retained som lab, inte produkt. Överföring: ingen proxy som produktbevis, dokumentera stopp.
+
+Djupgräns: relevanta rapporter och teknikregister har granskats. Inte varje historisk gren, kodfil, Drive-rapport eller experiment i samtliga sex projekt. Detta är inte uttömmande cross-project full-repository audit; återstående source work specificeras som öppet.
+
+## Externa källor (webbsökta, 2026-12-13)
+
+| ID | källa | relevant resultat och gräns |
+|---|---|---|
+| W01 | [Stella Programmer's Guide, HTML](https://www.atariage.com/2600/programming/2600_101/docs/stella.html) | TIA:s två players, missiles, ball, PF, färgdomäner och timing; ljudregister. Standardgräns, ingen bevisad ny kernel. |
+| W02 | [8bitworkshop versatile playfield](https://8bitworkshop.com/docs/posts/2025/versatile-playfield-kernel.html) | Förkompilerad/styrd PF; relevant för gles radplan, inte färdig SHOP-kernel. |
+| W03 | [8bitworkshop three-stream kernel](https://8bitworkshop.com/docs/posts/2025/versatile-three-stream-kernel.html) | Eventströmmar kan dela radbudget; RAM/cykelkostnad måste mätas. |
+| W04 | [AtariAge guide errors](https://forums.atariage.com/topic/172089-errors-in-the-stella-programers-guide/) | HMOVE/guideförtydliganden; forum sekundärt, revisioner kräver mätning. |
+| W05 | [MDN 2D collision](https://developer.mozilla.org/en-US/docs/Games/Techniques/2D_collision_detection) | AABB, cirkel, enklare kollisionsvolymer; inte perceptuell rättvisa. |
+| W06 | [Box2D collision](https://box2d.org/documentation/md_collision.html) | Swept/TOI mot tunneling; överför princip, inte flyttalsmotor. |
+| W07 | [Video Chess annotated disassembly](https://nanochess.org/video_chess.html) | Historisk rad-/spriteuppdelning; fasta kolumner, ej godtycklig X/Y. |
+| W08 | [Atari design case (1983)](https://www.atariage.com/2600/archives/design_case.html?SystemID=2600) | Historiska beam-constraints; inga nya cycle claims. |
+| W09 | [Microsoft accessibility](https://learn.microsoft.com/en-us/windows/uwp/gaming/accessibility-for-games), [XAG contrast](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102) | Färg får inte ensam bära viktig information, kontrast, iterativt speltest. |
+| W10 | [Game accessibility guidelines](https://gameaccessibilityguidelines.com/basic/) | Läsbara cues, instruktioner, feedback; tillämpa med TV-upplösning. |
+| W11 | [Unity UI/UX principles](https://unity.com/blog/video-game-ui-ux-basics) | Relevant input/output, snabb feedback, tydligt HUD. Överför principer, inte Unity-kod. |
+| W12 | [TIA sound implementation example](https://www.randomterrain.com/atari-2600-lets-make-a-game-spiceware-13.html) | Två kanaler, events, envelope; inget krav på ständig ljudmatta. |
+| W13 | [Pac-Man manual](https://atariage.com/manual_html_page.php?SoftwareID=1192), [Ms. Pac-Man manual](https://atariage.com/manual_html_page.php?SoftwareID=1169) | Läsbar labyrint, pellets, tydliga motståndare, power state, flera nivåer. Manualsökning; inga native ROM measurements. |
+| W14 | [Lock 'N' Chase manual](https://atariage.com/manual_html_page.php?SoftwareLabelID=273), [Mouse Trap manual](https://atariage.com/manual_html_page.php?SoftwareID=1165), [Bank Heist manual](https://atariage.com/manual_html_page.php?SoftwareID=845) | Vägar, tydliga regler, föremål, risk/bonus och utgång. Lärdom gameplay semantik; inte proof av hårdvaruteknik. |
+| W15 | [Berzerk manual](https://atariage.com/manual_html_page.php?SoftwareID=866), tidigare projekts källstudie X01 | Zoner och robotgeometri som design/raster co-design. Originalkod inte direkt emulerad här. |
+| W16 | [Pressure Cooker manual](https://atariage.com/manual_html_page.php?SoftwareLabelID=375), [Keystone Kapers manual](https://atariage.com/manual_html_page.php?SoftwareLabelID=261) | Ingrediensval/order, tydligt köp/arbetsmål, varuhus och distinkta hinder. Manual/sekundär source, inte faktisk ny frame review. |
+| W17 | [M*A*S*H manual](https://atariage.com/manual_html_page.php?SoftwareLabelID=278), [Seaquest manual](https://atariage.com/manual_html_page.php?SoftwareLabelID=424) | Last-/räddningsmål, tydlig leverans, risk, HUD. Relevanta sökträffar, begränsad detaljgranskning. |
+| W18 | [Pac-Man Arcade hack](https://static.atariage.com/hack_page.php?SoftwareHackID=5&SystemID=2600) | Flera element i grafiken kunde förbättras, ingen godtycklig spritekapacitet visad. |
+| W19 | Grocery Game, sökning 'Atari 2600 Grocery Game game homebrew supermarket' | Inget tillräckligt verifierbart referensmaterial hämtat. OPEN. |
+
+## Sökningar faktiskt körda och registerkoppling
+
+Sökningarna utfördes i batcher. Den individuella frågan i varje rad är ett preciserat forskningsmål med resultat och kvarstående prov, inte ett påstående om separat webbsökning. Fullständig individuell extern källfördjupning återstår där relevant evidens inte hittades.
+
+| grupp | Faktiska sökteman | källor | register-ID |
+|---|---|---|---|
+| Q1 | Atari 2600 Stella Programmer's Guide, playfield kernel, three-stream kernel, Video Chess, 1983 design case; game usability maze navigation visual affordance landmarks collision readability player enemies sprite silhouettes cognitive load | W01–04, W07–11, W13–18, X01–06 | 1–44, 75–77 |
+| Q2 | swept AABB collision time of impact slab method, 2D collision detection, Box2D TOI; MS accessibility color not alone; Pac-Man / Ms Pac-Man flicker | W05–06, W09–10, W13, X01–03 | 25–55, 94–99 |
+| Q3 | Atari 2600 Pressure Cooker manual gameplay ingredients assembly scoring audio; Keystone Kapers manual shopping store levels collision; Grocery Game; Bank Heist Lock N Chase maze manual strategy cash; accessibility feedback objectives HUD | W09–11, W14–17, W19 | 56–93, 109–111 |
+| Q4 | game design risk reward inventory capacity extraction route optimization stochastic orienteering problem; maze strategy manual | W13–17, own graph/math analysis | 66–69, 106–110 |
+| Q5 | TIA sound programming AUDC AUDF AUDV sound effects 6502; game feedback accessibility | W01, W09–12 | 23–24, 51–55, 61–65, 73–74, 78–80, 94–105 |
+| Q6 | Human legibility, no color-only, game usability, HUD feedback, reference design; cross-project stop gates | W09–11, X01–06, P01–05 | 1–117, especially 108–117 |
+
+Inga säkra akademiska numeriska human-trösklar härleddes från sökresultaten. Föreslagna 8/10, 90% etc i register är nya labbacceptansmål, inte universella vetenskapliga standarder eller testresultat. Riskmodellen är egen förenklad modell, inte en citerad psykologisk eller ekonomisk lag.

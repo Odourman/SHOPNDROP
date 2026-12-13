@@ -1,0 +1,21 @@
+experiment,size,sha256,raster_frames,normal_262,pixel_frames,all_actor_masks_exact,notes
+R1_sprite_first,16384,09c78c370928c177305b195e50c5784efd79788b5ef9a29f1d8a9042c1a9468a,950,577,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R1b_fixed_position,16384,547eb1c25411df0ad01084e1c3e63fa2b96863a596df9d55d87bc1b78e45cf36,950,950,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R2_split_zone,16384,20f7480030aaaebf38501793695d78a231ed295b4712d0222d93c5ff966fe2da,950,845,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R2b_fixed_position,16384,2e717ff1e1c709760881841531a26708eb88a2aa61773cb9d4f950845fcc0dd4,950,950,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R3_shop_reconstruction,16384,4d45b7d1dbf546ed8d4327e47918ddc4f062956fbecccdb8b8997ef168e39593,1200,788,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R3b_shop_fixed_position,16384,b017607b75657ed64f1173e4b19456e13e3591fffd6fce9a85dc5aa5e73a646b,1200,691,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R3c_shifted_blank,16384,566991fd4e8fc3ebf3886cea3efe5b8b2ff1b75490d7c7434f297a4f9ffa8784,1200,691,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R3d_segmented_prep,16384,bb837e10b3eceec42b59d540f94e0f956ae1a48c93dbf5a6f7435662b43fe741,1200,691,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R3e_sync_gate,16384,6bd2239c3f50290101d9daaccae3be311ac02cb280f3c7b8d8503f9e8b0ebb5f,1200,0,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+R4_dynamic_shared_aisle,16384,d58db4092e5ac137745af68b0e12543d6a59c956157d446e78b1a757f3d41ac4,950,950,949,0,research only; consult report and raw logs
+R4b_calibrated_handoff,16384,4d714a4df60a312fb33c2a36e69038b0d43e2b2fc1c4583573b5b074a0109305,950,950,949,949,research only; consult report and raw logs
+R4c_common_route,16384,c7957794a43497c64c2a0b009fe968ad250fd71b43b6ba102ca02a8d1ce53a2f,950,950,949,949,R4c preferred component proof; no full game
+negative_263_R2,16384,d28099dc606d3deb8b54ad7521bd0a090388f9177570824cd2944dc691967c54,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_R1_variable_vblank,16384,09c78c370928c177305b195e50c5784efd79788b5ef9a29f1d8a9042c1a9468a,950,577,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_R2_variable_vblank,16384,20f7480030aaaebf38501793695d78a231ed295b4712d0222d93c5ff966fe2da,950,845,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_R3_first,16384,973343aa154271e1d1417eca88bfc21ed35ebee156837751c2abde2bdaf27609,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_initial_R1,16384,68bc19f7a8d731fb5b5babeaeba92ea445564a9715951ad2c8aa71db00c57cca,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_initial_R2,16384,894351fd997772bd8c939dba5c3c9d8d19cca8917fde1ca2d3499ff0291c246e,NOT_RUN,NOT_RUN,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_timer_R1_sprite_first,16384,c05dc7e882230f70d0fe00acf19b04a4a36063bf82c926557e006a9c6275fe9d,950,0,NOT_RUN,NOT_RUN,research only; consult report and raw logs
+negative_timer_R2_split_zone,16384,a3ef816e71315991cfc7e9e7930ca1bb783dcc38be8b2e328841019f4c98bf70,950,0,NOT_RUN,NOT_RUN,research only; consult report and raw logs

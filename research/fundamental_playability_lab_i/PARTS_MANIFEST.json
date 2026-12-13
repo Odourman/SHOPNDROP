@@ -1,0 +1,57 @@
+{
+  "archive": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip",
+  "bytes": 124881313,
+  "sha256": "c0cd6fdf4d8446b08f13f532e67d68d967babefb4b6845195a55acf0ec3a1dfe",
+  "parts": [
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part01",
+      "bytes": 12582912,
+      "sha256": "e7fd64134d64681fe82464171a85bbe976e48b73df44f857b4e88be7b53b75e3"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part02",
+      "bytes": 12582912,
+      "sha256": "643e41138aaeb75c56ba089239b516685492ffaa9f5146bf4afb545e8dd0f5b6"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part03",
+      "bytes": 12582912,
+      "sha256": "6ce1d1342fef10498e87abac3b4c29d138af89e16cfa17ed120e7cc66a5d252b"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part04",
+      "bytes": 12582912,
+      "sha256": "d967f52742a8eec6b668e11a77f66b624f0f5f9b2472b2d9f6d93492a7e873aa"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part05",
+      "bytes": 12582912,
+      "sha256": "35c8629b8604eadbe9cb0469d2e854f77254d8ca0cc7eb3d2bb6f88a48ef81ce"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part06",
+      "bytes": 12582912,
+      "sha256": "7029249f3deddeb0cfcf57e4de174a56987cda6832c0db3588c3d8fa0070ba39"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part07",
+      "bytes": 12582912,
+      "sha256": "ea39b77d914c87da76e7473e042b08535be72996d88b660377ec72303fad41ad"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part08",
+      "bytes": 12582912,
+      "sha256": "369533aff0070de71bf83d54add28dac6f3f164685cdfdb27da29bc3c2cdc76a"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part09",
+      "bytes": 12582912,
+      "sha256": "b9cc2ff936d560be304e0070443e3f57ae28cf0f226c329baa4c58bed2e2f40c"
+    },
+    {
+      "name": "SHOPNDROP_FUNDAMENTAL_PLAYABILITY_RESEARCH_LAB_I.zip.part10",
+      "bytes": 11635105,
+      "sha256": "fc55af0cf6ad0ffffb7ea378aaf777d8bac6e52f729c776a590d99564d3df340"
+    }
+  ]
+}

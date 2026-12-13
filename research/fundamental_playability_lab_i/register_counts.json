@@ -1,0 +1,18 @@
+{
+  "primary_rows": 117,
+  "individual_assessments": 117,
+  "premise": {
+    "DESIGN_PREFERENCE": 63,
+    "CONFIRMED": 41,
+    "REFINED": 13
+  },
+  "solution": {
+    "HUMAN_TEST_REQUIRED": 50,
+    "PARTIAL_NATIVE_DEMONSTRATION": 42,
+    "ANALYTICAL_ONLY": 17,
+    "SOLUTION_NATIVE_DEMONSTRATED": 5,
+    "UNSOLVED": 3
+  },
+  "human_test_flag": 74,
+  "scope": "All IDs individually assessed; shared source searches, not 117 exhaustive individual external searches. Native partial means a component demonstration only, not a fully solved product defect. No completed human test."
+}
