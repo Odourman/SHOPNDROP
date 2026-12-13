@@ -3,7 +3,7 @@
 from collections import deque
 from pathlib import Path
 # 8x8, symmetrical maze with loops and junctions. # = shelf.
-MAP=['........','.##..##.','........','.#.#.#.#','........','.##..##.','...#...#','#...#...']
+MAP=['...##...','.##...#.','........','.#..##.#','..#..#..','.##..#..','.......#','#......#']
 walk={y*8+x for y,r in enumerate(MAP) for x,c in enumerate(r) if c=='.'}
 spawn=[0,7,18,21,32,39,50,53]
 checkout=59
@@ -12,13 +12,16 @@ assert set(spawn+[checkout])<=walk
 def neighbors(p):
     x,y=p%8,p//8
     return [q if q in walk else p for q in (p-8 if y else -1,p+8 if y<7 else -1,p-1 if x else -1,p+1 if x<7 else -1)]
-def route(target):
+def distances(target):
     d={target:0}; q=deque([target])
     while q:
         p=q.popleft()
         for n in neighbors(p):
             if n not in d:d[n]=d[p]+1;q.append(n)
     assert set(d)==walk
+    return d
+def route(target):
+    d=distances(target)
     return [min(neighbors(p),key=lambda n:d[n]) if p in walk else p for p in range(64)]
 def table(name,data):return name+'\n'+''.join('    .byte '+','.join(str(v) for v in data[i:i+16])+'\n' for i in range(0,len(data),16))
 A=r'''    processor 6502
@@ -65,10 +68,22 @@ wallmask ds 1
 showplayer ds 1
 fx ds 1
 progress ds 1
-rivalRow ds 5
-rivalShape ds 5
-rivalReg ds 5
-cartRender ds 10
+rivalMasks ds 8
+humanPtr ds 2
+cartPtr ds 2
+pDest ds 1
+pPhase ds 1
+queued ds 1
+contactTile ds 1
+scoretop ds 1
+besttop ds 1
+oldtop ds 1
+spriteY ds 1
+moveX ds 1
+moveY ds 1
+fxKind ds 1
+travelDir ds 1
+reserve ds 1
 RamEnd = *
     IF RamEnd > $f8
     ERR
@@ -93,6 +108,8 @@ ClearTIA
     dex
     bpl ClearTIA
     jsr NewGame
+    lda #2
+    sta mode
 Frame
     lda #2
     sta $01
@@ -120,70 +137,122 @@ Frame
     lda Bits,x
     sta oldhi
 NoMoneyPrep
+    ; The HUD scratch has no live values during maze rendering.
+    lda #0
+    ldx #7
+ClearRivalMasks
+    sta rivalMasks,x
+    dex
+    bpl ClearRivalMasks
     ldx #4
 PrepRivals
     lda pos,x
-    lsr
-    lsr
-    lsr
-    sta rivalRow,x
-    lda pos,x
     and #7
+    tay
+    lda Bits,y
     sta item
+    lda pos,x
     lsr
-    sta rivalReg,x
-    txa
-    asl
-    asl
-    asl
+    lsr
+    lsr
+    tay
+    lda rivalMasks,y
     ora item
-    sta rivalShape,x
+    sta rivalMasks,y
     dex
     bne PrepRivals
-    ldx #4
-PrepCart
+    ; Exact-ROM sprite pointers to page-aligned zero-padded masks.
+    lda #0
+    sta humanPtr
+    sta cartPtr
+    lda pPhase
+    and #4
+    beq HumanA
+    lda #>HumanWalkB
+    bne HumanSet
+HumanA
+    lda #>HumanWalkA
+HumanSet
+    sta humanPtr+1
     lda mode
-    beq PrepNormalCart
-    lda blast
-    beq PrepEmptyCart
-    lsr
-    lsr
-    and #7
-    tay
-    lda BurstOffset,y
-    sta item
-    txa
-    clc
-    adc item
-    tay
-    lda BurstFrames,y
-    jmp PrepCartStore
-PrepEmptyCart
-    lda #0
-    beq PrepCartStore
-PrepNormalCart
-    lda Cart,x
-PrepCartStore
-    sta cartRender,x
-    lda #0
-    sta cartRender+5,x
-    dex
-    bpl PrepCart
+    cmp #1
+    bne NormalCart
+    lda #>CartGone
+    ldx blast
+    beq SelectCart
+    lda #>CartBurstB
+    cpx #15
+    bcc SelectCart
+    lda #>CartBurstA
+    bne SelectCart
+NormalCart
+    lda #>CartEmpty
+    ldx cargo
+    beq SelectCart
+    lda #>CartFull
+SelectCart
+    sta cartPtr+1
     lda pos
     lsr
     lsr
     lsr
-    sta playerrow
+    tax
+    lda YPos,x
+    sta moveY
     lda pos
     and #7
     tax
     lda XPos,x
+    sta moveX
+    ldy pPhase
+    beq PlayerPositioned
+    lda pDest
+    sec
+    sbc pos
+    cmp #8
+    beq SlideDown
+    cmp #$f8
+    beq SlideUp
+    cmp #1
+    beq SlideRight
+    ; left, 16 clocks normally; the central PF0 gap is 32 clocks.
+    lda XSteps,y
+    cpx #4
+    bne SlideLeftOffset
+    asl
+SlideLeftOffset
+    sta item
+    lda moveX
+    sec
+    sbc item
+    sta moveX
+    jmp PlayerPositioned
+SlideRight
+    lda XSteps,y
+    cpx #3
+    bne SlideRightOffset
+    asl
+SlideRightOffset
+    clc
+    adc moveX
+    sta moveX
+    jmp PlayerPositioned
+SlideDown
+    lda YSteps,y
+    clc
+    adc moveY
+    sta moveY
+    jmp PlayerPositioned
+SlideUp
+    lda moveY
+    sec
+    sbc YSteps,y
+    sta moveY
+PlayerPositioned
+    lda moveX
     ldx #0
     jsr Position
-    lda pos
-    and #7
-    tax
-    lda XPos,x
+    lda moveX
     clc
     adc #8
     ldx #1
@@ -193,20 +262,29 @@ PrepCartStore
     sta $02
     sta $2b
     lda #$0e
+    ldx mode
+    cpx #1
+    beq HumanColor
     ldx grace
     beq HumanColor
+    lda clock
+    and #8
+    beq GraceWhite
     lda #$3e
+    bne HumanColor
+GraceWhite
+    lda #$0e
 HumanColor
     sta $06
     lda #$2e
     ldx mode
-    beq CartColor
+    cpx #1
+    bne CartColor
     lda #$46
 CartColor
     sta $07
-    lda #$00
-    sta $09
     lda #0
+    sta $09
     sta $0a
     sta $0d
     sta $1b
@@ -220,177 +298,127 @@ WaitVB
     sta $02
     sta $01
     jsr DrawHUD
+    jsr DrawStatus
     lda #0
     sta row
+    sec
+    sbc moveY
+    tay
 Band
-    sta $02
-    lda #0
-    sta $1b
-    sta $1c
+    ; One floor line prepares each stripe; sprite pointers are indexed by
+    ; an uninterrupted vertical coordinate, including all preparation lines.
+    jsr PrepLine
     ldx row
-    lda WallLeft1,x
-    sta $0e
-    lda WallLeft2,x
-    sta $0f
-    lda #$8a
-    sta $08
-    lda #0
-    sta hud
-    sta hud+1
-    sta hud+2
-    sta hud+3
-    sta hud+4
-    sta hud+5
-    sta hud+6
-    sta hud+7
-    sta $02
-    sta hud+8
-    sta hud+9
-    sta hud+10
-    sta hud+11
-    sta hud+12
-    sta hud+13
-    sta hud+14
-    sta hud+15
-    sta hud+16
-    sta hud+17
-    sta hud+18
-    sta hud+19
-    lda #5
-    cpx playerrow
-    bne SpriteOffset
-    lda #0
-SpriteOffset
-    sta showplayer
-    ldx #1
-ComposeRival
-    sta $02
-    stx who
-    lda rivalRow,x
-    cmp row
-    bne RivalAbsent
-    ldy rivalReg,x
-    lda rivalShape,x
-    tax
-    lda Glyph0,x
-    ora hud,y
-    sta hud,y
-    lda Glyph1,x
-    ora hud+4,y
-    sta hud+4,y
-    sta $02
-    lda Glyph2,x
-    ora hud+8,y
-    sta hud+8,y
-    lda Glyph3,x
-    ora hud+12,y
-    sta hud+12,y
-    lda Glyph4,x
-    ora hud+16,y
-    sta hud+16,y
-    jmp RivalNext
-RivalAbsent
-    sta $02
-RivalNext
-    ldx who
-    inx
-    cpx #5
-    bne ComposeRival
-    ; All four silhouettes share the same logical tile-center Y.
-    lda #$3e
-    sta $08
-    ldy showplayer
-    ldx #0
-    jsr DrawGlyph
-    iny
-    ldx #4
-    jsr DrawGlyph
-    jsr DrawGlyph
-    iny
-    ldx #8
-    jsr DrawGlyph
-    jsr DrawGlyph
-    iny
-    ldx #12
-    jsr DrawGlyph
-    jsr DrawGlyph
-    iny
-    ldx #16
-    jsr DrawGlyph
-    ; stock and checkout occupy a distinct lower stripe.
-    sta $02
-    lda #0
-    sta $1b
-    sta $1c
+    lda Walls,x
+    SETMASK
+    jsr StripWall
+    jsr StripWall
+    jsr StripWall
+    jsr PrepLine
     ldx row
-    lda WallLeft1,x
-    sta $0e
-    lda WallLeft2,x
-    sta $0f
-    lda #$8a
-    sta $08
+    lda rivalMasks,x
+    SETMASK
+    jsr StripHead
+    jsr StripHead
+    jsr StripBody
+    jsr StripBody
+    jsr StripCart
+    jsr StripCart
+    jsr StripCart
+    jsr StripFeet
+    jsr StripFeet
+    jsr PrepLine
+    ldx row
+    lda StockColors,x
+    sta color
     lda stock,x
-    sta mask
-    cpx #7
-    bne StockColor
-    lda #8
-    sta mask
-    lda #$0e
-    bne DrawStock
-StockColor
-    lda #$2e
-DrawStock
-    sta color
-    jsr DrawMask
-    sta $02
-    ldx row
-    lda WallLeft1,x
-    sta $0e
-    lda WallLeft2,x
-    sta $0f
-    lda #$8a
-    sta $08
+    SETMASK
+    jsr StripStockTop
+    jsr StripStockMid
+    jsr StripStockBottom
+    jsr PrepLine
     lda #0
-    sta mask
+    ldx row
     cpx oldlo
-    bne MoneyColor
+    bne MoneyStripe
     lda oldhi
-    sta mask
-MoneyColor
-    lda #$ce
-    sta color
-    jsr DrawMask
+MoneyStripe
+    SETMASK
+    jsr StripMoneyTop
+    jsr StripMoneyBottom
     inc row
     lda row
     cmp #8
-    beq VisibleEnd
+    bne MoreBands
+    jmp VisibleEnd
+MoreBands
     jmp Band
-DrawGlyph
+; Clear playfield, but never interrupt human/cart raster rows.
+PrepLine
     sta $02
-    lda hud,x
+    lda #0
     sta $0e
-    lda hud+1,x
     sta $0f
-    lda Human,y
+    lda (humanPtr),y
     sta $1b
-    lda cartRender,y
+    lda (cartPtr),y
     sta $1c
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    lda hud+2,x
-    sta $0e
-    lda hud+3,x
-    sta $0f
+    iny
     rts
+    MAC SETMASK
+    tax
+    and #15
+    sta left
+    txa
+    lsr
+    lsr
+    lsr
+    lsr
+    sta right
+    ENDM
+; Each strip uses its own pair of 16-entry tables. Beam write positions
+; are identical, no conditional branch or table page crossing in kernel.
+    MAC STRIP
+{1}
+    sta $02
+    IF {3} = 0
+    lda color
+    ELSE
+    lda #{3}
+    ENDIF
+    sta $08
+    ldx left
+    lda {2}1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda (cartPtr),y
+    sta $1c
+    lda {2}2,x
+    sta $0f
+    ldx right
+    lda {2}1,x
+    sta $0e
+    lda {2}2,x
+    sta $0f
+    iny
+    rts
+    ENDM
+    STRIP StripWall,WallPF,$8a
+    STRIP StripHead,HeadPF,$3e
+    STRIP StripBody,BodyPF,$3e
+    STRIP StripCart,CartPF,$3e
+    STRIP StripFeet,FeetPF,$3e
+    STRIP StripStockTop,StockTopPF,0
+    STRIP StripStockMid,StockMidPF,0
+    STRIP StripStockBottom,StockBottomPF,0
+    STRIP StripMoneyTop,MoneyTopPF,$ce
+    STRIP StripMoneyBottom,MoneyBottomPF,$ce
 
 VisibleEnd
     lda #2
     sta $01
-    lda #33
+    lda #36
     sta $296
     jsr Logic
 WaitOS
@@ -398,32 +426,7 @@ WaitOS
     bne WaitOS
     sta $02
     jmp Frame
-; draw one scanline, asym PF1/PF2. PF0 is empty; 8 x 16 pixel cells.
-DrawMask
-    ldx mask
-    sta $02
-    lda color
-    sta $08
-    lda L1,x
-    sta $0e
-    lda L2,x
-    sta $0f
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    nop
-    lda R1,x
-    sta $0e
-    lda R2,x
-    sta $0f
-    rts
+
 Position
     sec
     sta $02
@@ -447,11 +450,18 @@ NewGame
     sta sign
     sta scorelo
     sta scorehi
+    sta scoretop
     sta moneylife
     sta blast
     sta fx
+    sta fxKind
+    sta $19
+    sta $1a
     sta progress
     sta stepcount
+    sta pPhase
+    lda #255
+    sta queued
     lda #$a7
     sta rng
     ldx #4
@@ -464,6 +474,9 @@ ResetActors
     sta targets,x
     dex
     bpl ResetActors
+    lda pos
+    sta pDest
+    sta contactTile
     ldx #7
     lda #255
 ResetItems
@@ -487,18 +500,26 @@ RngStore
 NoReset
     lda mode
     beq Active
+    cmp #2
+    beq Restart
     lda blast
     beq Restart
     dec blast
     lda #8
     sta $15
     lda blast
+    eor #31
+    sta $17
+    lda blast
     lsr
     sta $19
+    lda #0
+    sta $1a
     rts
 Restart
     lda #0
     sta $19
+    sta $1a
     bit $0c
     bmi Done
     jmp NewGame
@@ -510,9 +531,34 @@ Active
     dec fx
     lsr
     sta $19
+    ldx fxKind
+    lda SoundControl,x
+    sta $15
+    lda SoundFrequency,x
+    clc
+    adc fx
+    and #31
+    sta $17
+    cpx #2
+    bne NoHarmony
+    lda #4
+    sta $16
+    lda #12
+    sec
+    sbc fx
+    sta $18
+    lda fx
+    lsr
+    lsr
+    sta $1a
+    jmp AudioDone
+NoHarmony
+    lda #0
+    sta $1a
     jmp AudioDone
 Quiet
     sta $19
+    sta $1a
 AudioDone
     lda grace
     beq NoGrace
@@ -523,7 +569,15 @@ NoGrace
     dec moneylife
     jmp Move
 SpawnMoney
+    lda progress
+    cmp #12
+    bcc EarlyMoney
     lda clock
+    and #127
+    jmp MoneyTime
+EarlyMoney
+    lda clock
+MoneyTime
     bne Move
     lda rng
     and #7
@@ -535,9 +589,37 @@ SpawnMoney
     lda #180
     sta moneylife
 Move
+    jsr PlayerMove
+    lda grace
+    bne ScheduleRival
+    ldx #4
+EntryCollision
+    lda pos,x
+    cmp contactTile
+    bne EntryNext
+    jmp Hit
+EntryNext
+    dex
+    bne EntryCollision
+ScheduleRival
     lda progress
-    cmp #8
+    cmp #4
     bcc SlowRivals
+    cmp #12
+    bcs FastRivals
+    lda clock
+    and #1
+    bne MoveCheck
+    lda clock
+    and #7
+    cmp #6
+    bne MiddleMove
+    lda #1
+    bne MoveCheck
+MiddleMove
+    lda #0
+    beq MoveCheck
+FastRivals
     lda clock
     and #1
     jmp MoveCheck
@@ -549,45 +631,93 @@ MoveCheck
     jmp Collide
 MoveTick
     inc stepcount
-    lda clock
-    and #7
-    bne RivalMove
-    ldx pos
+    jmp RivalMove
+; Poll the stick every frame. Legal turns are buffered, illegal turns never
+; fall through into another direction. Movement has eight actual substeps.
+PlayerMove
     lda $280
+    and #$f0
+    cmp #$f0
+    beq NoDirection
     and #$10
-    beq Up
+    beq QueueUp
     lda $280
     and #$20
-    beq Down
+    beq QueueDown
     lda $280
     and #$40
-    beq Left
-    lda $280
-    and #$80
-    bne RivalMove
-    lda AdjR,x
-    bpl StorePlayer
-Up
-    lda AdjU,x
-    bpl StorePlayer
-Down
-    lda AdjD,x
-    bpl StorePlayer
-Left
-    lda AdjL,x
-StorePlayer
+    beq QueueLeft
+    lda #3
+    bne StoreQueue
+QueueUp
+    lda #0
+    beq StoreQueue
+QueueDown
+    lda #1
+    bne StoreQueue
+QueueLeft
+    lda #2
+StoreQueue
+    ldx pPhase
+    beq BufferDirection
+    cmp travelDir
+    bne BufferDirection
+    lda #255
+BufferDirection
+    sta queued
+NoDirection
+    lda pPhase
+    beq StartMove
+    inc pPhase
+    lda pPhase
+    cmp #8
+    bcc UpdateContact
+    lda pDest
     sta pos
-    lda grace
-    bne RivalMove
-    ldx #4
-EntryCollision
-    lda pos,x
+    lda #0
+    sta pPhase
+    jmp UpdateContact
+StartMove
+    lda queued
+    cmp #4
+    bcs UpdateContact
+    sta travelDir
+    tay
+    lda #255
+    sta queued
+    ldx pos
+    cpy #0
+    bne CheckDown
+    lda AdjU,x
+    jmp MoveCandidate
+CheckDown
+    cpy #1
+    bne CheckLeft
+    lda AdjD,x
+    jmp MoveCandidate
+CheckLeft
+    cpy #2
+    bne CheckRight
+    lda AdjL,x
+    jmp MoveCandidate
+CheckRight
+    lda AdjR,x
+MoveCandidate
     cmp pos
-    bne EntryNext
-    jmp Hit
-EntryNext
-    dex
-    bne EntryCollision
+    beq UpdateContact
+    sta pDest
+    lda #1
+    sta pPhase
+UpdateContact
+    lda pos
+    ldx pPhase
+    cpx #4
+    bcc ContactSet
+    lda pDest
+ContactSet
+    sta contactTile
+    rts
+
 RivalMove
     lda stepcount
     and #3
@@ -597,17 +727,73 @@ RivalMove
     tax
     lda cargo,x
     cmp Caps,x
-    bcs ToCash
+    bcc CanShop
+    jmp ToCash
+CanShop
     ldy targets,x
     cpy #8
     bcs SelectTarget
     lda owners,y
     cmp #255
-    beq Target
+    bne SelectTarget
+    jmp Target
 SelectTarget
-    lda stepcount
-    clc
-    adc who
+    ldx who
+    cpx #3
+    bcs SpecialTarget
+    ; 1: quick small buyer, nearest to self. 2: competes for player-near stock.
+    cpx #2
+    bne NearSelf
+    ldx #0
+NearSelf
+    lda pos,x
+    sta direction
+    lda #255
+    sta oldlo
+    sta oldhi
+    ldy #7
+NearScan
+    sty item
+    lda owners,y
+    cmp #255
+    bne NearNext
+    lda DistLo,y
+    sta ptr
+    lda DistHi,y
+    sta ptr+1
+    ldy direction
+    lda (ptr),y
+    cmp oldlo
+    bcs NearNext
+    sta oldlo
+    lda item
+    sta oldhi
+NearNext
+    ldy item
+    dey
+    bpl NearScan
+    ldy oldhi
+    cpy #8
+    bcc Target
+    jmp NoFreeStock
+SpecialTarget
+    cpx #3
+    bne RandomTarget
+    ; 3: high-value inventory first, before taking its full cart to checkout.
+    ldx #0
+ValueScan
+    ldy ValueOrder,x
+    lda owners,y
+    cmp #255
+    beq Target
+    inx
+    cpx #8
+    bne ValueScan
+    jmp NoFreeStock
+RandomTarget
+    ; 4: seeded varied route order; never monopolize checkout with empty cart.
+    lda rng
+    eor stepcount
     and #7
     tay
     ldx #8
@@ -621,6 +807,15 @@ FindItem
     tay
     dex
     bne FindItem
+NoFreeStock
+    ldx who
+    lda cargo,x
+    bne ToCash
+    lda rng
+    and #7
+    tay
+    jmp Target
+
 ToCash
     ldy #8
 Target
@@ -688,7 +883,7 @@ Collide
     ldx #4
 HitLoop
     lda pos,x
-    cmp pos
+    cmp contactTile
     beq Hit
     dex
     bne HitLoop
@@ -705,6 +900,8 @@ Hit
     lda #15
     sta $19
     sta fx
+    lda #4
+    sta fxKind
     lda #12
     sta $17
     lda life
@@ -716,39 +913,41 @@ Fatal
     sta mode
     lda #30
     sta blast
+    lda #0
+    sta clock
     jsr Record
     jmp MakeStock
 Pickups
     ldx #0
+    lda pPhase
+    beq AllActors
+    inx
 AllActors
     stx who
     lda cargo,x
     cmp Caps,x
     bcs Checkout
-    ldy #0
-PickupLoop
+    ldy pos,x
+    lda ItemAtTile,y
+    bmi Checkout
+    tay
     lda owners,y
     cmp #255
-    bne NextItem
-    lda Spawn,y
-    cmp pos,x
-    bne NextItem
+    bne Checkout
     txa
     sta owners,y
     inc cargo,x
     cpx #0
     bne Checkout
-    lda #4
+    lda #6
     sta fx
+    lda #1
+    sta fxKind
     lda #4
     sta $15
     lda #10
     sta $17
-    jmp Checkout
-NextItem
-    iny
-    cpy #8
-    bne PickupLoop
+
 Checkout
     lda pos,x
     cmp #59
@@ -764,27 +963,44 @@ Checkout
 NoProgress
     lda #12
     sta fx
+    lda #2
+    sta fxKind
     lda #4
     sta $15
     lda #5
     sta $17
-    ldy #0
+    ; Sum the whole receipt in BCD once; release stock in the same pass.
+    lda #0
+    sta delta
+    sta delta+1
+    sed
+    ldy #7
 PayLoop
-    sty item
     lda owners,y
     bne SkipPay
-    lda Prices,y
+    lda #255
+    sta owners,y
+    clc
+    lda delta
+    adc Prices,y
     sta delta
-    lda PriceHi,y
+    lda delta+1
+    adc PriceHi,y
     sta delta+1
+SkipPay
+    dey
+    bpl PayLoop
+    cld
     lda #1
     sta direction
     jsr Apply
-SkipPay
-    ldy item
-    iny
-    cpy #8
-    bne PayLoop
+    ldx who
+    lda #0
+    sta cargo,x
+    lda #255
+    sta targets,x
+    jmp NextActor
+
 RivalPay
     jsr Release
 NextActor
@@ -794,6 +1010,8 @@ NextActor
     beq ActorsDone
     jmp AllActors
 ActorsDone
+    lda pPhase
+    bne MakeStockJump
     lda grace
     cmp #60
     beq MakeStock
@@ -808,6 +1026,8 @@ ActorsDone
     sta direction
     lda #8
     sta fx
+    lda #3
+    sta fxKind
     lda #7
     sta $15
     lda #18
@@ -815,6 +1035,8 @@ ActorsDone
     lda #1
     sta delta+1
     jsr Apply
+    jmp MakeStock
+MakeStockJump
     jmp MakeStock
 RivalBlocked
     ldx #4
@@ -840,24 +1062,17 @@ ZeroStock
     sta stock,x
     dex
     bpl ZeroStock
+    lda #8
+    sta stock+7
     ldy #7
 StockLoop
     lda owners,y
     cmp #255
     bne StockNext
-    lda Spawn,y
-    lsr
-    lsr
-    lsr
-    tax
-    lda Spawn,y
-    and #7
-    sty item
-    tay
-    lda Bits,y
+    ldx SpawnRow,y
+    lda SpawnBit,y
     ora stock,x
     sta stock,x
-    ldy item
 StockNext
     dey
     bpl StockLoop
@@ -879,12 +1094,14 @@ ReleaseNext
     dey
     bpl ReleaseLoop
     rts
-; signed BCD magnitude, clamp at 9999.
+; signed six-digit BCD magnitude, clamp at 999999.
 Apply
     lda scorelo
     sta oldlo
     lda scorehi
     sta oldhi
+    lda scoretop
+    sta oldtop
     lda sign
     cmp direction
     bne Opposite
@@ -896,10 +1113,14 @@ Apply
     lda scorehi
     adc delta+1
     sta scorehi
+    lda scoretop
+    adc #0
+    sta scoretop
     bcc Applied
     lda #$99
     sta scorelo
     sta scorehi
+    sta scoretop
     bne Applied
 Opposite
     sed
@@ -910,6 +1131,9 @@ Opposite
     lda scorehi
     sbc delta+1
     sta scorehi
+    lda scoretop
+    sbc #0
+    sta scoretop
     bcs Applied
     sec
     lda delta
@@ -918,12 +1142,16 @@ Opposite
     lda delta+1
     sbc oldhi
     sta scorehi
+    lda #0
+    sbc oldtop
+    sta scoretop
     lda direction
     sta sign
 Applied
     cld
     lda scorelo
     ora scorehi
+    ora scoretop
     bne ApplyDone
     sta sign
 ApplyDone
@@ -935,6 +1163,9 @@ Record
     cmp bestsign
     bcc KeepBest
     bne SaveBest
+    lda scoretop
+    cmp besttop
+    bne CompareBest
     lda scorehi
     cmp besthi
     bne CompareBest
@@ -955,15 +1186,41 @@ SaveBest
     sta bestlo
     lda scorehi
     sta besthi
+    lda scoretop
+    sta besttop
     lda sign
     sta bestsign
 KeepBest
     rts
 MakeHUD
+    lda mode
+    cmp #2
+    bne NotTitle
+    lda clock
+    and #64
+    bne TitlePrompt
+    ldx #7
+TitleCopy
+    lda TitleText,x
+    sta chars,x
+    dex
+    bpl TitleCopy
+    jmp HUDStart
+TitlePrompt
+    ldx #7
+PromptCopy
+    lda PromptText,x
+    sta chars,x
+    dex
+    bpl PromptCopy
+    jmp HUDStart
+NotTitle
     lda scorelo
     sta oldlo
     lda scorehi
     sta oldhi
+    lda scoretop
+    sta oldtop
     ldx sign
     lda mode
     beq ScoreHUD
@@ -981,12 +1238,24 @@ BannerCopy
     bpl BannerCopy
     jmp HUDStart
 NotBanner
+    cmp #192
+    bne NotBestBanner
+    ldx #7
+BestCopy
+    lda BestText,x
+    sta chars,x
+    dex
+    bpl BestCopy
+    jmp HUDStart
+NotBestBanner
     and #128
     beq ScoreHUD
     lda bestlo
     sta oldlo
     lda besthi
     sta oldhi
+    lda besttop
+    sta oldtop
     ldx bestsign
 ScoreHUD
     lda #10
@@ -995,45 +1264,36 @@ ScoreHUD
     lda #11
 Plus
     sta chars
-    lda oldhi
+    lda oldtop
     lsr
     lsr
     lsr
     lsr
     sta chars+1
-    lda oldhi
+    lda oldtop
     and #15
     sta chars+2
-    lda oldlo
+    lda oldhi
     lsr
     lsr
     lsr
     lsr
     sta chars+3
-    lda oldlo
+    lda oldhi
     and #15
     sta chars+4
-    lda #12
+    lda oldlo
+    lsr
+    lsr
+    lsr
+    lsr
     sta chars+5
-    lda life
+    lda oldlo
+    and #15
     sta chars+6
-    lda cargo
+    lda #12
     sta chars+7
-    lda mode
-    beq HUDStart
-    lda blast
-    bne HUDStart
-    lda #20
-    sta chars+7
-    lda clock
-    and #128
-    beq FinalTag
-    lda #21
-    bne ResultTag
-FinalTag
-    lda #22
-ResultTag
-    sta chars+6
+
 HUDStart
     lda #0
     sta idx
@@ -1107,6 +1367,50 @@ HUDColor
     sta $0e
     sta $0f
     rts
+DrawStatus
+    lda life
+    asl
+    asl
+    clc
+    adc life
+    tax
+    lda cargo
+    asl
+    asl
+    clc
+    adc cargo
+    tay
+    lda #5
+    sta idx
+StatusLoop
+    sta $02
+    lda #$46
+    sta $08
+    lda LifePF1,x
+    sta $0e
+    lda LifePF2,x
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    lda CargoPF1,y
+    sta $0e
+    lda #$2e
+    sta $08
+    lda CargoPF2,y
+    sta $0f
+    inx
+    iny
+    dec idx
+    bne StatusLoop
+    rts
 HudRaster
     sta $02
     lda hud,x
@@ -1137,14 +1441,23 @@ header,code=A.split('    seg CODE\n    org $0000\n    rorg $f000\n',1)
 boot,rest=code.split('\nFrame\n',1)
 render,rest=rest.split('\nNewGame\n',1)
 logic,hud=rest.split('\nMakeHUD\n',1)
-boot=boot.replace('    jsr NewGame','    jsr NewGame\n    jmp $ffd6')
+boot=boot+'\n    jmp $ffd6'
 render=render.replace('    jsr Logic','    jsr $ffc0')
 A=header+'    seg LogicBank\n    org $0000\n    rorg $f000\n'+boot+'\nLogicEntry\n    jsr Logic\n    jmp $ffd2\nNewGame\n'+logic+'\n'
 # Game logic tables.
 for name,i in zip(['AdjU','AdjD','AdjL','AdjR'],range(4)):A+=table(name,[neighbors(p)[i] if p in walk else p for p in range(64)])
 for i,t in enumerate(spawn+[checkout]):A+=table('Route'+str(i),route(t))
 for part in ['Lo','Hi']:A+='Route'+part+'\n    .byte '+','.join(('<' if part=='Lo' else '>')+'Route'+str(i) for i in range(9))+'\n'
+for i,t in enumerate(spawn):
+    d=distances(t); A+=table('Dist'+str(i),[d.get(j,255) for j in range(64)])
+for part in ['Lo','Hi']:A+='Dist'+part+'\n    .byte '+','.join(('<' if part=='Lo' else '>')+'Dist'+str(i) for i in range(8))+'\n'
+A+=table('ValueOrder',[5,4,7,6,3,2,1,0])
+A+=table('SoundControl',[0,4,4,7,8])
+A+=table('SoundFrequency',[0,7,4,18,12])
 for name,values in [('MoneySpawn',[1,6,16,23,33,38,48,54]),('LogicBits',[1<<i for i in range(8)]),('Spawn',spawn),('StartPos',[57,0,7,32,39]),('Caps',[4,1,2,3,4]),('Prices',[0x40,0x80,0,0x50,0,0x40,0x60,0x80]),('PriceHi',[0,0,1,1,2,2,1,1])]:A+=table(name,values)
+A+=table('ItemAtTile',[spawn.index(i) if i in spawn else 255 for i in range(64)])
+A+=table('SpawnRow',[i//8 for i in spawn])
+A+=table('SpawnBit',[1<<(i%8) for i in spawn])
 A=A.replace('lda Bits,y','lda LogicBits,y')
 A+='LogicEnd = *\n    IF LogicEnd > $ffb0\n    ERR\n    ENDIF\n'
 # All gates are at the same physical offsets in all four banks.
@@ -1158,6 +1471,10 @@ def gate(bank):
     rorg $ffc0
     bit $fff6
     jmp LogicEntry
+    org ${p+0xfc6:04x}
+    rorg $ffc6
+    bit $fff7
+    jmp HUDEntry
     org ${p+0xfd2:04x}
     rorg $ffd2
     bit $fff8
@@ -1170,32 +1487,50 @@ def gate(bank):
     rorg $fffc
     .word $ffb0,$ffb0
 """
-A+=gate(0)+gate(1)
-A+='    seg VideoBank\n    org $2000\n    rorg $f000\nFrame\n'+render+'\nMakeHUD\n'+hud+'\n'
+hudbuild,huddraw=hud.split('\nDrawHUD\n',1)
+render=render.replace('jsr MakeHUD','jsr $ffc6')
+A+=gate(0)
+A+='    seg HudBank\n    org $1000\n    rorg $f000\nHUDEntry\n    jsr MakeHUD\n    jmp $ffd2\nMakeHUD\n'+hudbuild+'\n' 
 # HUD row pointers are indexed by byte offset 0,4,...,16.
-font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','76737','74757','25755','57555','74747','75557','55552','65765','00000','65756','74744']
+font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','76737']
+letters={'S':'74717','H':'55755','O':'75557','P':'75744','N':'57755','D':'65556','R':'75655','F':'74744','I':'72227','E':'74747','G':'74557','A':'25755','M':'57755','V':'55552','U':'55557','T':'72222','!':'22202',' ':'00000','B':'65656','L':'44447','Y':'55522'}
+letter_index={k:i+len(font) for i,k in enumerate(letters)}
+font+=list(letters.values())
 for row in range(5): A+=table('Font'+str(row),[int(g[row])*2 for g in font])
 A+='FontLo\n    .byte '+','.join('<Font'+str(i//4) for i in range(20))+'\nFontHi\n    .byte '+','.join('>Font'+str(i//4) for i in range(20))+'\n'
-A+=table('Banner',[13,14,15,16,17,18,16,19])
+for name,label in [('TitleText','SHOPDROP'),('PromptText','FIREPLAY'),('Banner','GAMEOVER'),('BestText','BEST    ')]:
+    A+=table(name,[letter_index[c] for c in label])
 A+=table('BurstOffset',[i*5 for i in range(8)])
 A+=table('BurstFrames',[0,0,0,0,0,0,0x81,0,0x24,0,0x81,0x24,0x42,0x18,0x81,0x81,0x42,0x24,0x42,0x81,0x24,0x5a,0xff,0x5a,0x24,0x18,0x7e,0xff,0x7e,0x18,0x18,0x3c,0x7e,0x3c,0x18,0,0x42,0x7e,0x3c,0x24])
 A+=table('Reverse',[int(f'{i:08b}'[::-1],2) for i in range(256)])
-for name,shift,reverse in [('L1',0,False),('L2',2,True),('R1',4,False),('R2',6,True)]:
-    A+='    align 256\n'
-    A+=table(name,[((6 if reverse else 0x60) if n&(1<<shift) else 0)|((0x60 if reverse else 6) if n&(1<<(shift+1)) else 0) for n in range(256)])
-# 4-bit glyph in each tile. PF1 shifts normal, PF2 reverses bit order.
-def nibble_pattern(value,col):
-    reverse=(col//2)%2
-    if reverse:value=int(f'{value:04b}'[::-1],2)
-    shift=4 if ((col%2)==0) != bool(reverse) else 0
-    return value<<shift
-patterns=[[0]*5,[4,4,14,6,10],[2,2,7,3,5],[6,4,14,6,10],[2,6,7,3,5]]
-for glyph in range(5):
-    A+=table('Glyph'+str(glyph),[nibble_pattern(patterns[actor][glyph],col) for actor in range(5) for col in range(8)])
-A+=table('WallLeft1',[sum(nibble_pattern(15,col) for col in (0,1) if r[col]=='#') for r in MAP])
-A+=table('WallLeft2',[sum(nibble_pattern(15,col) for col in (2,3) if r[col]=='#') for r in MAP])
+A+='HUDEnd = *\n    IF HUDEnd > $ffb0\n    ERR\n    ENDIF\n'
+A+=gate(1)
+A+='    seg VideoBank\n    org $2000\n    rorg $f000\nFrame\n'+render+'\nDrawHUD\n'+huddraw+'\n'
+# Regular left/right halves each span four 16-clock tiles. PF2 bit order is reversed.
+for prefix,patterns in [('WallPF',[15]*4),('HeadPF',[8]*4),('BodyPF',[12]*4),('CartPF',[11]*4),('FeetPF',[10]*4),('StockTopPF',[6,2,2,7]),('StockMidPF',[6,6,7,5]),('StockBottomPF',[6,6,6,7]),('MoneyTopPF',[15]*4),('MoneyBottomPF',[9]*4)]:
+    def half(mask,base,reverse):
+        n=sum((patterns[base+i] << (4*(1-i))) if mask&(1<<(base+i)) else 0 for i in range(2))
+        return int(f'{n:08b}'[::-1],2) if reverse else n
+    A+='    align 16\n'+table(prefix+'1',[half(i,0,False) for i in range(16)])
+    A+='    align 16\n'+table(prefix+'2',[half(i,2,True) for i in range(16)])
+# Status pixel patterns. 3 hearts after L; four cargo boxes, filled if occupied.
+heart=[0,5,7,2,0];box=[0,7,5,7,0];filled=[0,7,7,7,0];L=[4,4,4,4,7]
+for name,rows,kind in [('LifePF1',4,'life'),('LifePF2',4,'life'),('CargoPF1',5,'cargo'),('CargoPF2',5,'cargo')]:
+    out=[]
+    for count in range(rows):
+        for r in range(5):
+            v=([L[r]]+[heart[r] if i<count else 0 for i in range(3)]) if kind=='life' else [filled[r] if i<count else box[r] for i in range(4)]
+            j=0 if name.endswith('1') else 2
+            n=(v[j]<<4)|v[j+1]
+            out.append(n if j==0 else int(f'{n:08b}'[::-1],2))
+    A+='    align 32\n'+table(name,out)
+A+=table('StockColors',[0x2e,0x2e,0xae,0x2e,0x4e,0x2e,0x8e,0x0e])
 A+=table('Walls',[sum(1<<x for x,c in enumerate(r) if c=='#') for r in MAP])
-for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('Human',[0x18,0x18,0x3c,0x18,0x24,0,0,0,0,0]),('Cart',[0,0x42,0x7e,0x3c,0x24]),('Bits',[1<<i for i in range(8)]),('Colors',[14,70,134,198,54])]:A+=table(name,values)
+for name,values in [('XPos',[16,32,48,64,96,112,128,144]),('YPos',[i*21+7 for i in range(8)]),('XSteps',[i*2 for i in range(8)]),('YSteps',[round(i*21/8) for i in range(8)]),('Bits',[1<<i for i in range(8)])]:A+=table(name,values)
+# Page-aligned sprite rows followed by zeros: a wrapped Y coordinate has
+# no accidental pixels anywhere outside the 10-line silhouette.
+for name,shape in [('HumanWalkA',[0x18,0x18,0x3c,0x3c,0x1e,0x18,0x18,0x24,0x22,0x42]),('HumanWalkB',[0x18,0x18,0x3c,0x3c,0x1e,0x18,0x18,0x24,0x24,0x18]),('CartEmpty',[0,0,0x40,0x7e,0x42,0x42,0x3c,0x18,0x24,0x24]),('CartFull',[0,0,0x58,0x7e,0x7e,0x42,0x3c,0x18,0x24,0x24]),('CartBurstA',[0x81,0x24,0x5a,0xff,0x7e,0x3c,0x5a,0x81,0x24,0]),('CartBurstB',[0x81,0,0x42,0x18,0x24,0x81,0,0x42,0,0x24]),('CartGone',[0])]:
+    A+='    align 256\n'+table(name,shape+[0]*(256-len(shape)))
 A+='VideoEnd = *\n    IF VideoEnd > $ffb0\n    ERR\n    ENDIF\n'
 A+=gate(2)+gate(3)
 Path('maze.asm').write_text(A)

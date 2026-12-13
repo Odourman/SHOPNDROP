@@ -3,7 +3,7 @@
 import os,re,sys,json,random,subprocess
 from pathlib import Path
 G=os.environ.get('GOPHER2600','gopher2600'); ROM='maze.bin'; n=int(sys.argv[1]) if len(sys.argv)>1 else 1200
-MAP=['........','.##..##.','........','.#.#.#.#','........','.##..##.','...#...#','#...#...']
+MAP=['...##...','.##...#.','........','.#..##.#','..#..#..','.##..#..','.......#','#......#']
 walk={y*8+x for y,r in enumerate(MAP) for x,c in enumerate(r) if c=='.'}
 results=[]
 for seed in [47,915,123]:

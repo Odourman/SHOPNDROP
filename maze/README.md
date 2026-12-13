@@ -1,21 +1,7 @@
-# SHOP 'N DROP! — ROM DEVELOPMENT II, checkpoint 02
+# SHOP 'N DROP! — Arcade RC1
 
-Developer checkpoint, not a released or independently verified production candidate. Authority: https://github.com/Odourman/SHOPNDROP/issues/1
+Developer release candidate, not independently accepted. Issue #1 remains authoritative. Exact 16384-byte NTSC F6 ROM SHA-256 `22ee0a021854ad39237a19f7bf432acf8ff257a2418938f12972f4b7d6bd02ec`.
 
-Build inside this directory using the approved common ATARI2600 TOOLCHAIN:
+New: player eight substeps, input buffer, collision midpoint, revised maze, four rival strategies, three difficulty stages, 6-digit signed BCD, distinct title/game-over, lives/cart HUD, stock silhouettes, separate human/cart, TIA envelopes. Rivals remain coarse discrete PF figures. Native rebuild, 29 directed tests, 14 technical worst cases, exact-ROM pixel fixtures, 2697 normal 262-line samples and 302s local TIA longplay observed. Extended stress results to be recorded separately; no independent acceptance or release.
 
-```
-python3 maze.py
-dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
-sha256sum maze.bin
-python3 test_rom.py
-python3 stress_rom.py 600
-```
-
-Set `GOPHER2600` to the approved executable if not on PATH. The test scripts generate logs in the working directory. Expected ROM size 16384, SHA256 `bd3c6a2a8ad52303bb4ca49ab2f6c7b0ad61dca75d2ff4faac01abae8ee3c29d`. `stella_maze.py` requires the existing repository's `tools/stella.py`, the pinned Stella libretro core and audio patch, Pillow and FFmpeg. `maze-ci.yml` is the proposed/installed CI campaign definition, not an observed passing run.
-
-## Gameplay decisions
-8x8 tile maze (48 walkable cells), joystick moves at discrete intervals. Eight distinct price slots share a single owner table. Player capacity 4, rivals 1/2/3/4. Automatic checkout at tile 59, without requiring Fire. Full or partial checkout valid. Purchases lower signed score, cash pickup raises it by 100. BCD range -9999 to +9999; zero canonicalized. More negative is better; best session record is retained across new games. Three lives, 60-frame grace after a collision, cargo respawns immediately and score is preserved. No round timer. Rival speed increases after eight player purchases. Rival pathfinding uses ROM BFS tables with a blocked-route alternative. Four rival glyphs composed simultaneously in playfield, with separate human P0 and cart P1. Final blast modifies cart, not human. Game Over/record and reset/restart logic are implemented; ordinary Fire input and full animation/audio still need end-to-end testing.
-
-## Known limitations
-Rivals are coarse same-color PF glyphs and HUD remains basic; not graphical release quality. Color ghost lines, tile-step movement, no full title polish. No 1M active-frame result, no authentic 5-minute audio/video result, no full timer/stack trace or independent validation. No physical hardware test. CI campaign is a continuation artifact only, until its exact results are obtained. Reference production branch must not be changed.
+Build in maze/: `python3 maze.py && dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym && cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC1_NTSC.bin`. Use approved common toolchain. Tests: test_rom.py, stress_rom.py, technical.py and pixel_exact.py (see scripts for args). Checkpoint 02 preserved in git history and binary. Drive: https://drive.google.com/drive/folders/1nlhR-cdOSwgIEdD-gwi05YTGL3iBYfV1

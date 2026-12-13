@@ -7,7 +7,7 @@ from collections import Counter, deque
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 from stella import Stella, NEUTRAL, UP, DOWN, LEFT, RIGHT, FIRE, RESET
-MAP=['........','.##..##.','........','.#.#.#.#','........','.##..##.','...#...#','#...#...']
+MAP=['...##...','.##...#.','........','.#..##.#','..#..#..','.##..#..','.......#','#......#']
 WALK={8*y+x for y,r in enumerate(MAP) for x,c in enumerate(r) if c=='.'}
 SPAWN=(0,7,18,21,32,39,50,53); CASH=59; CAPS=(4,1,2,3,4)
 
@@ -28,8 +28,8 @@ DIST={t:distances(t) for t in WALK}
 def bcd(r,lo,hi):
     a,b=r[lo],r[hi];assert (a&15)<10 and (a>>4)<10 and (b&15)<10 and (b>>4)<10
     return (b>>4)*1000+(b&15)*100+(a>>4)*10+(a&15)
-def score(r):return bcd(r,21,22)*(-1 if r[23] else 1)
-def best(r):return bcd(r,24,25)*(-1 if r[26] else 1)
+def score(r):return (bcd(r,21,22)+10000*((r[0x6f]>>4)*10+(r[0x6f]&15)))*(-1 if r[23] else 1)
+def best(r):return (bcd(r,24,25)+10000*((r[0x70]>>4)*10+(r[0x70]&15)))*(-1 if r[26] else 1)
 
 class Driver:
     def __init__(self,style,seed):self.style=style;self.rng=random.Random(seed);self.last=NEUTRAL;self.purchases=0;self.stage=0
@@ -41,8 +41,8 @@ class Driver:
             if frame% (8 if self.style=='random' else 2)==0:self.last=self.rng.choice((NEUTRAL,UP,DOWN,LEFT,RIGHT))
             return self.last
         if frame<30:return NEUTRAL
-        if r[30]:return FIRE if not r[31] else NEUTRAL
-        p=r[0];rivals=r[1:5];load=r[13];grace=r[19]
+        if r[30]:return FIRE if r[30]==2 or not r[31] else NEUTRAL
+        p=r[0x6b] if r[0x6c] else r[0];rivals=r[1:5];load=r[13];grace=r[19]
         if p not in WALK:return NEUTRAL
         if self.style=='collision' or self.style=='capture' and 11000<=frame<14500:
             target=min(rivals,key=lambda x:DIST[x][p]);return min(neighbors(p),key=lambda q:DIST[target][q[0]])[1] if p!=target else NEUTRAL
@@ -66,12 +66,15 @@ def verify(r):
     assert all(v in (0,1,2,3,4,255) for v in r[5:13]),('owner',list(r[5:13]))
     assert [r[5:13].count(i) for i in range(5)]==list(r[13:18]),('cargo',list(r[:18]))
     assert all(v<=cap for v,cap in zip(r[13:18],CAPS))
-    assert r[18]<=3 and r[19]<=60 and r[30]<=1 and r[23]<=1 and r[26]<=1
-    assert r[30]==0 or r[18]==0
+    assert r[18]<=3 and r[19]<=60 and r[30]<=2 and r[23]<=1 and r[26]<=1
+    assert r[30]!=1 or r[18]==0
     s=score(r);b=best(r)
-    assert -9999<=s<=9999 and -9999<=b<=9999
+    assert -999999<=s<=999999 and -999999<=b<=999999
+    assert all((r[i]&15)<10 and (r[i]>>4)<10 for i in [0x6f,0x70])
+    assert r[0x6c]<=7 and r[0x6b] in WALK
+    if r[0x6c]:assert r[0x6b] in {n for n,_ in neighbors(r[0])}
     assert s or r[23]==0
-    if r[30] and r[27]:assert b<=s
+    if r[30]==1 and r[27]:assert b<=s
     return s
 
 def run(a):
@@ -89,17 +92,25 @@ def run(a):
         if pending and m.image and a.images:m.image.save(Path(a.images)/(pending+'.png'));pending=None
         if i>=10:
             s=verify(r);counts['active']+=r[30]==0;counts['input_'+str(action)]+=1
-            counts['best_observed']=min(counts.get('best_observed',0),s);events=[]
+            counts['best_observed']=min(counts.get('best_observed',0),s);counts['max_score']=max(counts.get('max_score',0),s);counts['max_progress']=max(counts.get('max_progress',0),r[0x5e]);events=[]
             if prev is not None:
                 ps=score(prev)
-                if prev[30] and not r[30]:events.append('restart')
+                if prev[30] and not r[30]:events.append('start' if prev[30]==2 else 'restart')
                 if r[18]<prev[18]:events.append('hit');counts['spill']+=bool(prev[13])
-                if r[30] and not prev[30]:events.append('game_over')
+                if r[30]==1 and not prev[30]:events.append('game_over')
                 if not r[30] and not prev[30] and action!=RESET:
                     if s<ps:events.append('full_checkout' if prev[13]==4 else 'partial_checkout');driver.purchases+=1
                     if s>ps:events.append('money');counts['money_positive']+=s>0
                     if r[13]>prev[13]:events.append('pickup')
-                    for who in range(1,5):counts['rival_checkout']+=r[13+who]<prev[13+who]
+                    for who in range(1,5):
+                        counts['rival_checkout']+=r[13+who]<prev[13+who]
+                        counts['rival_pickup']+=r[13+who]>prev[13+who]
+                    if r[0x5e]>prev[0x5e]:
+                        events.append('progress')
+                        if r[0x5e] in (4,12):events.append('difficulty_'+str(r[0x5e]))
+                    if len({p//8 for p in r[1:5]})==1:
+                        counts['all_four_same_y']+=1
+                        if a.images and counts['all_four_same_y']==1 and m.image:m.image.save(Path(a.images)/'natural-four-same-y.png')
             for ev in events:
                 counts[ev]+=1
                 if ev not in kinds or ev in ('game_over','money','full_checkout','partial_checkout') and len(timeline)<2000:timeline.append(dict(frame=i,event=ev,score=s,lives=r[18],cargo=r[13],positions=r[:5]))
