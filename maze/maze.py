@@ -1093,9 +1093,8 @@ Move
     bne ScheduleRival
     ldx #4
 EntryCollision
-    jsr RivalContact
-    cmp contactTile
-    bne EntryNext
+    jsr EntryContact
+    bcc EntryNext
     jmp Hit
 EntryNext
     dex
@@ -1662,6 +1661,53 @@ AdvanceOne
 AdvanceNext
     dex
     bne AdvanceOne
+    rts
+EntryContact
+    ; First preserve existing nearest-contact-tile rule (including gap FF).
+    lda rivalPhase,x
+    and #7
+    tay
+    cmp #4
+    bcc EntryOrigin
+    lda rivalDest,x
+    bcs EntryTile
+EntryOrigin
+    lda pos,x
+EntryTile
+    cmp contactTile
+    beq EntryYes
+    ; New edge rule: both moving on same edge. End positions equal or
+    ; opposite traversal crossed since the previous frame. Old-only
+    ; contact moving apart is not a new hit. PlayerMove may reverse.
+    cpy #0
+    beq EntryNo
+    lda pPhase
+    beq EntryNo
+    lda pos,x
+    cmp pos
+    beq EntrySameOrigin
+    cmp pDest
+    bne EntryNo
+    lda rivalDest,x
+    cmp pos
+    bne EntryNo
+    tya
+    clc
+    adc pPhase
+    and #$fe
+    cmp #8
+    beq EntryYes
+EntryNo
+    clc
+    rts
+EntrySameOrigin
+    lda rivalDest,x
+    cmp pDest
+    bne EntryNo
+    cpy pPhase
+    bne EntryNo
+EntryYes
+    sec
     rts
 RivalContact
     lda rivalPhase,x

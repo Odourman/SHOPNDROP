@@ -1,0 +1,3 @@
+# HEALTH II – repair-only checkpoint
+
+Authority: issue #1 comment 7675556696. Parent RC4 F4 a5de7b7479af7cc7ccb7b85621e6805ee7f7381d preserved. Repair-only 16KiB NTSC F6 SHA-256 014cfe51ef32e488b6e1473ef72de31e91a265bb873fd8c1e9797652753cb2e3. H01 preserves existing nearest-tile contact and adds same-edge swept contact. 28,976 Stella ROM fixtures, 14,724 expected/actual hits; no mismatches; 29/29 old rules, 5/5 motion, 60 timing scenarios; 3/3 original Gopher defects and 16/16 recovered natural transition snapshots repaired. This is a separate intermediate build, not final combined candidate, no promotion or merge. HEALTH II Drive: https://drive.google.com/drive/folders/1OkWCqGDcqndU6tMnihDzwQGstM8Zy85m
