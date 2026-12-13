@@ -1,0 +1,61 @@
+{
+  "rom_sha256": "98eadc8767c50f926e29dcfa5936ec5544c2766e51b03ea8e4410c2b0700d45a",
+  "profiles": [
+    {
+      "profile": "random",
+      "frames": 288322,
+      "active": 250000,
+      "rival_checkout": 1207,
+      "player_payments": 149,
+      "game_over": 431,
+      "stage3": 0,
+      "max_rival_gap": 1041,
+      "max_inventory_gap": 781,
+      "controller_only": true,
+      "tape_sha256": "ebcff0377eac61d127408094bc0d090cbcb9b24a2b42b4c283c70f571177e534",
+      "tape_matches_G": true
+    },
+    {
+      "profile": "rapid",
+      "frames": 295510,
+      "active": 250000,
+      "rival_checkout": 1163,
+      "player_payments": 163,
+      "game_over": 495,
+      "stage3": 0,
+      "max_rival_gap": 826,
+      "max_inventory_gap": 710,
+      "controller_only": true,
+      "tape_sha256": "27687b49913441feaf9296091cce2affa01fb7eddd4b92abff5845e99654dcab",
+      "tape_matches_G": true
+    },
+    {
+      "profile": "tactical",
+      "frames": 253440,
+      "active": 250000,
+      "rival_checkout": 1199,
+      "player_payments": 1309,
+      "game_over": 110,
+      "stage3": 108,
+      "max_rival_gap": 298,
+      "max_inventory_gap": 187,
+      "controller_only": false,
+      "tape_sha256": "d4c7b95f971d62fa7df8e2cccd99463f83a67892c3777843b889a85c8f521461",
+      "tape_matches_G": true
+    },
+    {
+      "profile": "aggressive",
+      "frames": 261624,
+      "active": 250000,
+      "rival_checkout": 1492,
+      "player_payments": 374,
+      "game_over": 374,
+      "stage3": 0,
+      "max_rival_gap": 159,
+      "max_inventory_gap": 79,
+      "controller_only": false,
+      "tape_sha256": "71e473472ad07e53ffb2ce0bbcabb97313b3d438c88267f403619b0489b58e6c",
+      "tape_matches_G": true
+    }
+  ]
+}

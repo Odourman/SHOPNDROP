@@ -1,2 +1,2 @@
-# Arcade RC3 F13
-Graphics development checkpoint; not final arcade quality. Exact ROM f3cc61a1344ca7c3454630c5381efb27584f8864501d6d1c1333a48c1f7f2ed1. Build with qualified common toolchain: `cd maze && python3 maze.py && dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym && cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC3_F13_NTSC.bin`. See docs/ARCADE_RC3_F13_REPORT.md and research/RC3_30_TRICKS.md. RC2 G preserved. No million campaign on this visually incomplete revision.
+# Arcade RC4 F4
+Selected complete developer candidate with visual limitations. ROM SHA256 98eadc8767c50f926e29dcfa5936ec5544c2766e51b03ea8e4410c2b0700d45a, NTSC standard F6 16384 bytes. Build: `cd maze && python3 maze.py && dasm maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym && cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC4_F4_NTSC.bin`. Shared toolchain actual SMOKE_PASS; full local 1M active campaign. See docs/ARCADE_RC4_F4_REPORT.md and research/RC4_VISUAL_DECISIONS.md. Frozen G/F13/COMPACT OPT unchanged.

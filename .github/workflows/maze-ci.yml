@@ -1,4 +1,4 @@
-name: Arcade RC3 F13 checkpoint native build
+name: Arcade RC4 F4 exact native build
 on: [workflow_dispatch]
 permissions:
   contents: read
@@ -8,7 +8,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Pinned DASM build and exact ROM comparison
+      - name: Pinned DASM build and exact comparison
         run: |
           set -Eeuo pipefail
           git clone --quiet https://github.com/dasm-assembler/dasm.git "$RUNNER_TEMP/dasm"
@@ -17,6 +17,7 @@ jobs:
           cd maze
           python3 maze.py
           "$RUNNER_TEMP/dasm/bin/dasm" maze.asm -f3 -omaze.bin -lmaze.lst -smaze.sym
-          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC3_F13_NTSC.bin
-          echo 'f3cc61a1344ca7c3454630c5381efb27584f8864501d6d1c1333a48c1f7f2ed1  maze.bin' | sha256sum -c -
+          cmp maze.bin SHOPNDROP_MAZE_ARCADE_RC4_F4_NTSC.bin
+          echo '98eadc8767c50f926e29dcfa5936ec5544c2766e51b03ea8e4410c2b0700d45a  maze.bin' | sha256sum -c -
           test "$(wc -c < maze.bin)" -eq 16384
+          python3 audit_rc4.py

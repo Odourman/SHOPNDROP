@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Arcade RC3 F13, a development checkpoint, not a production release."""
+"""Generate Arcade RC4 F4, selected palette kernel and checkout sprite."""
 from collections import deque
 from pathlib import Path
 import os
@@ -234,7 +234,6 @@ Band
     iny
     lda #0
     sta $0a
-    sta $0d
     sta $0e
     sta $0f
     ldx renderRow
@@ -249,6 +248,10 @@ Band
     sta pfIndex4
     lda rowCode3,x
     sta pfIndex5
+    lda AccentLo,x
+    sta wallmask
+    lda AccentHi,x
+    sta showplayer
     sta $02
     lda (humanPtr),y
     sta $1b
@@ -278,53 +281,58 @@ CashFlag
     rol
     sta pfIndex3
     sta $02
-    lda #$3e
-    sta $08
+    lda (humanPtr),y
+    sta $1b
+    iny
     ldx pfIndex1
     lda HeadGlyphL,x
+    sta hud
+    ldx pfIndex2
+    lda HeadGlyphR,x
+    sta hud+1
+    ldx pfIndex3
+    lda HeadGlyphG,x
+    sta hud+2
+    ldx pfIndex4
+    lda HeadGlyphL,x
+    sta hud+3
+    ldx pfIndex5
+    lda HeadGlyphR,x
+    sta cartPtr
+    lda #0
+    sta cartPtr+1
+    ldx #$a8
+    jmp (wallmask)
+AccentContinuation
+    ; Template has already issued WSYNC; this line starts at cycle 3.
+    lda #0
+    sta $0d
+    lda #$a8
+    sta $08
+    lda hud
     sta $0e
     lda (humanPtr),y
     sta $1b
-    ldx pfIndex2
-    lda HeadGlyphR,x
+    iny
+    lda hud+1
     sta $0f
-    ldx pfIndex3
-    lda HeadGlyphG,x
+    lda hud+2
     sta $0d
-    ldx pfIndex4
-    lda HeadGlyphL,x
+    lda hud+3
     sta $0e
-    ldx pfIndex5
-    lda HeadGlyphR,x
+    lda cartPtr
     sta $0f
     lda #0
     sta $0d
-    iny
+    lda cartPtr+1
+    bne AccentCartDone
+    inc cartPtr+1
+    jmp AfterHead
+AccentCartDone
+    jmp AfterBasket
+AfterHead
     sta $02
-    lda #$3e
-    sta $08
-    ldx pfIndex1
-    lda HeadGlyphL,x
-    sta $0e
-    lda (humanPtr),y
-    sta $1b
-    ldx pfIndex2
-    lda HeadGlyphR,x
-    sta $0f
-    ldx pfIndex3
-    lda HeadGlyphG,x
-    sta $0d
-    ldx pfIndex4
-    lda HeadGlyphL,x
-    sta $0e
-    ldx pfIndex5
-    lda HeadGlyphR,x
-    sta $0f
-    lda #0
-    sta $0d
-    iny
-    sta $02
-    lda #$8e
+    lda #$a8
     sta $08
     ldx pfIndex1
     lda ShoulderGlyphL,x
@@ -347,30 +355,7 @@ CashFlag
     sta $0d
     iny
     sta $02
-    lda #$3e
-    sta $08
-    ldx pfIndex1
-    lda HeadGlyphL,x
-    sta $0e
-    lda (humanPtr),y
-    sta $1b
-    ldx pfIndex2
-    lda HeadGlyphR,x
-    sta $0f
-    ldx pfIndex3
-    lda HeadGlyphG,x
-    sta $0d
-    ldx pfIndex4
-    lda HeadGlyphL,x
-    sta $0e
-    ldx pfIndex5
-    lda HeadGlyphR,x
-    sta $0f
-    lda #0
-    sta $0d
-    iny
-    sta $02
-    lda #$8a
+    lda #$a8
     sta $08
     ldx pfIndex1
     lda ShoulderGlyphL,x
@@ -393,99 +378,55 @@ CashFlag
     sta $0d
     iny
     sta $02
-    lda #$8e
-    sta $08
-    ldx pfIndex1
-    lda RimGlyphL,x
+    ; A is zero from preceding torso line. Clear stale PF before staging cart.
     sta $0e
+    sta $0f
     lda (humanPtr),y
     sta $1b
-    ldx pfIndex2
-    lda RimGlyphR,x
-    sta $0f
-    ldx pfIndex3
-    lda RimGlyphG,x
-    sta $0d
-    ldx pfIndex4
-    lda RimGlyphL,x
-    sta $0e
-    ldx pfIndex5
-    lda RimGlyphR,x
-    sta $0f
-    lda #0
-    sta $0d
     iny
-    sta $02
-    lda #$3e
-    sta $08
+    ; X still holds pfIndex5 from the previous art line.
+    lda BasketGlyphR,x
+    sta cartPtr
     ldx pfIndex1
     lda BasketGlyphL,x
-    sta $0e
-    lda (humanPtr),y
-    sta $1b
+    sta hud
     ldx pfIndex2
     lda BasketGlyphR,x
-    sta $0f
+    sta hud+1
     ldx pfIndex3
     lda BasketGlyphG,x
-    sta $0d
+    sta hud+2
     ldx pfIndex4
     lda BasketGlyphL,x
-    sta $0e
-    ldx pfIndex5
-    lda BasketGlyphR,x
-    sta $0f
-    lda #0
-    sta $0d
-    iny
+    sta hud+3
+    ldx #$a8
+    jmp (wallmask)
+AfterBasket
     sta $02
-    lda #$3e
+    lda #$ac
     sta $08
     ldx pfIndex1
-    lda BasketGlyphL,x
+    lda ShoulderGlyphL,x
     sta $0e
     lda (humanPtr),y
     sta $1b
     ldx pfIndex2
-    lda BasketGlyphR,x
+    lda ShoulderGlyphR,x
     sta $0f
     ldx pfIndex3
-    lda BasketGlyphG,x
+    lda ShoulderGlyphG,x
     sta $0d
     ldx pfIndex4
-    lda BasketGlyphL,x
+    lda ShoulderGlyphL,x
     sta $0e
     ldx pfIndex5
-    lda BasketGlyphR,x
+    lda ShoulderGlyphR,x
     sta $0f
     lda #0
     sta $0d
     iny
     sta $02
-    lda #$8e
-    sta $08
-    ldx pfIndex1
-    lda RimGlyphL,x
-    sta $0e
-    lda (humanPtr),y
-    sta $1b
-    ldx pfIndex2
-    lda RimGlyphR,x
-    sta $0f
-    ldx pfIndex3
-    lda RimGlyphG,x
-    sta $0d
-    ldx pfIndex4
-    lda RimGlyphL,x
-    sta $0e
-    ldx pfIndex5
-    lda RimGlyphR,x
-    sta $0f
-    lda #0
-    sta $0d
-    iny
-    sta $02
-    lda #$8a
+    lda #$a8
     sta $08
     ldx pfIndex1
     lda WheelGlyphL,x
@@ -508,7 +449,7 @@ CashFlag
     sta $0d
     iny
     sta $02
-    lda #$8a
+    lda #$a8
     sta $08
     ldx pfIndex1
     lda WheelGlyphL,x
@@ -551,6 +492,16 @@ CashFlag
     tax
     jmp StockReady
 OddStock
+    cpx #7
+    bne NormalOdd
+    lda #$2e
+    sta $07
+    lda #5
+    sta $05
+    lda #255
+    sta cashMask
+    sta $11
+NormalOdd
     txa
     asl
     asl
@@ -560,16 +511,122 @@ StockReady
     sta left
     lda StockRight,x
     sta right
-    jsr StripStockTop
-    jsr StripStockMid
-    jsr StripStockBottom
-    jsr PrepArtLine
-    ldx renderRow
-    lda Walls,x
-    SETMASK
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockTopPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #126
+    and cashMask
+    sta $1c
+    lda StockTopPF2,x
+    sta $0f
+    ldx right
+    lda StockTopPF1,x
+    sta $0e
+    lda StockTopPF2,x
+    sta $0f
+    iny
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockTopPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #126
+    and cashMask
+    sta $1c
+    lda StockTopPF2,x
+    sta $0f
+    ldx right
+    lda StockTopPF1,x
+    sta $0e
+    lda StockTopPF2,x
+    sta $0f
+    iny
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockMidPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #66
+    and cashMask
+    sta $1c
+    lda StockMidPF2,x
+    sta $0f
+    ldx right
+    lda StockMidPF1,x
+    sta $0e
+    lda StockMidPF2,x
+    sta $0f
+    iny
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockMidPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #90
+    and cashMask
+    sta $1c
+    lda StockMidPF2,x
+    sta $0f
+    ldx right
+    lda StockMidPF1,x
+    sta $0e
+    lda StockMidPF2,x
+    sta $0f
+    iny
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockBottomPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #66
+    and cashMask
+    sta $1c
+    lda StockBottomPF2,x
+    sta $0f
+    ldx right
+    lda StockBottomPF1,x
+    sta $0e
+    lda StockBottomPF2,x
+    sta $0f
+    iny
     inc renderRow
-    jsr StripCashBottomA
-    jmp StripCashBottomB
+    sta $02
+    lda who
+    sta $08
+    ldx left
+    lda StockBottomPF1,x
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    lda #126
+    and cashMask
+    sta $1c
+    lda StockBottomPF2,x
+    sta $0f
+    ldx right
+    lda StockBottomPF1,x
+    sta $0e
+    lda StockBottomPF2,x
+    sta $0f
+    iny
+    jmp BandTail
 BandTail
     lda renderRow
     cmp #8
@@ -578,47 +635,6 @@ BandTail
 MoreBands
     jmp Band
 
-PrepArtLine
-    sta $02
-    lda #0
-    sta $0e
-    sta $0f
-    lda (humanPtr),y
-    sta $1b
-    lda #$5a
-    and cashMask
-    sta $1c
-    iny
-    rts
-PrepStock
-    sta $02
-    lda #0
-    sta $0a
-    sta $0e
-    sta $0f
-    lda (humanPtr),y
-    sta $1b
-    lda #0
-    bit $80
-    sta $1c
-    iny
-    rts
-PrepLine
-    sta $02
-    lda #0
-PrepCommon
-    sta $0e
-    sta $0f
-    lda (humanPtr),y
-    sta $1b
-    lda #0
-    sta $1c
-    iny
-    rts
-; Position P1 at selected tile. Delay table is independently calibrated.
-; Two fixed lines, including late X positions. P0 is updated on both.
-; Each strip uses its own pair of 16-entry tables. Beam write positions
-; are identical, no conditional branch or table page crossing in kernel.
     MAC STRIP
 {1}
     sta $02
@@ -670,13 +686,233 @@ PrepCommon
     rts
     ENDIF
     ENDM
-    STRIP StripWall,WallPF,$8a,0
     STRIP StripHeadMarker,HeadPF,$ff,0
-    STRIP StripStockTop,StockTopPF,0,$7e
-    STRIP StripStockMid,StockMidPF,0,$42
-    STRIP StripStockBottom,StockBottomPF,0,$5a
-    STRIP StripCashBottomA,WallPF,$8a,$52
-    STRIP StripCashBottomB,WallPF,$8a,$7f
+
+    align 16
+AccentLo
+    .byte <Accent0,<Accent1,<Accent2,<Accent3,<Accent4,<Accent5,<Accent6,<Accent7
+AccentHi
+    .byte >Accent0,>Accent1,>Accent2,>Accent3,>Accent4,>Accent5,>Accent6,>Accent7
+Accent0
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    lda hud+2
+    sta $0d
+    nop
+    stx $08
+    lda hud+3
+    sta $0e
+    bit $80
+    nop
+    lda #$3e
+    sta $08
+    lda cartPtr
+    sta $0f
+    sta $02
+    jmp AccentContinuation
+Accent1
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    bit $80
+    stx $08
+    lda hud+1
+    sta $0f
+    lda #$3e
+    sta $08
+    lda hud+2
+    sta $0d
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    stx $08
+    nop
+    lda #$3e
+    sta $08
+    sta $02
+    jmp AccentContinuation
+Accent2
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    lda hud+2
+    sta $0d
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    sta $02
+    jmp AccentContinuation
+Accent3
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    stx $08
+    lda #$3e
+    sta $08
+    lda hud+2
+    sta $0d
+    lda hud+3
+    sta $0e
+    stx $08
+    lda cartPtr
+    sta $0f
+    lda #$3e
+    sta $08
+    stx $08
+    sta $02
+    jmp AccentContinuation
+Accent4
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    lda hud+2
+    sta $0d
+    stx $08
+    lda #$3e
+    sta $08
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    stx $08
+    lda #$3e
+    sta $08
+    sta $02
+    jmp AccentContinuation
+Accent5
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    stx $08
+    lda hud+2
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    stx $08
+    lda #$3e
+    sta $08
+    sta $02
+    jmp AccentContinuation
+Accent6
+    sta $02
+    lda #0
+    sta $0d
+    lda #$3e
+    sta $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    lda hud+1
+    sta $0f
+    lda hud+2
+    sta $0d
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    nop
+    stx $08
+    sta $02
+    jmp AccentContinuation
+Accent7
+    sta $02
+    lda #0
+    sta $0d
+    stx $08
+    lda hud
+    sta $0e
+    lda (humanPtr),y
+    sta $1b
+    iny
+    nop
+    nop
+    lda #$3e
+    sta $08
+    lda hud+1
+    sta $0f
+    lda hud+2
+    sta $0d
+    lda hud+3
+    sta $0e
+    lda cartPtr
+    sta $0f
+    bit $80
+    nop
+    nop
+    nop
+    nop
+    stx $08
+    sta $02
+    jmp AccentContinuation
 
 VisibleEnd
     lda #2
@@ -1894,7 +2130,7 @@ A+=gate(0)
 A+='    seg HudBank\n    org $1000\n    rorg $f000\nHUDEntry\n    jsr MakeHUD\n    jmp $ffd2\nMakeHUD\n'+hudbuild+'\n'
 A+='FastHUD\n'+''.join(f'    lda chars+{2*j}\n    sta hud+{j}\n' for j in range(4))+'    rts\n'
 # HUD row pointers are indexed by byte offset 0,4,...,16.
-font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','76737']
+font=['75557','22222','71747','71717','55711','74717','74757','71111','75757','75717','02720','00700','27272']
 letters={'S':'74717','H':'55755','O':'75557','P':'75744','N':'57755','D':'65556','R':'75655','F':'74744','I':'72227','E':'74747','G':'74557','A':'25755','M':'57755','V':'55552','U':'55557','T':'72222','!':'22202',' ':'00000','B':'65656','L':'44447','Y':'55522'}
 letter_index={k:i+len(font) for i,k in enumerate(letters)}
 font+=list(letters.values())
@@ -1919,7 +2155,7 @@ for r in range(5):
     A+='    align 256\n'+table(f'Pair{r}L',p)
     A+='    align 256\n'+table(f'Pair{r}R',[int(f'{i:08b}'[::-1],2) for i in p])
 # Status pixel patterns. 3 hearts after L; four cargo boxes, filled if occupied.
-heart=[0,5,7,2,0];box=[0,7,5,7,0];filled=[0,7,7,7,0];L=[4,4,4,4,7]
+heart=[5,7,7,2,0];box=[7,5,5,7,0];filled=[7,7,7,7,0];L=[4,4,4,4,7]
 for name,rows,kind in [('LifePF1',4,'life'),('LifePF2',4,'life'),('CargoPF1',5,'cargo'),('CargoPF2',5,'cargo')]:
     out=[]
     for count in range(rows):
@@ -1933,14 +2169,14 @@ A+='HUDEnd = *\n    IF HUDEnd > $ffb0\n    ERR\n    ENDIF\n'
 A+=gate(1)
 A+='    seg VideoBank\n    org $2000\n    rorg $f000\nFrame\n'+render+'\n'
 # Regular left/right halves each span four 16-clock tiles. PF2 bit order is reversed.
-for prefix,patterns in [('WallPF',[15]*4),('HeadPF',[8]*4)]:
+for prefix,patterns in [('HeadPF',[8]*4)]:
     def half(mask,base,reverse):
         n=sum((patterns[base+i] << (4*(1-i))) if mask&(1<<(base+i)) else 0 for i in range(2))
         return int(f'{n:08b}'[::-1],2) if reverse else n
     A+='    align 16\n'+table(prefix+'1',[half(i,0,False) for i in range(16)])
     A+='    align 16\n'+table(prefix+'2',[half(i,2,True) for i in range(16)])
 # Eight individually authored item silhouettes (three PF rows each), plus register.
-item_art=[(2,6,6),(7,5,7),(2,7,6),(5,7,2),(6,15,7),(6,6,15),(3,7,7),(5,7,5)]
+item_art=[(2,2,7),(6,15,9),(2,7,7),(7,5,2),(4,14,7),(6,6,15),(3,6,12),(5,7,5)]
 for ri,prefix in enumerate(['StockTopPF','StockMidPF','StockBottomPF']):
     for reg in range(2):
         vals=[]
@@ -1949,7 +2185,7 @@ for ri,prefix in enumerate(['StockTopPF','StockMidPF','StockBottomPF']):
                 for present in range(2):
                     bits=0
                     if r==7 and side==0:
-                        col=3;pat=(6,15,13)[ri]
+                        col=3;pat=(6,15,9)[ri]
                     elif r%2==0 and present:
                         j=r+side;col=spawn[j]%4;pat=item_art[j][ri]
                     else:col=0;pat=0
@@ -1967,19 +2203,19 @@ def glyphpart(state,pat,wall):
     if state<=4:return pat>>(state-1)
     return (pat<<(8-state))&15
 glyphTables=[];gapTables=[]
-for name,pat,wall in [('HeadGlyph',8,0),('ShoulderGlyph',12,15),('RimGlyph',14,15),('BasketGlyph',10,0),('WheelGlyph',10,15)]:
+for name,pat,wall in [('HeadGlyph', 8, 15), ('ShoulderGlyph', 14, 15), ('BasketGlyph', 11, 15), ('WheelGlyph', 5, 15)]:
     vals=[(glyphpart(i%9,pat,wall)<<4)|glyphpart(i//9,pat,wall) for i in range(81)]
     glyphTables.extend([(name+'L',vals),(name+'R',[int(f'{i:08b}'[::-1],2) for i in vals])])
     gapTables.append((name+'G',[int(f'{glyphpart(i,pat,wall):04b}'[::-1],2)<<4 for i in range(8)]))
+A+=table('StockLeft',[r*2+(v&1) for r in range(8) for v in range(4)])
+A+=table('StockRight',[16+r*2+((v>>1)&1) for r in range(8) for v in range(4)])
 for i,(n,v) in enumerate(glyphTables):
     if i%3==0:A+='    align 256\n'
     A+=table(n,v)
 for n,v in gapTables:A+='    align 8\n'+table(n,v)
-A+=table('StockColors',[0x8c,0x8a,0xae,0x8a,0x8c,0x8a,0x9c,0x0e])
+A+=table('StockColors',[0x2a,0xa8,0x2a,0xa8,0x2a,0xa8,0x2a,0x0e])
 A+=table('Walls',[sum(1<<x for x,c in enumerate(r) if c=='#') for r in MAP])
 # Each index denotes 2 color clocks. Packed HMP high nibble, coarse delay low nibble.
-A+=table('StockLeft',[r*2+(v&1) for r in range(8) for v in range(4)])
-A+=table('StockRight',[16+r*2+((v>>1)&1) for r in range(8) for v in range(4)])
 # Page-aligned sprite rows followed by zeros: a wrapped Y coordinate has
 # no accidental pixels anywhere outside the 10-line silhouette.
 # 8-bit double-width P0, human occupies high nibble and cart low nibble.
@@ -2016,15 +2252,27 @@ def screen(title):
             colors[yy]=color
             for xx in range(x,x+w):
                 if fill or yy in (y,y+h-1) or xx in (x,x+w-1):rows[yy][xx]=1
+    big={'S':[15,16,16,14,1,1,30],'H':[17,17,17,31,17,17,17],'O':[14,17,17,17,17,17,14],'P':[30,17,17,30,16,16,16],'D':[30,17,17,17,17,17,30],'R':[30,17,17,30,20,18,17],'N':[17,25,25,21,19,19,17],"'": [4,4,0,0,0,0,0],'!':[4,4,4,4,4,0,4],'G':[14,17,16,23,17,17,15],'A':[14,17,17,31,17,17,17],'M':[17,27,21,21,17,17,17],'E':[31,16,16,30,16,16,31],'V':[17,17,17,17,17,10,4]}
+    def logo(t,y,col):
+        x=(40-(6*len(t)-1))//2
+        for i,c in enumerate(t):
+            for k,n in enumerate(big[c]):
+                for j in range(5):
+                    if n&(16>>j):
+                        rect(x+i*6+j,y+k*2,1,2,col)
     if title:
-        rect(2,2,36,2,0x8c);rect(2,88,36,2,0x8c)
-        text('SHOP',8,0x2e,2);text("'N",22,0x0e,2);text('DROP!',36,0x2e,2)
-        # cart graphic and wheels
-        rect(11,51,2,8,0x3e);rect(13,57,16,2,0x3e);rect(15,50,14,7,0x3e,False);rect(17,61,3,3,0x3e);rect(26,61,3,3,0x3e)
-        text('FIRE TO',70,0x0e);text('START',79,0xce)
+        rect(2,2,36,1,0xa8);rect(2,92,36,1,0xa8)
+        # supermarket sign: narrow canopy slats above the original wordmark
+        for xx in range(6,34,4):rect(xx,5,2,3,0x3e)
+        logo('SHOP',11,0x2e);text("'N",29,0x0e);logo('DROP!',37,0x2e)
+        # larger cart: handle, basket lip, two interior bars, tapered base, wheels
+        rect(8,56,4,2,0x3e);rect(11,58,2,10,0x3e);rect(13,57,20,2,0x3e)
+        rect(14,59,2,8,0x3e);rect(31,59,2,6,0x3e);rect(19,59,1,6,0x3e);rect(25,59,1,6,0x3e)
+        rect(15,66,16,2,0x3e);rect(15,70,3,3,0x3e);rect(27,70,3,3,0x3e)
+        text('FIRE TO',79,0x0e);text('START',86,0xce)
     else:
-        rect(2,3,36,2,0x46);text('GAME',14,0x46,2);text('OVER',30,0x46,2)
-        text('FIRE TO',62,0x0e);text('RETRY',73,0xce);rect(2,87,36,2,0x46)
+        rect(2,3,36,2,0x46);logo('GAME',13,0x46);logo('OVER',35,0x46)
+        rect(8,56,24,1,0x8c);text('FIRE TO',64,0x0e);text('RETRY',77,0xce);rect(2,88,36,1,0x46)
     return rows,colors
 screens=[screen(True),screen(False)]
 rows=[r for data,c in screens for r in data];colors=[v for data,c in screens for v in c]
