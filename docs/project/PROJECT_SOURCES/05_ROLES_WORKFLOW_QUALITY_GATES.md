@@ -1,5 +1,5 @@
 # SHOP 'N DROP! – ROLES, WORKFLOW & QUALITY GATES
-2026-12-14 / NFL II. Samordnad arbetsordning, inte utökning av aktivt scope.
+2026-12-14 / NFL III. Samordnad arbetsordning, inte utökning av aktivt scope.
 
 ## Källauktoritet
 1. Explicit användarbeslut (regler, estetik, scope, godkännande).
@@ -24,9 +24,9 @@ Ny chatt läser alla relevanta Project Sources och live order, kontrollerar åtk
 Använd current approved ATARI2600 TOOLCHAIN (T01/T02). Verifiera kit-manifest och hash. Vid X11/ImageMagick-problem använd T03, det officiella atari2600-x11-bootstrap.sh; det kvalificerar backend och kör originalbootstrap utan modifiering. Kräv färsk faktiskt SMOKE_PASS, exit0, logg och exakt kitversion. Standard DASM/Stella/Gopher, projektinstrumentering separat kvalificerad; libretro/custom cores inte automatiskt godkända. Local-first, Actions vid behov. Återställ självständigt saknade normala beroenden via tillåtna metoder; installera inte om godkända binärer godtyckligt. Miljöfel != ROM-fel. Gör isolerade experiments i separat scratch, aldrig över frysta ROMs eller source archives.
 
 ## Gateordning
-- G0 feasibility (nu G0_PARTIAL): design, verklig native-rendering, geometry och resource evidence. NFL II enda aktiva researchgate.
+- G0 feasibility (nu G0_PARTIAL): design, verklig native-rendering, geometry och resource evidence. NFL III TWO-SHOPPER enda aktiva researchgate efter uttryckligt användarbeslut.
 - G1 static visual foundation; G2 common geometry/movement/contact; G3 objects/ownership; G4 AI/balance; G5 HUD/title/result; G6 audio/fatal feedback; G7 product human acceptance/independent verification. Historisk arbetsstruktur från original 117-research, inte automatisk queue. Dependencies G0→G1→G2→G3→G4; G1/G3→G5; G2/G3/G5→G6; all→G7. Anpassning till ny design måste vara uttryckligen auktoriserad. Ingen gate är nu godkänd för implementation.
-- NFL II slut: MAIN granskar faktiskt material, accepterar/avvisar/partial. Vid otillräcklig renderer, föreslå tydliga kompromisser, även layout/aktörsantal endast som förslag, inte tyst regeländring. Ingen automatisk NFL III/FGR III/R18 eller integrerad ROM.
+- NFL II accepterades PARTIAL, därefter godkände användaren en rival. NFL III är separat avgränsat mandat. Vid NFL III slut: MAIN granskar faktiskt material, accepterar/avvisar/partial; ingen automatisk NFL IV/FGR III/R18 eller integrerad ROM. Ingen ytterligare regeländring utan beslut.
 - Full native ROM DEVELOPMENT kräver separat användarbeslut efter slutligt designval och MAIN gate. Efter implementation, separat HEALTH och oberoende VERIFICATION på exakt kandidat. Ingen merge/release/promotion utan separat tillstånd.
 
 ## Mät- och evidenskrav

@@ -1,5 +1,5 @@
 # SHOP 'N DROP! – SOURCE ID REGISTRY
-Snapshot 2026-12-14 / NFL II. ID:n i detta register är navigations-ID:n för styrdokument; ändrar inte ursprungliga 117/V104/R17V-observations-ID:n. Kontrollera live länkar, tillgänglighet, commit, hash och manifest vid användning. Auktoritet bestäms av 05, inte av ordningsnummer.
+Snapshot 2026-12-14 / NFL III. ID:n i detta register är navigations-ID:n för styrdokument; ändrar inte ursprungliga 117/V104/R17V-observations-ID:n. Kontrollera live länkar, tillgänglighet, commit, hash och manifest vid användning. Auktoritet bestäms av 05, inte av ordningsnummer.
 
 ## Beslut och repo
 | ID | Källa | Omfattning |
@@ -16,7 +16,11 @@ Snapshot 2026-12-14 / NFL II. ID:n i detta register är navigations-ID:n för st
 | A10 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7712609137 | FGR II leverans |
 | A11 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7712796750 | FGR II acceptance, C17 referens och NFL I scope |
 | A12 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7713772694 | NFL I leverans |
-| A13 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7714227070 | AKTIV bindande NFL II order |
+| A13 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7714227070 | Historisk bindande NFL II order |
+
+| A14 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7716236473 | NFL II handoff |
+| A15 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7716457368 | NFL II accepted PARTIAL, renderergrind HOLD |
+| A16 | https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7716515535 | AKTIV användarbeslut en rival + NFL III order |
 
 ## Drive och exakta artefakter
 Root D00: https://drive.google.com/drive/folders/1OH_QhrEq2rg3eukSeEGUc2mACSpOsLLb (SHOP 'N DROP! (Atari 2600)); historiska leveranser kan ligga i separata Drive-mappar. Hitta inte på underkataloger. Länkarna nedan är explicit återfinnbara, inte förmodade relativa paths.
@@ -39,6 +43,12 @@ Root D00: https://drive.google.com/drive/folders/1OH_QhrEq2rg3eukSeEGUc2mACSpOsL
 | D14 | FGR II ALL_399 | https://drive.google.com/file/d/1w9fkoviv2ipNH4eVUlEgPYxHQltkwo6m/view | Originala tre register finns D11, konsoliderad 399 |
 | D15 | NFL I folder | https://drive.google.com/drive/folders/15etzx8KK8VpuA-Rjg8jOi0hg3RcedtZ0 | Endast ZIP vid live listning |
 | D16 | NFL I complete evidence | https://drive.google.com/file/d/1BjWUQctlNu_zRFalc48K1wztmN55eRtM/view | 7a11c3457f6f65ad77071d740bde6024d07857c319eb535c86a06951a9bb29ce ; 3297414 B ; 508 payloads |
+
+| D17 | NFL II folder | https://drive.google.com/drive/folders/1llN8TQ71a3xEDpsVc36FK9xEEvnJCPsm | Arkiv och rapport |
+| D18 | NFL II complete evidence | https://drive.google.com/file/d/1g-UfC4GWv177C-lBRLO8LOUn33k7HFd_/view | 3754c49bbdad9892a93e7ed180778cacfa84aa1a51aff169c6d2f3e1fca984b7 ; 3814912 B ; 1956 payloads |
+| D19 | NFL II report | https://drive.google.com/file/d/1f_mEQ2obhwue5W9kAWqdC7eWNBOQEe7U/view | 14662 B; även i D18 |
+
+D18 viktiga medlemmar: `NFL2_REPORT.md`, `REGISTER_NFL2_399.csv`, `SHA256SUMS.txt`, `directed.json`, `patch_sweep.json`, A_adaptive/B3_common/C_pf_patch campaign.json och motsvarande build/source/stills; använd faktisk arkivlista.
 
 D04 delar (exakta original 1–4):
 https://drive.google.com/file/d/10RGOZjCNRUdqqc6Ht11HxmMWI78Vh0gw/view
@@ -87,6 +97,7 @@ Alla namn under https://github.com/Odourman/SHOPNDROP/tree/ + gren. Frysningar �
 | research/fundamental-gameplay-redesign-i-electronics | e6923724fee2c2d0136556995a327cfbe0291a3b |
 | research/fundamental-gameplay-redesign-ii-electronics | 6d40bef72ef6b1725019492d9556cb1d66561ff6 |
 | research/native-feasibility-lab-i-electronics | 3080c9f75c4da0d3ef5e616930b1b1892564da81 |
+| research/native-feasibility-lab-ii-common-renderer | d4e96cc8c71b4fc3984ce120ab9e308877968e0c |
 | verification/health-ii-i | f3eaa50cb8fd7b4b42d8f1bae19e1e1c78dad206 |
 | verification/ii-stage-a-independent | f6da5bf2dd65492902811d90a3166b75f64fb128 |
 | verification/video-gameplay-stress-i | ca3aaef8538ffaa7f734d7aeed438b0563ece456 |
