@@ -1,0 +1,9 @@
+# R14 complementary delivery
+
+Research only. RESEARCH_COMPLETE_WITH_LIMITATIONS / G0_PARTIAL / NO_CLEAR_ECONOMY_WINNER / HUMAN_TEST_REQUIRED / NO_PROMOTION. Binding #issuecomment-7687784591; frozen base 2d95368c83cbba06ff67adfc1d9c51ee14f87f46.
+
+Existing separate R14 campaign discovered during publication at df5d39931225637d45bc5a7c35bbde849b03cc74; identical three ROM hashes but distinct campaign designs and results. Neither that branch nor its Drive files were modified. Do not pool session counts or claim independent verification. This complementary branch is additive from R13E6 only. Main recommendation converges: retain A, B contrasting A/B, C optional. No G1–G7.
+
+[Complete complementary Drive folder](https://drive.google.com/drive/folders/1FtFHzi6fojBByiTO1-FPmNqkl3STX_G7). 28/28 object hashes and parent verified. Archive is 16,895,374 bytes, 2591 payloads, CRC+all SHA verified. Whole archive SHA a3d0686d333fcf5c131881c28e9202d334c94d464270aac7cafe7a8ccd6db1b5. Download both [part01](https://drive.google.com/file/d/1P-r1okLER6BFt6lfEdBpFMelRc7Q-Bzv/view) and [part02](https://drive.google.com/file/d/13BUdSQ00IluLKXEimrlVGBBq6BAjqXW7/view); concatenate in order, e.g. `cat SHOPNDROP_R14_EVIDENCE.zip.part01 SHOPNDROP_R14_EVIDENCE.zip.part02 > SHOPNDROP_R14_EVIDENCE.zip`; verify whole SHA and internal SHA256SUMS. [Manifest](https://drive.google.com/file/d/1YPMtBD-TIACPgp3ELnCTGNzVMrknvZVG/view). Archive includes all build sources, original control traces, scripts, model runs, raw audio, images, actual native replays, fixtures, logs and negative experiments; kit recovered separately. Git file subset is for review, not standalone build.
+
+Matched actual 40s gameplay with native audio: [A](https://drive.google.com/file/d/1pm8cOBsR7_lm1LciZKohqSiKmjgcFBbc/view), [B](https://drive.google.com/file/d/1xGNnk8DJ-_d6sJQYKYEE6bjwUMNDGjSI/view), [C](https://drive.google.com/file/d/1wILIEPAg8ns6TknFCJW1DsWtggjCZJeQ/view). Human test NOT_RUN.

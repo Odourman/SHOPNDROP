@@ -1,0 +1,12 @@
+{
+  "rows": 117,
+  "prior_fields_unchanged": true,
+  "updated": 61,
+  "status": {
+    "UNCHANGED": 56,
+    "BOUNDED_NATIVE": 31,
+    "FURTHER_RESEARCH": 21,
+    "HUMAN_TEST_REQUIRED": 9
+  },
+  "actual_human_tests": 0
+}

@@ -1,0 +1,22 @@
+{
+  "archive": "SHOPNDROP_R14_EVIDENCE.zip",
+  "size": 16895374,
+  "sha256": "a3d0686d333fcf5c131881c28e9202d334c94d464270aac7cafe7a8ccd6db1b5",
+  "payload_files": 2591,
+  "uncompressed_bytes": 79961554,
+  "crc_pass": true,
+  "all_sha256_pass": true,
+  "omissions": "Approved kit recovered separately; historical R13 evidence remains in frozen archive; duplicate legacy/lowmargin/HUD MP4 omitted, raw PCM/hashes/images/controller tape and capture scripts retained.",
+  "parts": [
+    {
+      "name": "SHOPNDROP_R14_EVIDENCE.zip.part01",
+      "size": 10000000,
+      "sha256": "6ad8ea260c1d3fd5535d099f5c860b5bf23fc90612d8f4991b60712ceff91642"
+    },
+    {
+      "name": "SHOPNDROP_R14_EVIDENCE.zip.part02",
+      "size": 6895374,
+      "sha256": "2a2a4b4a8a6244e522c0db7df53f67d8ae41f111bacbf312d0352be6f27eb080"
+    }
+  ]
+}

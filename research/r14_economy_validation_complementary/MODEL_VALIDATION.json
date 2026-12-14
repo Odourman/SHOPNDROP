@@ -1,0 +1,26 @@
+[
+  {
+    "profile": "tape_showcase13",
+    "frames": 3600,
+    "compared_fields": 164598,
+    "errors": []
+  },
+  {
+    "profile": "showcase",
+    "frames": 1600,
+    "compared_fields": 73205,
+    "errors": []
+  },
+  {
+    "profile": "seed_13731",
+    "frames": 1600,
+    "compared_fields": 73502,
+    "errors": []
+  },
+  {
+    "profile": "seed_921347",
+    "frames": 1600,
+    "compared_fields": 73111,
+    "errors": []
+  }
+]
