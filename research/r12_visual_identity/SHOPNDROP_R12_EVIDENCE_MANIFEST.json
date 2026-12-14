@@ -1,0 +1,59 @@
+{
+  "SHOPNDROP_R12G_NTSC_F6.bin": {
+    "sha256": "3bbf29fc0a3542d8f86e3e2b2ea1bf0ed46cbbd64be4a045af8f1f27e4b0bab5",
+    "bytes": 16384
+  },
+  "SHOPNDROP_R12_ANIMATION_STRIPS.png": {
+    "sha256": "376a25908a7c19ac4bbfaf31c130b0e5fdb805160a8c9a98ec4a2ad1b9e5daf4",
+    "bytes": 42017
+  },
+  "SHOPNDROP_R12_ART_ALTERNATIVES.png": {
+    "sha256": "c567a27c4f9e1bfe142fd030502b0e9d3e63f87bb77a73b5ea4b7f65aa403ad7",
+    "bytes": 5975
+  },
+  "SHOPNDROP_R12_COMPARISON.png": {
+    "sha256": "c76f475a66d6d6cd1b4a7867c1ea1bd355798ec71975ca37b6d68714031fbac7",
+    "bytes": 13822
+  },
+  "SHOPNDROP_R12_EVIDENCE.zip": {
+    "sha256": "bce0e2f9728d161767f6f1809e65e96ef21d79ef584a2706e1aaf18e9ea21426",
+    "bytes": 10762903
+  },
+  "SHOPNDROP_R12_FULL_CART.mp4": {
+    "sha256": "b1ac87386273f4c25027ce970156171fd5979bca5b2c252218bebc2366ad37fb",
+    "bytes": 232094
+  },
+  "SHOPNDROP_R12_GAIT.png": {
+    "sha256": "dce396b939406da76011f91941c4bbac1ad6440bc21cb42dd407bafb9bbe1040",
+    "bytes": 14070
+  },
+  "SHOPNDROP_R12_GAMEPLAY.mp4": {
+    "sha256": "ac4499cf665decc8cb72d0e1cec8d1dbf32b4471ef4011fa14e3832121b4c37e",
+    "bytes": 2065778
+  },
+  "SHOPNDROP_R12_PLAYTEST.md": {
+    "sha256": "a8a398558bbb7c42e9d14ca57edda94520c1e46b977cb874774bac6daeca4cc4",
+    "bytes": 1088
+  },
+  "SHOPNDROP_R12_REPORT.md": {
+    "sha256": "8c4c3e9b99fc1431e0bac98c880629a688fecacaa3051f6f0d14febfaeef99b7",
+    "bytes": 13450
+  },
+  "SHOPNDROP_R12_REPRODUCE.md": {
+    "sha256": "9268b0788ef702cea482f1fc5234fa614e036a1b329bda2f2895d8898032c4d1",
+    "bytes": 2764
+  },
+  "SHOPNDROP_R12_SOURCE.zip": {
+    "sha256": "8cdf8a41bc4f5bacde80fd63a825a0a60677a1f515b8ad48e5bb55cea6e2ed24",
+    "bytes": 209081
+  },
+  "SHOPNDROP_R12_SOURCE_TRANSFER.json": {
+    "sha256": "b152b270b85fbb775d713f71e0be76b7c07d0cf7824a0339784139bf8e40a5ef",
+    "bytes": 191136
+  },
+  "SHOPNDROP_REGISTER_117_R12.csv": {
+    "sha256": "6d068612b8bba5b328be1e667ca4218266fe21a8925b01be349b9964080ece56",
+    "bytes": 297901
+  },
+  "archive_payload_count": 1653
+}

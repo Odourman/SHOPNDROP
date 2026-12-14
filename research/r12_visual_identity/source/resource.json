@@ -1,0 +1,11 @@
+{
+  "sha256": "3bbf29fc0a3542d8f86e3e2b2ea1bf0ed46cbbd64be4a045af8f1f27e4b0bab5",
+  "app_bytes": 116,
+  "tails": [
+    273,
+    99,
+    509,
+    680
+  ],
+  "record_storage": "signed 3BCD+flag, persists soft restart; not displayed"
+}
