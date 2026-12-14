@@ -1,0 +1,124 @@
+[
+  {
+    "variant": "R10_mesh",
+    "bytes": 16384,
+    "sha256": "6be4c8e252f8c1513e55c9c635824f7269caf03bb018c7fe7e44dd5f649b2600",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color",
+    "bytes": 16384,
+    "sha256": "d8c78bad9fc9716d4cafd6a375fd2e6d3c15c693514928ede4cfa44a01c6057e",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color2",
+    "bytes": 16384,
+    "sha256": "0eb29db22963c022159f412827a869b13eb72f3df043516bf8b4f4eda6e41767",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color_artB",
+    "bytes": 16384,
+    "sha256": "4beb772fca9a722a9e6528dbc255a9ffca7f002265b76af8727674b1ab660fdb",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color_artC_loadhud",
+    "bytes": 16384,
+    "sha256": "6c70d3cde4d10e35bdee09d513b4a3023b66372ab6ac938f3e8fc7f13c694ca9",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random",
+      "maze",
+      "custom"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color_artC_loadhud_shelfHUD",
+    "bytes": 16384,
+    "sha256": "fbd42ac0cba3ab21ca3e10d300815a96bf22ad66f0ab6e700cca19dbe61aa6f2",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random",
+      "custom"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+    "bytes": 16384,
+    "sha256": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random",
+      "park",
+      "maze",
+      "custom"
+    ],
+    "classification": "preferred research"
+  },
+  {
+    "variant": "R10_mesh_color_gap22_early",
+    "bytes": 16384,
+    "sha256": "032f30af4e3b515cec9fd2471096115de62812dfd307e874ab1aaa2ae51ea09e",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_mesh_color_gap22_fixearly",
+    "bytes": 16384,
+    "sha256": "9d51f1cb49b4b0536d1f09297545c156fcf4f3cc317a3559f72d33bfa59f1c2a",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_paired",
+    "bytes": 16384,
+    "sha256": "936f28053735dc2f28b875d7813f7b94d8671d544ab2d995581f632be8317874",
+    "unique_banks": 4,
+    "actual_profiles": [
+      "random"
+    ],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_paired_color",
+    "bytes": 16384,
+    "sha256": "5a54bd1291518da0779a7f1bcef77b7087aeace90139e0209932f821616342b3",
+    "unique_banks": 4,
+    "actual_profiles": [],
+    "classification": "experiment, see report including negative/unrun variants"
+  },
+  {
+    "variant": "R10_rebuild_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+    "bytes": 16384,
+    "sha256": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+    "unique_banks": 4,
+    "actual_profiles": [],
+    "classification": "repeat build"
+  }
+]

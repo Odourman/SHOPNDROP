@@ -1,0 +1,697 @@
+{
+  "rom_sha256": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+  "callbacks": 7178,
+  "active_transitions": 5471,
+  "counts": {
+    "images": 7174,
+    "active_images": 5471,
+    "absent_r1": 0,
+    "absent_r2": 0,
+    "actor_exact": 7174,
+    "active_actor_exact": 5471,
+    "actor0_exact": 7174,
+    "actor1_exact": 7174,
+    "actor2_exact": 7174,
+    "pf_full_exact": 7174,
+    "pf_exact_except_hmove": 7174,
+    "hud_exact": 7174,
+    "timer_fault_frames": 0,
+    "inventory_errors": 0,
+    "separation_errors": 0,
+    "player_off_graph": 0,
+    "rival_teleports": 0,
+    "rival_off_graph": 0,
+    "player_teleports": 0,
+    "contact_expected": 24,
+    "contact_actual": 24,
+    "contact_mismatch": 0,
+    "protected_overlap": 248,
+    "contested_counter_increment": 36,
+    "paid_score_changed_on_loss": 0,
+    "nonempty_drop": 4,
+    "drop_failed": 0,
+    "fatal_images": 1703,
+    "fatal_person_missing_pixels": 0,
+    "fatal_mask_exact": 1703,
+    "restart": 6,
+    "money_events": 2,
+    "money_score_mismatch": 0,
+    "player_score_mismatch": 0
+  },
+  "profiles": {
+    "random": {
+      "variant": "R10_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+      "profile": "random",
+      "rom": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+      "callbacks": 3200,
+      "active_transitions": 2825,
+      "counts": {
+        "images": 3199,
+        "active_images": 2825,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 3199,
+        "active_actor_exact": 2825,
+        "actor0_exact": 3199,
+        "actor1_exact": 3199,
+        "actor2_exact": 3199,
+        "pf_full_exact": 3199,
+        "pf_exact_except_hmove": 3199,
+        "hud_exact": 3199,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 9,
+        "contact_actual": 9,
+        "contact_mismatch": 0,
+        "protected_overlap": 94,
+        "contested_counter_increment": 10,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 4,
+        "drop_failed": 0,
+        "fatal_images": 374,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 374,
+        "restart": 3,
+        "money_events": 1,
+        "money_score_mismatch": 0
+      },
+      "move_fraction": [
+        0.7405309734513275,
+        0.9161061946902654
+      ],
+      "both_moving": 1991,
+      "stationary_max": [
+        42,
+        41
+      ],
+      "stationary_p95": [
+        40.0,
+        3.0
+      ],
+      "wait_runs": [
+        111,
+        134
+      ],
+      "min_visible": [
+        40,
+        38
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 1,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8,
+          11,
+          12
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 4,
+          "1": 13,
+          "3": 1
+        },
+        {
+          "2": 11,
+          "1": 3,
+          "3": 11,
+          "0": 5
+        },
+        {
+          "0": 1,
+          "2": 2,
+          "3": 1
+        }
+      ],
+      "payments": [
+        {
+          "1": 17
+        },
+        {
+          "2": 11,
+          "1": 3
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        441,
+        610
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": 0,
+      "score_max": 5,
+      "bad": []
+    },
+    "maze": {
+      "variant": "R10_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+      "profile": "maze",
+      "rom": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+      "callbacks": 1800,
+      "active_transitions": 1646,
+      "counts": {
+        "images": 1799,
+        "active_images": 1646,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 1799,
+        "active_actor_exact": 1646,
+        "actor0_exact": 1799,
+        "actor1_exact": 1799,
+        "actor2_exact": 1799,
+        "pf_full_exact": 1799,
+        "pf_exact_except_hmove": 1799,
+        "hud_exact": 1799,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 11,
+        "contact_actual": 11,
+        "contact_mismatch": 0,
+        "protected_overlap": 117,
+        "contested_counter_increment": 20,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0,
+        "player_score_mismatch": 0,
+        "fatal_images": 153,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 153,
+        "restart": 3
+      },
+      "move_fraction": [
+        0.7515188335358445,
+        0.9374240583232077
+      ],
+      "both_moving": 1213,
+      "stationary_max": [
+        21,
+        3
+      ],
+      "stationary_p95": [
+        20.699999999999996,
+        2.0999999999999943
+      ],
+      "wait_runs": [
+        67,
+        79
+      ],
+      "min_visible": [
+        38,
+        40
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 5,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          12
+        ],
+        [
+          0,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 4,
+          "1": 4
+        },
+        {
+          "2": 8,
+          "3": 8,
+          "0": 4
+        },
+        {
+          "1": 4,
+          "2": 4,
+          "3": 4
+        }
+      ],
+      "payments": [
+        {
+          "1": 8
+        },
+        {
+          "1": 12
+        },
+        {
+          "1": 4,
+          "2": 4
+        }
+      ],
+      "max_payment_gap": [
+        283,
+        388
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": -9,
+      "score_max": 0,
+      "bad": []
+    },
+    "park": {
+      "variant": "R10_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+      "profile": "park",
+      "rom": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+      "callbacks": 1800,
+      "active_transitions": 623,
+      "counts": {
+        "images": 1799,
+        "active_images": 623,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 1799,
+        "active_actor_exact": 623,
+        "actor0_exact": 1799,
+        "actor1_exact": 1799,
+        "actor2_exact": 1799,
+        "pf_full_exact": 1799,
+        "pf_exact_except_hmove": 1799,
+        "hud_exact": 1799,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 3,
+        "contact_actual": 3,
+        "contact_mismatch": 0,
+        "protected_overlap": 25,
+        "contested_counter_increment": 1,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0,
+        "fatal_images": 1176,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 1176
+      },
+      "move_fraction": [
+        0.7528089887640449,
+        0.9149277688603531
+      ],
+      "both_moving": 446,
+      "stationary_max": [
+        40,
+        8
+      ],
+      "stationary_p95": [
+        35.199999999999946,
+        5.749999999999986
+      ],
+      "wait_runs": [
+        25,
+        30
+      ],
+      "min_visible": [
+        92,
+        38
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 7,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          11,
+          12
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 1,
+          "1": 3,
+          "3": 1
+        },
+        {
+          "2": 3,
+          "1": 1,
+          "3": 1,
+          "0": 1
+        },
+        {}
+      ],
+      "payments": [
+        {
+          "1": 4
+        },
+        {
+          "2": 2
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        123,
+        206
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": 0,
+      "score_max": 0,
+      "bad": []
+    },
+    "custom": {
+      "variant": "R10_mesh_color_artC_loadhud_shelfHUD_fixearly_bigitems",
+      "profile": "custom",
+      "rom": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+      "callbacks": 378,
+      "active_transitions": 377,
+      "counts": {
+        "images": 377,
+        "active_images": 377,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 377,
+        "active_actor_exact": 377,
+        "actor0_exact": 377,
+        "actor1_exact": 377,
+        "actor2_exact": 377,
+        "pf_full_exact": 377,
+        "pf_exact_except_hmove": 377,
+        "hud_exact": 377,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 1,
+        "contact_actual": 1,
+        "contact_mismatch": 0,
+        "protected_overlap": 12,
+        "contested_counter_increment": 5,
+        "money_events": 1,
+        "money_score_mismatch": 0,
+        "player_score_mismatch": 0,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0
+      },
+      "move_fraction": [
+        0.623342175066313,
+        0.9045092838196287
+      ],
+      "both_moving": 218,
+      "stationary_max": [
+        61,
+        15
+      ],
+      "stationary_p95": [
+        41.799999999999955,
+        4.799999999999983
+      ],
+      "wait_runs": [
+        13,
+        18
+      ],
+      "min_visible": [
+        92,
+        40
+      ],
+      "min_sep": 38,
+      "min_timer_ticks": 2,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          12
+        ],
+        [
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 1
+        },
+        {
+          "2": 2,
+          "3": 3
+        },
+        {
+          "1": 1,
+          "0": 1,
+          "2": 1,
+          "3": 1
+        }
+      ],
+      "payments": [
+        {
+          "1": 1
+        },
+        {
+          "1": 2,
+          "2": 1
+        },
+        {
+          "4": 1
+        }
+      ],
+      "max_payment_gap": [
+        0,
+        123
+      ],
+      "fatal_phases": [],
+      "score_min": -5,
+      "score_max": 5,
+      "bad": []
+    }
+  },
+  "wait_classification": {
+    "random": [
+      {
+        "counts": {
+          "moving": 2089,
+          "other_stationary": 733,
+          "inactive": 377
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 42,
+          "inactive": 210
+        }
+      },
+      {
+        "counts": {
+          "moving": 2585,
+          "other_stationary": 237,
+          "inactive": 377
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 41,
+          "inactive": 210
+        }
+      }
+    ],
+    "maze": [
+      {
+        "counts": {
+          "moving": 1237,
+          "other_stationary": 406,
+          "inactive": 156
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 21,
+          "inactive": 53
+        }
+      },
+      {
+        "counts": {
+          "moving": 1540,
+          "other_stationary": 103,
+          "inactive": 156
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 3,
+          "inactive": 53
+        }
+      }
+    ],
+    "park": [
+      {
+        "counts": {
+          "moving": 468,
+          "other_stationary": 154,
+          "inactive": 1177
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 40,
+          "inactive": 1177
+        }
+      },
+      {
+        "counts": {
+          "moving": 569,
+          "other_stationary": 53,
+          "inactive": 1177
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 8,
+          "inactive": 1177
+        }
+      }
+    ],
+    "custom": [
+      {
+        "counts": {
+          "moving": 235,
+          "other_stationary": 117,
+          "empty_no_stock": 25
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 61,
+          "empty_no_stock": 20
+        }
+      },
+      {
+        "counts": {
+          "moving": 341,
+          "other_stationary": 21,
+          "empty_no_stock": 15
+        },
+        "max_consecutive": {
+          "moving": 20,
+          "other_stationary": 3,
+          "empty_no_stock": 15
+        }
+      }
+    ]
+  },
+  "actual_gopher_raster": {
+    "random": {
+      "requested": 400,
+      "frames": 400,
+      "raster": {
+        "262": 400
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoint $F3, not universal timing proof"
+    },
+    "maze": {
+      "requested": 600,
+      "frames": 600,
+      "raster": {
+        "262": 600
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoint $F3, not universal timing proof"
+    },
+    "park": {
+      "requested": 400,
+      "frames": 400,
+      "raster": {
+        "262": 400
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoint $F3, not universal timing proof"
+    },
+    "custom": {
+      "requested": 378,
+      "frames": 378,
+      "raster": {
+        "262": 378
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoint $F3, not universal timing proof"
+    }
+  },
+  "same_y_rivals": false,
+  "human_tests": 0,
+  "hardware_tests": 0,
+  "rebuild_equal": true
+}

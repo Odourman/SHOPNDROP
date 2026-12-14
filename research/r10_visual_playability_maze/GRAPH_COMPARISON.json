@@ -1,0 +1,158 @@
+{
+  "R9k_tree": {
+    "nodes_shop": 12,
+    "edges_shop": 11,
+    "cycle_rank": 0,
+    "shop_deadends": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11
+    ],
+    "shop_articulations": [
+      1,
+      4,
+      7,
+      10
+    ],
+    "shop_bridges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        7
+      ],
+      [
+        6,
+        7
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "pairs_two_vertex_disjoint_routes": 0,
+    "all_shop_pairs": 66,
+    "two_vertex_disjoint_checkout_starts": 0,
+    "checkout_starts": 11,
+    "mean_distance": 104.39393939393939,
+    "max_distance": 198,
+    "mean_checkout_distance": 107.0909090909091,
+    "max_checkout_distance": 160,
+    "full_deadends": [
+      0,
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      13
+    ],
+    "joint_states": 79,
+    "simultaneous_directed_edges": 224,
+    "route_proofs": 6636,
+    "max_primary_modeled_frames": [
+      125,
+      125
+    ]
+  },
+  "R10_paired": {
+    "nodes_shop": 12,
+    "edges_shop": 15,
+    "cycle_rank": 4,
+    "shop_deadends": [],
+    "shop_articulations": [
+      7,
+      4
+    ],
+    "shop_bridges": [
+      [
+        4,
+        7
+      ]
+    ],
+    "pairs_two_vertex_disjoint_routes": 30,
+    "all_shop_pairs": 66,
+    "two_vertex_disjoint_checkout_starts": 5,
+    "checkout_starts": 11,
+    "mean_distance": 99.78787878787878,
+    "max_distance": 198,
+    "mean_checkout_distance": 99.81818181818181,
+    "max_checkout_distance": 160,
+    "full_deadends": [
+      12,
+      13
+    ],
+    "joint_states": 79,
+    "simultaneous_directed_edges": 352,
+    "route_proofs": 6636,
+    "max_primary_modeled_frames": [
+      125,
+      125
+    ]
+  },
+  "R10_mesh": {
+    "nodes_shop": 12,
+    "edges_shop": 17,
+    "cycle_rank": 6,
+    "shop_deadends": [],
+    "shop_articulations": [],
+    "shop_bridges": [],
+    "pairs_two_vertex_disjoint_routes": 66,
+    "all_shop_pairs": 66,
+    "two_vertex_disjoint_checkout_starts": 11,
+    "checkout_starts": 11,
+    "mean_distance": 90.57575757575758,
+    "max_distance": 194,
+    "mean_checkout_distance": 85.27272727272727,
+    "max_checkout_distance": 156,
+    "full_deadends": [
+      12,
+      13
+    ],
+    "joint_states": 79,
+    "simultaneous_directed_edges": 424,
+    "route_proofs": 6636,
+    "max_primary_modeled_frames": [
+      104,
+      104
+    ]
+  }
+}

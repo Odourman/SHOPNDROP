@@ -1,0 +1,5 @@
+# R10 delivery
+
+G0_PARTIAL / R10_LOOP_MAZE_NATIVE_AND_VISUAL_FEASIBILITY / HUMAN_TEST_REQUIRED / NO_PROMOTION.
+
+[Complete 1068-payload evidence ZIP](https://drive.google.com/file/d/1VQjRVX-fEf5OXVs8OYUNO8Ibc6ugHkld/view) (7189568 bytes, SHA256 1b5295376a56b4cbdf26509993546ec8c492634d5a981cdda087aecf111344ec), [Drive folder](https://drive.google.com/drive/folders/1qJ6mem3HujM7JJ6B2tLK-nZQLRnmnw8v), [gameplay with authentic TIA sound](https://drive.google.com/file/d/1OZRfsVsRqsnRx9TF93h437-HAH9IZT5f/view), [full-cart replay](https://drive.google.com/file/d/1WmOaDd3qL2KPlYTA0FThNgTBWgGplVx7/view). Full source/listing and raw states/tapes/PCM/native PNGs in ZIP; raw redundant RGB streams omitted. Exact prior R5b ASM dependency included. Drive metadata size and SHA256 matches all 15 uploaded objects. R10 Mesh ROM 6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4. No release or G1–G7 authorization.

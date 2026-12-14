@@ -1,0 +1,23 @@
+{
+  "rows": 117,
+  "executed_individual_queries": 117,
+  "batch_calls": 8,
+  "additional_targeted_queries": 3,
+  "source_mapped": 82,
+  "same_batch_source_mapped": 55,
+  "scope": {
+    "R10_BOUNDED_NATIVE": 76,
+    "R10_BOUNDED_ANALYTICAL": 11,
+    "R10_OPEN_OR_HUMAN": 30
+  },
+  "primary_status": {
+    "HUMAN_TEST_REQUIRED": 50,
+    "PARTIAL_NATIVE_DEMONSTRATION": 45,
+    "ANALYTICAL_ONLY": 17,
+    "SOLUTION_NATIVE_DEMONSTRATED": 5
+  },
+  "old_register_sha256": "9220c92a5d9fe02c6960b53933af4c4321da7a7b89a97953e6efd8f2e4c9f8e6",
+  "all_prior_fields_identical": true,
+  "human_tests": 0,
+  "hardware_tests": 0
+}
