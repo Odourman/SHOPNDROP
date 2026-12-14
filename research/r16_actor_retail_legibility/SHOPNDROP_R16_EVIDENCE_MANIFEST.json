@@ -1,0 +1,37 @@
+{
+  "archive": {
+    "name": "SHOPNDROP_R16_EVIDENCE.zip",
+    "size": 20467226,
+    "sha256": "d8c984960417347b0e793a9213c7e1cea464c8e5b94f91541a3367c22ee71f46",
+    "payload_files": 1927,
+    "uncompressed_payload_bytes": 81000279,
+    "CRC_and_SHA256_verified": true
+  },
+  "source": {
+    "name": "SHOPNDROP_R16_SOURCE.zip",
+    "size": 1132332,
+    "sha256": "be430fef248189590cf46c66ec8268c0126ff687ec19e2739c34015d778b6410",
+    "payload_files": 207,
+    "uncompressed_payload_bytes": 5353509,
+    "CRC_and_SHA256_verified": true
+  },
+  "parts": [
+    {
+      "name": "SHOPNDROP_R16_EVIDENCE.zip.part01",
+      "size": 10000000,
+      "sha256": "bb44f86003e3acfd7dc9c6ea48577c18d35c0d2583d8e26252b1aafd1b2e9d2a"
+    },
+    {
+      "name": "SHOPNDROP_R16_EVIDENCE.zip.part02",
+      "size": 10000000,
+      "sha256": "e3a8a7645121c1fa79dd811cf5aee22dc00c93a35fd6a9e0a19920794dc8f641"
+    },
+    {
+      "name": "SHOPNDROP_R16_EVIDENCE.zip.part03",
+      "size": 467226,
+      "sha256": "dc4573ae43256122e3b185cdcfae54c16719d00b81e97da9f26ce22acc9244cc"
+    }
+  ],
+  "ROM_sha256": "76d7a4cf8c3f685203796a0920fb8d89c7f0a8defa38d99ffb36dbc48aa7ac2d",
+  "omissions": "Approved shared kit separate; prior full R15 archive separate; raw clip.rgb intermediate omitted (actual image samples, full RGB hashes, PCM, videos retained). No human or physical-console test."
+}
