@@ -1,0 +1,9 @@
+# R17 delivery
+
+Research only. RESEARCH_COMPLETE_WITH_LIMITATIONS / R17I2_DIRECTED_TIMING_RESTORED / G0_PARTIAL / HUMAN_TEST_REQUIRED / NO_PROMOTION. Binding #issuecomment-7707424134. Frozen parent 691fcc269266818ccc1dfb8ac44793bbe8d26fd2.
+
+Selected R17I2 SHA256 `5001528128e78afc81fad921da3178f916eb9d891ccddadabd358fc5e7d2d3b2`. Exact visual R16F preserved in 19500/19500 native RGB comparisons. f538 1911→1708 cycles. All 88 selected directed cases raster262; synthetic minimum1 tick. No universal WCET. No title integration, production, G1–G7, automatic R18, release or merge.
+
+[Complete Drive folder](https://drive.google.com/drive/folders/1ujdxOoQ0WrwDHhAc4VHS5Xy8Br4uVLDE). All16 objects verified SHA256 and parent. Complete ZIP 34,509,822 bytes, 3719 payload files CRC+SHA checked; SHA `f7557a13ad8ab4211d6998bf49eca02a1511dbeee0a94f592cf99c526c5357e0`. Concatenate [part01](https://drive.google.com/file/d/10RGOZjCNRUdqqc6Ht11HxmMWI78Vh0gw/view), [part02](https://drive.google.com/file/d/1D8l9lT4NOt1pA6lS3iVE58zsXLOPcliw/view), [part03](https://drive.google.com/file/d/1JohxylyU7RvE8s0-IOQy-GnCPyzuGg5O/view), [part04](https://drive.google.com/file/d/1MGte7yF5ydZ_m6zCRFhsAP7aoGVUbP61/view) in numeric order; verify whole SHA and internal SHA256SUMS.txt. [Manifest](https://drive.google.com/file/d/1A2IpEy7bHUovjGUyk57OWw5FQqjaT1b8/view). Compact source ZIP is not complete test archive; approved kit separate. Human testing n=0.
+
+[ROM](https://drive.google.com/file/d/1EqAq37kVvl5XapV7YmyyrhQEUwThalv_/view) · [40s gameplay](https://drive.google.com/file/d/1hXRwbl0lw7k0L8HiXf3hNG42FyfRxKN-/view) · [60s showcase](https://drive.google.com/file/d/1O57cs-DG6ljr8TQtHUfz2y0ngfHBRCSN/view) · [40s new adversarial gameplay](https://drive.google.com/file/d/17XefR_kTSEuNFERWpoFuo75wBR3ZQjD0/view).
