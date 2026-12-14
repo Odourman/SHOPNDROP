@@ -1,0 +1,59 @@
+{
+  "baseline_commit": "237b22c3fe3b23121daf564600127e8155449228",
+  "baseline_rom": "3bbf29fc0a3542d8f86e3e2b2ea1bf0ed46cbbd64be4a045af8f1f27e4b0bab5",
+  "selected": "R13E6_record",
+  "source_payloads": 438,
+  "evidence_payloads": 2724,
+  "register": {
+    "UNCHANGED_R12": 36,
+    "BOUNDED_NATIVE": 56,
+    "FURTHER_RESEARCH_REQUIRED": 18,
+    "HUMAN_TEST_REQUIRED": 7
+  },
+  "files": {
+    "SHOPNDROP_R13E6_NTSC_F6.bin": {
+      "sha256": "38e816e9ea3fff411827e9b0f9b5d6518749daa518f68e044391d1d0b442a62a",
+      "size": 16384
+    },
+    "SHOPNDROP_R13_ECONOMY_GROUPS.csv": {
+      "sha256": "9cf65173a1128f7053301c1ca7c2740a410ad4cbde7a337d1a7c24ede0416cbe",
+      "size": 13916
+    },
+    "SHOPNDROP_R13_EVENT_STRIPS.png": {
+      "sha256": "8e3a9e1a0d6d7a982b7bd7d8628e014f7c05dc907340db91e3bf3d9366a3d513",
+      "size": 17938
+    },
+    "SHOPNDROP_R13_EVIDENCE.zip": {
+      "sha256": "b5bce857521cada4d40a5778a7e28046896ad0d6385975405f760ac13d09b17a",
+      "size": 10863512
+    },
+    "SHOPNDROP_R13_FULL_CART.mp4": {
+      "sha256": "747a81b1f0b6b2ac6bb17f05c2edca7dc6c5d12cba898ab2c6b7acad61f51790",
+      "size": 123681
+    },
+    "SHOPNDROP_R13_GAMEPLAY.mp4": {
+      "sha256": "fcad4ed5d1688974e2b582a54d331641880fe9b6ff14f43b0dfe6f046920582a",
+      "size": 2382969
+    },
+    "SHOPNDROP_R13_PLAYTEST.md": {
+      "sha256": "adda5d4e028d3ed8bf74aa8decac9173d3b3e67bb56f2529be75c7f6b8555036",
+      "size": 1319
+    },
+    "SHOPNDROP_R13_REPORT.md": {
+      "sha256": "0dd3de02506d2ef5ffacd0c69c999f6b9d5f09ee760d3b9323951e5990602099",
+      "size": 14692
+    },
+    "SHOPNDROP_R13_REPRODUCE.md": {
+      "sha256": "595cb80a4fe55eec855e82a3e1f01287255937a732fcaf6d9f2045b15d56fd3a",
+      "size": 1968
+    },
+    "SHOPNDROP_R13_SOURCE.zip": {
+      "sha256": "cb86a327e2a0c0df64c53e85176bc53f2b0b9537a503cd7c599dba20eacf305d",
+      "size": 1692471
+    },
+    "SHOPNDROP_REGISTER_117_R13.csv": {
+      "sha256": "ac427b6f5513d04a7c1b7eb6add5c20af86eaffac91c8f05cd64a89d796d08d7",
+      "size": 327726
+    }
+  }
+}

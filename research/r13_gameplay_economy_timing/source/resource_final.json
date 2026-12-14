@@ -1,0 +1,18 @@
+{
+  "sha256": "38e816e9ea3fff411827e9b0f9b5d6518749daa518f68e044391d1d0b442a62a",
+  "app_bytes": 116,
+  "tails": [
+    124,
+    1,
+    388,
+    680
+  ],
+  "effective_tails_before_ff80": [
+    124,
+    1,
+    388,
+    540
+  ],
+  "effective_total": 1053,
+  "notes": "Bank3 FD00..FD63 duplicate result loop occupies nominal tail; corrected effective tail. Bank1 high HUD through FFF2; F6 hotspots excluded. 116 app +12 stack reserve."
+}
