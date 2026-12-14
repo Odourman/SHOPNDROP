@@ -1,0 +1,27 @@
+{
+  "archive": "SHOPNDROP_R15_EVIDENCE.zip",
+  "size": 20257385,
+  "sha256": "9d92b3616be724e7bb22e5b6225095f4139c7933dc298136023a8d1070c25805",
+  "payload_files": 2020,
+  "uncompressed_bytes": 87413903,
+  "crc_pass": true,
+  "all_sha256_pass": true,
+  "parts": [
+    {
+      "name": "SHOPNDROP_R15_EVIDENCE.zip.part01",
+      "size": 10000000,
+      "sha256": "10fe8fff0bd4df700e67c676f8df15e7066018d0cbfb64cb62b2ac9e12dd1ecd"
+    },
+    {
+      "name": "SHOPNDROP_R15_EVIDENCE.zip.part02",
+      "size": 10000000,
+      "sha256": "d7fabaee17e665bd2ebb9d610b237ac4c0c2c59985434dcc2ab497ec7b7ec684"
+    },
+    {
+      "name": "SHOPNDROP_R15_EVIDENCE.zip.part03",
+      "size": 257385,
+      "sha256": "9264370b5709f1bf89ba4ab704fb4fda2a68ba027b5eae143e382196e1466abb"
+    }
+  ],
+  "omissions": "Approved kit separate. Historical R13/R14 full archives separate; exact required source/trace inputs retained. Interrupted D showcase raw RGB and PCM omitted, partial state/log retained; not counted."
+}

@@ -1,0 +1,105 @@
+﻿v_id,original_observation,related_117_ids,r15_disposition,r15_evidence_and_remaining
+V001,"Abstract maze, weak supermarket identity.","1,3,8,11,109",HUMAN_TEST_REQUIRED,Object clarity improved only; six-loop Mesh and shelf art unchanged; first-impression shop recognition remains open.
+V002,Shelves lack recognizable product/shelf detail.,"3,56,58,59",DEFERRED,Price digits replace stock glyphs; no shelf redraw authorized; human identification remains open.
+V003,"Six shelves nearly identical, few landmarks.","3,8,11,106",DEFERRED,"Six shelf masks unchanged; distinct register and price sites are limited landmarks, not a shelf redesign."
+V004,Weak visual hierarchy.,"9,11,12,108",BOUNDED_NATIVE,"White score and independently colored status, red cash vs mint register; human hierarchy test required."
+V005,Object PF colors bleed onto outer wall.,"2,6,11,12,58",PARTIAL_NATIVE,"Shared PF color retained; new bands shorter, R15C row122 color bleed reproduced and removed; wall tint remains."
+V006,Colored wall segments remain when stock disappears.,"2,6,10,31,58,62",SOURCE_LIMITATION,Static PFColor row cannot depend on ownership under present kernel; inactive stock masks clear but wall color remains.
+V007,Parking leaves may look like exits.,"5,7,108",HUMAN_TEST_REQUIRED,Graph and parking endpoints unchanged; screen-only navigation test.
+V008,"Symmetry/repetition risk, not proven.","8,11,100,106,108",HUMAN_TEST_REQUIRED,No new map or long-term test; distinguish risk from defect.
+V009,Large empty black areas weaken setting.,"1,8,11,35",DEFERRED,Preserved geometry and black background; broad art redesign outside mandate.
+V010,Tiny ambiguous player person.,"35,36,37,99",HUMAN_TEST_REQUIRED,Player mask and scale unchanged; no person redraw.
+V011,Person/cart silhouette merges.,"36,37,41",DEFERRED,Stable collision silhouette preserved; evaluate recognition before new art.
+V012,Cart handle/basket/wheels not sufficiently distinct.,"37,41,63,64",DEFERRED,No cart redesign; same gait and load masks; human identification needed.
+V013,Vertical pose looks like horizontal streak cluster.,"38,40,42",DEFERRED,Vertical art unchanged; requalify masks/pose if later altered.
+V014,"Only two side gait phases, no vertical gait.","20,21,38,42",SOURCE_LIMITATION,Existing two side gait phases retained; no additional frame storage authorized.
+V015,No loaded vertical player pose.,"40,41,63,64",SOURCE_LIMITATION,Original vertical art does not encode load; HUD remains source of load count.
+V016,"Binary player load, no 1–4 visual distinction.","41,63,64,86,89",PARTIAL_NATIVE,"Existing 1–4 load slots retained; price cues and amount bars added, no cart load-art expansion."
+V017,Rivals resemble small vehicles.,"13,14,15,19",HUMAN_TEST_REQUIRED,Rival artwork unchanged; actual silhouette interpretation not tested.
+V018,"Shared rival silhouette, primarily color distinction.","13,16,17,19",SOURCE_LIMITATION,Same P1 art and red/green colors retained; no new rival identity.
+V019,Rivals side-facing on vertical motion.,"20,21,29,33",SOURCE_LIMITATION,Rival direction code unchanged; vertical-facing art not introduced.
+V020,No rival gait cycle.,"21,34",SOURCE_LIMITATION,Rival static mask preserved; broad animation deferred.
+V021,Rival loads binary; 1 vs2 not distinguishable.,"22,23,24",SOURCE_LIMITATION,Loaded rival art binary; no numerical rival cargo cue.
+V022,Red rival/money color confusion risk.,"9,12,17,70,71,72",PARTIAL_NATIVE,"Cash both sites $4A red vs rival $46 darker red, separate wide symmetric PF glyph; human distinction still untested."
+V023,Yellow protected player/stock color confusion.,"12,43,53,54,58",PARTIAL_NATIVE,"Existing amber grace blink retained; new distinct idle grace HUD symbol, prices numerals; color confusion remains possible."
+V024,Contours merge at actor overlap.,"18,34,44,47,50",NEGATIVE_EXPERIMENT,97 actual overlap images; reversed priority exposes both rivals but nearly hides player (2 pixels); reject R15F.
+V025,Ordered24-line rival separation remains.,"18,26,27,30,32",SOURCE_LIMITATION,"Exact matched graph/rival policy, minimum24 rows unchanged. Not old snap regression."
+V026,Possible renderer-driven detours.,"20,29,30,33,69",HUMAN_TEST_REQUIRED,No new AI search; ordered renderer policy unchanged; human route intelligibility open.
+V027,Observed stationary max63/49 frames.,"21,30,32,33,34",REGRESSION_ONLY,Matched control trajectories exactly; no reduction of waits claimed; measure per-session waits in capture results.
+V028,Shared pauses at lower stage cadence.,"21,32,90,91,107",SOURCE_LIMITATION,"75/87.5/100 cadence unchanged, no retiming of AI schedule."
+V029,Limited distinct rival behavior beyond capacity/rotating goals.,"19,20,104,109",DEFERRED,No AI rewrite; existing 1/2 capacities and rotating goals retained.
+V030,"Two rivals vs original aspirational four, not mandatory four.","18,19,104,109",SCOPE_RETAINED,Exactly two rivals per R15 binding order; not a new defect or authorization for four.
+V031,Shopping intent not visually communicated.,"23,24,61,79,80,109",PARTIAL_NATIVE,Player pickup and transaction amount distinct; rival shopping cue still absent; human test.
+V032,Pose does not predict route/direction sufficiently.,"20,33,38,40",HUMAN_TEST_REQUIRED,No pose or AI change; predictability open.
+V033,"Steering at exact lane anchors, subjective response unqualified.","4,5,28,29,32,108,117",HUMAN_TEST_REQUIRED,Matched exact controller paths; no steering change or human response claim.
+V034,Tiny yellow stock marks.,"56,57,58,60",PARTIAL_NATIVE,Price glyphs at existing 6-row sites; 48/48 stock/cash matrices exact; size/recognition still limited.
+V035,Four stock shapes difficult to distinguish.,"56,59,60",BOUNDED_NATIVE,Generated distinct 1/2/3/4 glyphs from actual Prices table; both reflected sides native tested; not human reading proof.
+V036,Stock visually linked to colored border.,"11,31,58,62",SOURCE_LIMITATION,"PF color shared with wall; stock geometry separate, tint persists."
+V037,Stock vanishes with no clear transfer-to-cart animation.,"61,62,63,80",PARTIAL_NATIVE,Independent eight-frame pickup cue plus load slots; no spatial transfer animation.
+V038,Rival acquisition cue unclear.,"23,62,80,104",DEFERRED,Rival stock disappearance/ownership unchanged; no rival-specific cue added.
+V039,No dedicated restock cue.,"65,80,104",DEFERRED,Immediate restock unchanged; player checkout/collision status cue indirect only.
+V040,Ownership unclear after stock disappears.,"22,23,62,63,80",PARTIAL_NATIVE,Accurate stock presence plus player cue and load; no per-item ownership display.
+V041,432/2148 active states zero free stock.,"66,67,68,69,110",REGRESSION_ONLY,"Same fixed controller path, exactly same owner array; stockout not repaired by presentation."
+V042,1209/2148 active states at most one free stock.,"66,67,68,69,110",REGRESSION_ONLY,Same ownership states as A; frequency bound to this demonstration.
+V043,Four fixed stock sites limit variation; 6/8 not qualified.,"56,66,67,106",SCOPE_RETAINED,Four stocks required by order; previous 6/8 PF table overflow not reopened.
+V044,21/24 pays singles on demonstration.,"66,67,68,69",REGRESSION_ONLY,"Same 21 single, 1 double, 2 full on matched replay; no new economy inference."
+V045,Repetitive38-frame nearest-item loop.,"66,67,69,108",SOURCE_LIMITATION,A price/graph preserved; no forced full purchase or new path rule.
+V046,A highest price at nearest stock.,"60,66,67,68",SCOPE_RETAINED,"A 1/2/3/4 retained, digits derived from table; prior R14 tradeoff unchanged."
+V047,Practical full-cart benefit unqualified; privileged planner not human.,"68,69,110,112,117",HUMAN_TEST_REQUIRED,"Actual full pay preserved; controller tapes state-guided, no human inference or new simulation."
+V048,No visible individual prices.,"59,60,68",BOUNDED_NATIVE,"Four generated price digits on free stock, all 16 availability ×3 cash states 48/48; test readability with price card."
+V049,No current basket value before pay.,"60,63,68,69,92",DEFERRED,"Post-payment amount now encoded; pre-pay total not displayed; current stock table visible, external card."
+V050,B may just reduce scores without better strategy; no winner.,"66,68,69,93,110",SCOPE_RETAINED,No new economy model or price promotion; prior A/B/C frozen.
+V051,Cash at y114 shares checkout mint color.,"12,70,71,72,75,76",BOUNDED_NATIVE,"Cash rows116–118 red $4A; register119–121 mint $BA. Both actual sites, inactive and collected; no shared cash/register rows."
+V052,Cash and checkout shape too similar.,"9,70,75,76",PARTIAL_NATIVE,"Wide symmetric 24-clock banknote vs narrow 16-clock stem/display/base register, 64 vs28 pixels; human recognition not proven."
+V053,Cash location-dependent red/mint color.,"12,70,71,72",BOUNDED_NATIVE,Both sites use same $4A; exact native color and mask checks across all captured frames and matrix fixtures.
+V054,Checkout lacks recognizable register/interaction boundary.,"75,76,77,78",PARTIAL_NATIVE,New distinct mint shape; exact anchor retained. Smaller 28-pixel register vs52 old; no larger interaction zone.
+V055,Checkout obscured at actor overlap.,"44,75,76,77",PARTIAL_NATIVE,"No fully obscured register in matched 2400 frames; occlusion possible, same priority retained."
+V056,Cash only two sites.,"70,71,72,73,106",SCOPE_RETAINED,"Sites72/74 and72/114, LFSR, cooldown and TTL unchanged."
+V057,Abrupt cash spawn/expiry with weak cue.,"70,72,73,105",PARTIAL_NATIVE,Same red recognizable candidate icon at both sites; no dedicated spawn/expiry animation or audio.
+V058,No explicit +5 penalty amount cue.,"73,74,92,93",BOUNDED_NATIVE,"12-frame red status with positive sign mark plus five amount cells; both site cue fixtures, actual +5 unchanged; human reading pending."
+V059,No clear visual checkout transfer/receipt cue.,"75,78,80,92",PARTIAL_NATIVE,Green 12-frame amount strip from actual aggregate BCD pay; no full receipt animation.
+V060,Rival checkout lacks separate visual cue.,"24,79,80,104",DEFERRED,No separate rival cue; engine competition exactly preserved.
+V061,Five-row score too flattened.,"81,82,83,85,92",BOUNDED_NATIVE,"Combined R14 isolates: 5→10 score raster rows, improved font, all 103 native score/record cases; safe-area/human reading open."
+V062,Score close to top; safe-area/readability unqualified.,"81,82,83,85,116,117",PARTIAL_NATIVE,"Rows11–20 instead of16–20, blank31→26; actual 262 raster tests. Top crop risk remains; physical display not tested."
+V063,Sign/dollar glyph too compressed.,"82,83,92,93",PARTIAL_NATIVE,Signs and dollar same glyph shapes vertically doubled; all sign/extreme fixtures exact; human recognition pending.
+V064,Some digit masks differ by one pixel.,"82,83,85,116",BOUNDED_NATIVE,"R14 font minimum Hamming1→2, doubled rendered rows gives minimum4 changed logical cells across 10-row glyphs; human test still needed."
+V065,Tiny life glyphs.,"52,84,85",PARTIAL_NATIVE,Existing two-row life symbols retained; separate status color and hit cue; life glyphs not enlarged.
+V066,"Tiny ambiguous load slots, no clear numeric count.","63,64,86,87,88,89",PARTIAL_NATIVE,Original four slots unchanged; price and transaction cues distinct. No numeric 2/4 display.
+V067,Weak hierarchy of life/load/stage.,"81,84,85,86,88,89,90",PARTIAL_NATIVE,White score separate from two-row colored status; existing icon sizes unchanged; human test.
+V068,HUD-wide event color may obscure status.,"52,81,84,85,86,90,92",BOUNDED_NATIVE,"Score white throughout, event color isolated to status rows21–22; all comparable HUD masks exact."
+V069,No separate signed transaction amount.,"74,78,92,93",BOUNDED_NATIVE,"Actual negative checkout amount cells1–10, positive cash five, sign mark/green-red; 15 payment-mask and two cash tests. Not full numeric receipt."
+V070,HUD event feedback tied to prioritized audioEvent.,"51,52,55,61,73,78,92",BOUNDED_NATIVE,next1 active phase alias carries independent visual code and TTL; both suppressed pickups show eight-frame visual cue even with audioEvent3.
+V071,Contact source/body/cart difficult to distinguish.,"44,45,47,49,50,53",PARTIAL_NATIVE,"Collision cue and persistent grace symbol improve event semantics; no source-specific actor marker, art unchanged."
+V072,Upper rival14 visible pixels at f2025 under grace.,"17,18,34,44,47,50",NEGATIVE_EXPERIMENT,Reproduced exact 14/94; R15F priority reversal reveals rival94 but reduces P0 82→2 pixels; rejected; no invisible actor claimed.
+V073,Stable collision envelope vs varying visual gait needs requalification on new art.,"42,44,45,46,49,50",BOUNDED_NATIVE,All actor/gait/collision and wall arrays unchanged; fresh 96/96 actual direct Contact and 40/40 natural contact checks.
+V074,No visible unpaid-cargo drop animation.,"51,52,55,61,65,80",PARTIAL_NATIVE,"Loaded-drop event status, immediate load reset; 20 actual loaded drops; no spatial scattered cargo animation."
+V075,Immediate restock not clearly linked to loss.,"51,62,65,80",PARTIAL_NATIVE,"Loss status independent of audio, exact owner release; still no direct restock cue."
+V076,Weak hit/life-loss visual cue.,"51,52,53,54",PARTIAL_NATIVE,"12-frame collision status and unchanged amber blink, white score; life glyph still tiny."
+V077,No clear grace remaining indicator.,"53,54,55",PARTIAL_NATIVE,"Persistent amber idle grace symbol and blink, present when no newer event; no countdown or exact remaining-time display."
+V078,"Shopping during grace may affect risk strategy, no proven exploit.","54,55,68,69",HUMAN_TEST_REQUIRED,"Grace90 and transactions unchanged, no claim exploit fixed; actual pickups under grace now cued."
+V079,Contact at checkout f1066 suppresses payment without clear explanation; existing rule.,"45,49,51,52,54,55,78,92",PARTIAL_NATIVE,"Exact f1066 loaded loss, no pay, score unchanged; independent hit cue, no green pay amount; rule not changed."
+V080,Human fairness and controls not qualified.,"45,49,54,108,113,117",HUMAN_TEST_REQUIRED,Native tests not human fairness evidence; screen-only protocol.
+V081,Abrupt removal of whole shop on fatal.,"97,98,101",SCOPE_RETAINED,"Existing cart-only fatal scene retained, 624 exact terminal images; no transition redesign."
+V082,Tiny cart explosion.,"94,95,96,97",DEFERRED,"Fatal art unchanged, no explosion expansion authorized."
+V083,Intact person difficult to recognize in vertical fatal pose.,"36,40,99",PARTIAL_NATIVE,Zero missing person pixels in 624 native terminal images; human recognition not tested.
+V084,Weak fragment movement/impact.,"94,95,96,97,98",DEFERRED,Existing phases/positions/PCM preserved; no fragment redesign.
+V085,Large readable GAME OVER/SCORE/BEST but tiny amount.,"81,82,83,100,101",PARTIAL_NATIVE,"Top amount doubled and font improved on SCORE/BEST; glyph and record exact, subjective read pending."
+V086,"Score and best alternate, not simultaneous.","81,92,100,101",SOURCE_LIMITATION,Existing result alternation and exact records preserved; no new simultaneous page.
+V087,"BEST only18 frames per selected demo before FIRE, video choice not game timer.","100,101,112",REGRESSION_ONLY,"Same fixed demo and FIRE timing; other showcase replay includes BEST, no artificial wait added."
+V088,"67.0% low-variation raw PCM windows, active67.3%.","102,103,105",PARTIAL_NATIVE,"Callback-aligned audio audit separate from MAIN equal windows; new overlay only two suppressed events, no constant noise; subjective test open."
+V089,"No specific movement/cart audio, optional not mandatory continuous noise.","102,103,104,105",DEFERRED,No movement loop audio introduced; preserve meaningful event cues.
+V090,No distinct rival acquisition/pay audio events.,"23,24,79,104,105",DEFERRED,"Rival sound deferred, preserve collision/fatal priority and deadline."
+V091,Two player pickup cues suppressed at1237/2345 by collision sound.,"55,61,102,105",BOUNDED_NATIVE,"Both reproduced; 5/5 secondary TIA register samples each at (4,2,6), primary registers identical; actual eight-frame independent visual cues."
+V092,Single prioritized event despite two TIA channels.,"61,73,78,102,105",PARTIAL_NATIVE,Secondary pickup only on otherwise muted collision/idle channel; priority unchanged for pay/cash/fatal; not arbitrary event queue.
+V093,Pickup duration five frames.,"61,102,105",PARTIAL_NATIVE,"Five-frame audio retained/overlay, visual lasts eight frames; no human recognition proof."
+V094,No specific stage/spawn/expiry/restock audio.,"65,91,102,103,105,107",DEFERRED,"No new sounds for those events; measured minimum3 ticks, avoid additional arbitrary features."
+V095,Subjective listening/recognition not tested.,"102,103,104,105,117",HUMAN_TEST_REQUIRED,Authentic native audio and Gopher register evidence only; no human listening panel.
+V096,Max difficulty after512 active frames (~8.5s).,"90,91,106,107",SCOPE_RETAINED,"Stage thresholds unchanged by binding order, pace still human-test issue."
+V097,No further progression after maximum.,"90,91,106,107",DEFERRED,No new progression stage or layout changes.
+V098,Stage cue too small/unclear.,"90,91,107",PARTIAL_NATIVE,Existing one–three stage dots retained on separated status rows; no larger stage cue.
+V099,No title/instructions.,"72,93,108,109,111",DEFERRED,No title work authorized; external concise price/rules card supplied.
+V100,Long-term variety/engagement not qualified.,"106,107,108,109,110,117",HUMAN_TEST_REQUIRED,No new long-term human play or balance study; representative actual videos only.
+V101,Bank1 one tail byte; app116+12 stack no guaranteed app RAM.,"113,115,116",BOUNDED_NATIVE,"Reused next1 phase alias, moved cue prep into existing HUD bank, original overflow preserved; tails83/1/231/540, no extra RAM."
+V102,"Extended measured minimum RIOT3 positive ticks, not overrun.","45,113,115,116",BOUNDED_NATIVE,"R15D min2 rejected in favor of R15E blank-pair shortcut; f538 1898→1886 cycles/3 ticks; 20/20 timing cases, no universal WCET."
+V103,Physical Atari and independent verification absent.,"113,115,116,117",HUMAN_TEST_REQUIRED,"Actual shared SMOKE_PASS, emulator qualification; physical console and independent verification still NOT_RUN."
+V104,No human playability/readability/listening qualification.,"108,112,113,115,116,117",HUMAN_TEST_REQUIRED,"No invented human tests; equal-time A/R15 screen-only protocol; G0_PARTIAL, no production approval."

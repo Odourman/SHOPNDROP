@@ -1,0 +1,7 @@
+# R15 delivery
+
+Research only. RESEARCH_COMPLETE_WITH_LIMITATIONS / R15E_TARGETED_NATIVE_FEEDBACK / G0_PARTIAL / HUMAN_TEST_REQUIRED / NO_PROMOTION. Binding #issuecomment-7703250601. Frozen base 2d95368c83cbba06ff67adfc1d9c51ee14f87f46.
+
+Selected R15E SHA256 `9abd044a905eed7ba7cbc82843670ef2a264c50d7770c5dc98dc332b675f22e5`. No production G1–G7. See report and both registers. Compact source ZIP included; full executable evidence is in Drive.
+
+[Complete Drive folder](https://drive.google.com/drive/folders/17uy91gQXoYk5EMxQjjQjsotlfGPMhcuI), all17 uploaded objects verified SHA256 and parent. Whole ZIP 20,257,385 bytes, 2020 payloads all CRC/SHA checked; SHA `9d92b3616be724e7bb22e5b6225095f4139c7933dc298136023a8d1070c25805`. [part01](https://drive.google.com/file/d/1d2SFlivUKZXNIhIX8t02pLhMyuG2_Bq7/view), [part02](https://drive.google.com/file/d/1pd-zLl2E4cqSqdWw_ZLBnorH7fmPJLqA/view), [part03](https://drive.google.com/file/d/1ePU3-RsEEPk33TfRt76i85tAx54Nt3Zf/view). Concatenate in numeric order, verify whole hash and SHA256SUMS.txt. [Manifest](https://drive.google.com/file/d/1cYpVv4LRf4O6LtAZmkHHrqPK4sgsD5ng/view). Exact prior input sources and traces included, kit separate. [40s video](https://drive.google.com/file/d/15IU1oLpsK1sPuEaZysI53FXtIXgcwpgf/view), [60s video](https://drive.google.com/file/d/1cJAwARq43vZuw68lrokkyxHr-zDQt0fr/view). Human testing n=0.
