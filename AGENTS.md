@@ -1,0 +1,3 @@
+# SHOP 'N DROP! — project governance
+
+Read `docs/project/PROJECT_INSTRUCTIONS.txt` and all six documents in `docs/project/PROJECT_SOURCES/`. Check live issue #1, especially the binding MAIN order, before work. The snapshot is dated 2026-12-14 / NFL II; authority comes from explicit user decisions and applicable live MAIN orders, not memory or historical reports. Preserve all frozen research and production branches. This documentation update authorizes no new experiments, integrated ROM development, health/verification promotion, merge or release. See `docs/project/INSTALLATION.md` for installing the current sources in ChatGPT.
