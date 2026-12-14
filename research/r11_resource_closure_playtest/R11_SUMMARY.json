@@ -1,0 +1,760 @@
+{
+  "rom": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+  "callbacks": 7178,
+  "active_transitions": 4420,
+  "counts": {
+    "images": 7174,
+    "active_images": 4420,
+    "absent_r1": 0,
+    "absent_r2": 0,
+    "actor_exact": 7174,
+    "active_actor_exact": 4420,
+    "actor0_exact": 7174,
+    "actor1_exact": 7174,
+    "actor2_exact": 7174,
+    "pf_full_exact": 7174,
+    "pf_exact_except_hmove": 7174,
+    "hud_exact": 7174,
+    "timer_fault_frames": 0,
+    "inventory_errors": 0,
+    "separation_errors": 0,
+    "player_off_graph": 0,
+    "rival_teleports": 0,
+    "rival_off_graph": 0,
+    "player_teleports": 0,
+    "contact_expected": 19,
+    "contact_actual": 19,
+    "contact_mismatch": 0,
+    "protected_overlap": 171,
+    "contested_counter_increment": 27,
+    "paid_score_changed_on_loss": 0,
+    "nonempty_drop": 3,
+    "drop_failed": 0,
+    "fatal_images": 2754,
+    "fatal_person_missing_pixels": 0,
+    "fatal_mask_exact": 2754,
+    "restart": 4,
+    "money_events": 2,
+    "money_score_mismatch": 0,
+    "player_score_mismatch": 0
+  },
+  "profiles": {
+    "random": {
+      "variant": "R11_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+      "profile": "random",
+      "rom": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "callbacks": 3200,
+      "active_transitions": 2591,
+      "counts": {
+        "images": 3199,
+        "active_images": 2591,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 3199,
+        "active_actor_exact": 2591,
+        "actor0_exact": 3199,
+        "actor1_exact": 3199,
+        "actor2_exact": 3199,
+        "pf_full_exact": 3199,
+        "pf_exact_except_hmove": 3199,
+        "hud_exact": 3199,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 9,
+        "contact_actual": 9,
+        "contact_mismatch": 0,
+        "protected_overlap": 72,
+        "contested_counter_increment": 10,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 3,
+        "drop_failed": 0,
+        "fatal_images": 608,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 608,
+        "restart": 3,
+        "money_events": 1,
+        "money_score_mismatch": 0,
+        "player_score_mismatch": 0
+      },
+      "move_fraction": [
+        0.7618680046314165,
+        0.8934774218448476
+      ],
+      "both_moving": 1823,
+      "stationary_max": [
+        80,
+        22
+      ],
+      "stationary_p95": [
+        22.69999999999999,
+        4.799999999999898
+      ],
+      "wait_runs": [
+        104,
+        119
+      ],
+      "min_visible": [
+        40,
+        38
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 11,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          12
+        ],
+        [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 7,
+          "1": 9
+        },
+        {
+          "2": 10,
+          "1": 5,
+          "3": 12,
+          "0": 1
+        },
+        {
+          "0": 2,
+          "2": 2,
+          "3": 1
+        }
+      ],
+      "payments": [
+        {
+          "1": 14
+        },
+        {
+          "2": 9,
+          "1": 6
+        },
+        {
+          "2": 1
+        }
+      ],
+      "max_payment_gap": [
+        693,
+        610
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": -4,
+      "score_max": 5,
+      "bad": []
+    },
+    "maze": {
+      "variant": "R11_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+      "profile": "maze",
+      "rom": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "callbacks": 1800,
+      "active_transitions": 1036,
+      "counts": {
+        "images": 1799,
+        "active_images": 1036,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 1799,
+        "active_actor_exact": 1036,
+        "actor0_exact": 1799,
+        "actor1_exact": 1799,
+        "actor2_exact": 1799,
+        "pf_full_exact": 1799,
+        "pf_exact_except_hmove": 1799,
+        "hud_exact": 1799,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 6,
+        "contact_actual": 6,
+        "contact_mismatch": 0,
+        "protected_overlap": 62,
+        "contested_counter_increment": 12,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0,
+        "player_score_mismatch": 0,
+        "fatal_images": 763,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 763,
+        "restart": 1
+      },
+      "move_fraction": [
+        0.806949806949807,
+        0.9131274131274131
+      ],
+      "both_moving": 796,
+      "stationary_max": [
+        21,
+        8
+      ],
+      "stationary_p95": [
+        20.0,
+        8.0
+      ],
+      "wait_runs": [
+        44,
+        50
+      ],
+      "min_visible": [
+        58,
+        40
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 12,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          12
+        ],
+        [
+          0,
+          3,
+          4,
+          5,
+          6,
+          8,
+          9,
+          10,
+          11,
+          13
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 2,
+          "1": 2,
+          "2": 2
+        },
+        {
+          "2": 2,
+          "3": 6,
+          "0": 2
+        },
+        {
+          "1": 2,
+          "2": 2,
+          "3": 2
+        }
+      ],
+      "payments": [
+        {
+          "1": 4
+        },
+        {
+          "1": 6,
+          "2": 2
+        },
+        {
+          "1": 2,
+          "2": 2
+        }
+      ],
+      "max_payment_gap": [
+        750,
+        565
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": -9,
+      "score_max": 0,
+      "bad": []
+    },
+    "park": {
+      "variant": "R11_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+      "profile": "park",
+      "rom": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "callbacks": 1800,
+      "active_transitions": 416,
+      "counts": {
+        "images": 1799,
+        "active_images": 416,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 1799,
+        "active_actor_exact": 416,
+        "actor0_exact": 1799,
+        "actor1_exact": 1799,
+        "actor2_exact": 1799,
+        "pf_full_exact": 1799,
+        "pf_exact_except_hmove": 1799,
+        "hud_exact": 1799,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 3,
+        "contact_actual": 3,
+        "contact_mismatch": 0,
+        "protected_overlap": 25,
+        "contested_counter_increment": 1,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0,
+        "fatal_images": 1383,
+        "fatal_person_missing_pixels": 0,
+        "fatal_mask_exact": 1383
+      },
+      "move_fraction": [
+        0.7788461538461539,
+        0.9399038461538461
+      ],
+      "both_moving": 319,
+      "stationary_max": [
+        40,
+        3
+      ],
+      "stationary_p95": [
+        23.999999999999986,
+        2.0500000000000007
+      ],
+      "wait_runs": [
+        17,
+        20
+      ],
+      "min_visible": [
+        92,
+        38
+      ],
+      "min_sep": 24,
+      "min_timer_ticks": 12,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          12
+        ],
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 1,
+          "1": 1
+        },
+        {
+          "2": 2,
+          "1": 1,
+          "3": 1
+        },
+        {}
+      ],
+      "payments": [
+        {
+          "1": 2
+        },
+        {
+          "2": 2
+        },
+        {}
+      ],
+      "max_payment_gap": [
+        123,
+        206
+      ],
+      "fatal_phases": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "score_min": 0,
+      "score_max": 0,
+      "bad": []
+    },
+    "custom": {
+      "variant": "R11_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+      "profile": "custom",
+      "rom": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "callbacks": 378,
+      "active_transitions": 377,
+      "counts": {
+        "images": 377,
+        "active_images": 377,
+        "absent_r1": 0,
+        "absent_r2": 0,
+        "actor_exact": 377,
+        "active_actor_exact": 377,
+        "actor0_exact": 377,
+        "actor1_exact": 377,
+        "actor2_exact": 377,
+        "pf_full_exact": 377,
+        "pf_exact_except_hmove": 377,
+        "hud_exact": 377,
+        "timer_fault_frames": 0,
+        "inventory_errors": 0,
+        "separation_errors": 0,
+        "player_off_graph": 0,
+        "rival_teleports": 0,
+        "rival_off_graph": 0,
+        "player_teleports": 0,
+        "contact_expected": 1,
+        "contact_actual": 1,
+        "contact_mismatch": 0,
+        "protected_overlap": 12,
+        "contested_counter_increment": 4,
+        "money_events": 1,
+        "money_score_mismatch": 0,
+        "player_score_mismatch": 0,
+        "paid_score_changed_on_loss": 0,
+        "nonempty_drop": 0,
+        "drop_failed": 0
+      },
+      "move_fraction": [
+        0.623342175066313,
+        0.9045092838196287
+      ],
+      "both_moving": 218,
+      "stationary_max": [
+        61,
+        15
+      ],
+      "stationary_p95": [
+        41.799999999999955,
+        4.799999999999983
+      ],
+      "wait_runs": [
+        13,
+        18
+      ],
+      "min_visible": [
+        92,
+        40
+      ],
+      "min_sep": 38,
+      "min_timer_ticks": 10,
+      "visited": [
+        [
+          0,
+          1,
+          2,
+          5,
+          8,
+          12
+        ],
+        [
+          3,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      ],
+      "acquisitions": [
+        {
+          "0": 1
+        },
+        {
+          "2": 2,
+          "3": 3
+        },
+        {
+          "1": 1,
+          "0": 1,
+          "2": 1,
+          "3": 1
+        }
+      ],
+      "payments": [
+        {
+          "1": 1
+        },
+        {
+          "1": 2,
+          "2": 1
+        },
+        {
+          "4": 1
+        }
+      ],
+      "max_payment_gap": [
+        0,
+        123
+      ],
+      "fatal_phases": [],
+      "score_min": -5,
+      "score_max": 5,
+      "bad": []
+    }
+  },
+  "raster": {
+    "random": {
+      "requested": 400,
+      "frames": 400,
+      "raster": {
+        "262": 400
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoints $F3 and $DC, not universal timing proof"
+    },
+    "maze": {
+      "requested": 300,
+      "frames": 300,
+      "raster": {
+        "262": 300
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoints $F3 and $DC, not universal timing proof"
+    },
+    "park": {
+      "requested": 400,
+      "frames": 400,
+      "raster": {
+        "262": 400
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoints $F3 and $DC, not universal timing proof"
+    },
+    "custom": {
+      "requested": 378,
+      "frames": 378,
+      "raster": {
+        "262": 378
+      },
+      "errors": [],
+      "returncode": 0,
+      "notes": "Separate Gopher input replay, three warmup frames, FIRE mapped to RESET only, stack breakpoints $F3 and $DC, not universal timing proof"
+    }
+  },
+  "directed_fixtures": [
+    {
+      "actor": 1,
+      "item": 0,
+      "node": 0,
+      "target": [
+        36,
+        34
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 31,
+      "pay_frame": 217,
+      "callbacks_after_fixture": 218,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001600240c0d00000000000200000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal1",
+        "goal2",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 1,
+      "item": 1,
+      "node": 2,
+      "target": [
+        112,
+        34
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 33,
+      "pay_frame": 219,
+      "callbacks_after_fixture": 220,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001600240c0d00000000010300000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal1",
+        "goal2",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 1,
+      "item": 2,
+      "node": 9,
+      "target": [
+        36,
+        152
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 93,
+      "pay_frame": 279,
+      "callbacks_after_fixture": 280,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001600240c0d00000000020000000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal1",
+        "goal2",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 1,
+      "item": 3,
+      "node": 11,
+      "target": [
+        112,
+        152
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 257,
+      "pay_frame": 277,
+      "callbacks_after_fixture": 278,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001600240c0d00000000030100000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal1",
+        "goal2",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 2,
+      "item": 0,
+      "node": 0,
+      "target": [
+        36,
+        34
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 93,
+      "pay_frame": 256,
+      "callbacks_after_fixture": 257,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001601240c0d00000000020000000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal2",
+        "goal1",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 2,
+      "item": 1,
+      "node": 2,
+      "target": [
+        112,
+        34
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 95,
+      "pay_frame": 156,
+      "callbacks_after_fixture": 157,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001601240c0d00000000030100000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal2",
+        "goal1",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 2,
+      "item": 2,
+      "node": 9,
+      "target": [
+        36,
+        152
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 31,
+      "pay_frame": 92,
+      "callbacks_after_fixture": 93,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001601240c0d00000000000200000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal2",
+        "goal1",
+        "routePhase"
+      ]
+    },
+    {
+      "actor": 2,
+      "item": 3,
+      "node": 11,
+      "target": [
+        112,
+        152
+      ],
+      "native_target_visited": true,
+      "acquire_frame": 33,
+      "pay_frame": 53,
+      "callbacks_after_fixture": 54,
+      "errors": 0,
+      "fixture_before": "4872480a48b0000000030000000000001600240c0d00000000ffff00000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_after": "4872480a48b0000000030000000000001601240c0d00000000010300000000000000000000000000ffff000000000000000000000000000020702000e0a0a0a0e000000000aa49db4949db00000000ff004cf8d6fa30faccf454f730f200000000000000000000000000000000000000000000000000000000000000000020f0",
+      "fixture_writes": [
+        "goal2",
+        "goal1",
+        "routePhase"
+      ]
+    }
+  ],
+  "direct_contact_count": 96,
+  "human_tests": 0,
+  "hardware_tests": 0
+}

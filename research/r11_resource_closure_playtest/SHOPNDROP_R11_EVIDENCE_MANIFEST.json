@@ -1,0 +1,10 @@
+{
+  "archive": "SHOPNDROP_R11_EVIDENCE.zip",
+  "bytes": 9899569,
+  "sha256": "c41d5c4a2f4c53b991614bcbc9e38c120fe53ace84d2b8891c259bf48dac6379",
+  "payload_files": 1971,
+  "uncompressed_bytes": 108221441,
+  "crc_pass": true,
+  "all_sha256_pass": true,
+  "omissions": "Redundant raw clip.rgb, intermediate duplicate MP4s, historical non-R11 variants already in frozen R10 evidence; approved kit recovered separately."
+}

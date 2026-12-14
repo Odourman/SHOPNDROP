@@ -1,0 +1,3326 @@
+{
+  "exact_pf_bytes": 2024,
+  "exact_art_pointer_reads": 77280,
+  "handoff_table_row_triplets": 792,
+  "legal_upper_even_anchors": 72,
+  "conservative_normal_line_max_cycles": 74,
+  "final_line_max_cycles": 76,
+  "normal_line_min_cycles": 68,
+  "right_pf1_pre_pc_CC_min": 43,
+  "right_pf1_pre_pc_CC_max": 55,
+  "notes": "independent page-cross maxima; normal path including next WSYNC; mid branch separate and qualified by stable triplets and Gopher; no universal full-game WCET. Two extra COLUPF writes require at least 6 CPU cycles plus loads; cannot safely append to worst 74-cycle ordinary path or 76-cycle final path.",
+  "rows": [
+    {
+      "y": 8,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 9,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 10,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 11,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 12,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 13,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 14,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 15,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 16,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 17,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 18,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 19,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 20,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 21,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 22,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 23,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 24,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 25,
+      "min_cycles": 68,
+      "max_cycles": 69,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -5
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        19
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        43
+      ]
+    },
+    {
+      "y": 26,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 27,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 28,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 29,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 30,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 31,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 32,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 33,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 34,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 35,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 36,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 37,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 38,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 39,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 40,
+      "min_cycles": 68,
+      "max_cycles": 70,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 41,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 42,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 43,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 44,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 45,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 46,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 47,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 48,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 49,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 50,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 51,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 52,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 53,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 54,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 55,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 56,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 57,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 58,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 59,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 60,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 61,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 62,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 63,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 64,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 65,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 66,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 67,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 68,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 69,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 70,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 71,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 72,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 73,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 74,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 75,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 76,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 77,
+      "min_cycles": 68,
+      "max_cycles": 71,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        46
+      ]
+    },
+    {
+      "y": 78,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 79,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 80,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 81,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 82,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 83,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 84,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 85,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 86,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 87,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 88,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 89,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 90,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 91,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 92,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 93,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 94,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 95,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 96,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 97,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 98,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 99,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 100,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 101,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 102,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 103,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 104,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 105,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 106,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 107,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 108,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 109,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 110,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 111,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 112,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 113,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 114,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 115,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 116,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 117,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 118,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 119,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 120,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 121,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 122,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 123,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 124,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 125,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 126,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 127,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 128,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 129,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 130,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 131,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 132,
+      "min_cycles": 68,
+      "max_cycles": 72,
+      "color_pre_PC_CC": -29,
+      "left_pf1_pre_PC_CC": [
+        -5,
+        -2
+      ],
+      "pf2_pre_PC_CC": [
+        19,
+        22
+      ],
+      "right_pf1_pre_PC_CC": [
+        43,
+        49
+      ]
+    },
+    {
+      "y": 133,
+      "min_cycles": 69,
+      "max_cycles": 73,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        25
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        52
+      ]
+    },
+    {
+      "y": 134,
+      "min_cycles": 69,
+      "max_cycles": 73,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        25
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        52
+      ]
+    },
+    {
+      "y": 135,
+      "min_cycles": 69,
+      "max_cycles": 73,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        25
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        52
+      ]
+    },
+    {
+      "y": 136,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 137,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 138,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 139,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 140,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 141,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 142,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 143,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 144,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 145,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 146,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 147,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 148,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 149,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 150,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 151,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 152,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 153,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 154,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 155,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 156,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 157,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 158,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 159,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 160,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 161,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 162,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 163,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 164,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 165,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 166,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 167,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 168,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 169,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 170,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 171,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 172,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 173,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 174,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 175,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 176,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 177,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 178,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 179,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 180,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 181,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 182,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 183,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 184,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 185,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 186,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 187,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 188,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 189,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 190,
+      "min_cycles": 69,
+      "max_cycles": 74,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    },
+    {
+      "y": 191,
+      "min_cycles": 71,
+      "max_cycles": 76,
+      "color_pre_PC_CC": -26,
+      "left_pf1_pre_PC_CC": [
+        -2,
+        1
+      ],
+      "pf2_pre_PC_CC": [
+        22,
+        28
+      ],
+      "right_pf1_pre_PC_CC": [
+        46,
+        55
+      ]
+    }
+  ]
+}

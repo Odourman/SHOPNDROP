@@ -1,0 +1,606 @@
+[
+  {
+    "variant": "R11_R10_control",
+    "size": 16384,
+    "sha256": "6ee549a1e09003dd86a4a3a5f7a3549725b2062984fce18806db5f84666ee1e4",
+    "banks": 4,
+    "profiles": [],
+    "resource": null
+  },
+  {
+    "variant": "R11_hud_pack_ram",
+    "size": 16384,
+    "sha256": "7c999a87d6f808da6ab71307ee51b83fe35c70099e90277deb0e719103d1512d",
+    "banks": 4,
+    "profiles": [],
+    "resource": {
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "sha256": "7c999a87d6f808da6ab71307ee51b83fe35c70099e90277deb0e719103d1512d",
+      "app_bytes": 93,
+      "tails": [
+        154,
+        574,
+        525,
+        525
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy",
+    "size": 16384,
+    "sha256": "3e2d3d0c138ee65b2a550bcd7f4af665cd8ef1252a21aff31d04281700f969d4",
+    "banks": 4,
+    "profiles": [],
+    "resource": {
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "sha256": "3e2d3d0c138ee65b2a550bcd7f4af665cd8ef1252a21aff31d04281700f969d4",
+      "app_bytes": 93,
+      "tails": [
+        154,
+        574,
+        1575,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut",
+    "size": 16384,
+    "sha256": "e229772109dc134de692174bbdaf0d886001f8336ea2017c88140f36f6a27395",
+    "banks": 4,
+    "profiles": [
+      "custom",
+      "maze",
+      "park",
+      "random"
+    ],
+    "resource": {
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "sha256": "e229772109dc134de692174bbdaf0d886001f8336ea2017c88140f36f6a27395",
+      "app_bytes": 93,
+      "tails": [
+        73,
+        574,
+        1575,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut_bank",
+    "size": 16384,
+    "sha256": "f9676fe9fa5338284567bfcbbdfa59d59adda53b8e5a8fc6309725fc79dac923",
+    "banks": 4,
+    "profiles": [
+      "custom",
+      "maze",
+      "park",
+      "random"
+    ],
+    "resource": {
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "f9676fe9fa5338284567bfcbbdfa59d59adda53b8e5a8fc6309725fc79dac923",
+      "app_bytes": 93,
+      "tails": [
+        631,
+        574,
+        845,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut_bank_goal",
+    "size": 16384,
+    "sha256": "7e7751366a5d422a1f4dacbb8d37d25a0e275004f790d2bdd2ea373ed9f599e3",
+    "banks": 4,
+    "profiles": [
+      "custom"
+    ],
+    "resource": {
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "7e7751366a5d422a1f4dacbb8d37d25a0e275004f790d2bdd2ea373ed9f599e3",
+      "app_bytes": 93,
+      "tails": [
+        626,
+        574,
+        845,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut_bank_goal_wall",
+    "size": 16384,
+    "sha256": "ed8970597de3b036d92b2eeaf988e5740d633c9709bbcaa9bb03fc761ebc1ddd",
+    "banks": 4,
+    "profiles": [
+      "full_r11",
+      "maze",
+      "park",
+      "random"
+    ],
+    "resource": {
+      "wall_spacing": "outer PF1 wall moved 4 color clocks away from merchandise; caps extended, shared PF color retained",
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "ed8970597de3b036d92b2eeaf988e5740d633c9709bbcaa9bb03fc761ebc1ddd",
+      "app_bytes": 93,
+      "tails": [
+        626,
+        574,
+        845,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+    "size": 16384,
+    "sha256": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+    "banks": 4,
+    "profiles": [
+      "custom",
+      "maze",
+      "park",
+      "random"
+    ],
+    "resource": {
+      "wall_spacing": "outer PF1 wall moved 4 color clocks away from merchandise; caps extended, shared PF color retained",
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "app_bytes": 93,
+      "tails": [
+        610,
+        574,
+        845,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_hud_pack_ram_policy_lut_bank_wall",
+    "size": 16384,
+    "sha256": "63ec7fc8a829371e188ff7f6f4e28d4956fcee04628941d42a56ccb16fe991d3",
+    "banks": 4,
+    "profiles": [
+      "random"
+    ],
+    "resource": {
+      "wall_spacing": "outer PF1 wall moved 4 color clocks away from merchandise; caps extended, shared PF color retained",
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "63ec7fc8a829371e188ff7f6f4e28d4956fcee04628941d42a56ccb16fe991d3",
+      "app_bytes": 93,
+      "tails": [
+        631,
+        574,
+        845,
+        1572
+      ]
+    }
+  },
+  {
+    "variant": "R11_rebuild_hud_pack_ram_policy_lut_bank_goalsoft_wall",
+    "size": 16384,
+    "sha256": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+    "banks": 4,
+    "profiles": [],
+    "resource": {
+      "wall_spacing": "outer PF1 wall moved 4 color clocks away from merchandise; caps extended, shared PF color retained",
+      "packedPF_bytes": 1684,
+      "originalPF_bytes": 1920,
+      "packed_addresses": {
+        "PF2_0": 61816,
+        "PF2_1": 62000,
+        "PF1_0": 62182,
+        "PF1_1": 62344,
+        "PF1_2": 62506,
+        "PF1_3": 62668,
+        "PF1_4": 62830,
+        "PF1_5": 62992,
+        "PF1_6": 63154,
+        "PF1_7": 63316
+      },
+      "switch_bytes": [
+        256,
+        77
+      ],
+      "swept_cases": 55692,
+      "swept_hits": 22558,
+      "canonical_pairs": 6,
+      "unique_swept_rows": 57,
+      "swept_data_bytes": 1419,
+      "overlay": {
+        "fatalbuf": "p0ptr",
+        "dx": "p0ptr",
+        "dy": "p0ptr+1",
+        "collisionActor": "p1ptr",
+        "collisionPtr": "p2ptr",
+        "bitmask": "p1ptr+1",
+        "endX": "pfL",
+        "endY": "pfL+1",
+        "stepX": "pfR",
+        "stepY": "pfR+1"
+      },
+      "bank2_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 469,
+        "max_per_state": 12,
+        "exact_decodes": 3318
+      },
+      "bank3_policy": {
+        "entries": 3318,
+        "packed": 1659,
+        "dictionary_bytes": 472,
+        "max_per_state": 14,
+        "exact_decodes": 3318
+      },
+      "bank_reallocation": "HUD and terminal prep plus glyph/fatal tables to bank2 $FA00; tail-call, same stack depth",
+      "sha256": "f326e458823ff1f2cd49f6b725db01f9dd5537b3e6ee20b2d73fab18c36e28d0",
+      "app_bytes": 93,
+      "tails": [
+        610,
+        574,
+        845,
+        1572
+      ]
+    }
+  }
+]
