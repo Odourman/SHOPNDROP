@@ -1,0 +1,15 @@
+# CMS I delivery — bounded research only
+
+Binding order https://github.com/Odourman/SHOPNDROP/issues/1#issuecomment-7719055950
+Base a3f4319c28d9c58d4756714f1c98e47077196e46 (GBVD I frozen). Prior freezes preserved.
+Disposition CMS_I_PARTIAL_WITH_LIMITATIONS / C2_CLASSIC_BOUNDED_TECHNICAL_REFERENCE / TWO_RIVALS_RESEARCH_TARGET_RESTORED / NO_FLICKER_PRODUCT_ADOPTION / HUMAN_TEST_REQUIRED / G0_PARTIAL / NO_PRODUCTION_IMPLEMENTATION / NO_PROMOTION.
+
+## Actual delivered bytes
+- Complete archive: https://drive.google.com/file/d/1RSFtveemTDyeSDC9an3uncVYZa72lRJN/view — 4,404,468 B, SHA256 bd127bd9cd5a5adc1bbacfbc32c76f31c39e0fe0451e706ad96502b93a29300c. Fresh download readback identical, ZIP CRC and 2311/2311 payload hashes verified.
+- Report: https://drive.google.com/file/d/1Izaxn8kEwhFEfin_p17xo1qnpXLAmUwW/view
+- Playable browser: https://drive.google.com/file/d/1x6qsgGd2GSOKcNYijDKa-PyAN7mGpugi/view
+- 399-row register: https://drive.google.com/file/d/1wfkcffVidnK3G2excLHOkSUQ77R14vN8/view (all prior fields preserved;319 related bounded,80 prior only).
+- C2 C17 16384B SHA256 ce9390debf406d30c01ce88f4e575e5536387a7949f98d4d8d25dd3b1305d500; C15 f8de692e92cdfb959958b278239ae74c4d26b183cbb171f0c42edef6f988182a. Exact four-bank assembler source, raw logs, images and videos included. Fresh official SMOKE_PASS exit0, 52/52 source rebuilds exact.
+
+## Findings
+A 8-line vertical reuse reduces scheduled fallback 117/360 to76/360 versus exact NFL II control; 322/360 each rival scheduled, max missing run1, but actual same-Y dropout and handoff mask issues remain. No adoption. B M0/M1/Ball third tested, shared color/shape limitation. C initial 261 lines negative. C2 P0/P1/Ball independent compact symbols, no deliberate frame alternation, 720/720 262 each C15/C17, min aggregate sampled INTIM3/2. 143/143 directed cases (61 ownership, 68 core boundaries, other player actions), collision before checkout, physical FIRE pickup + held/release stills. 60 static mask records, nonoccluded100%, zero unexplained/extra, min P1 4.76% and Ball36.54% physical overlap; 0/573578 wall discrepancies. Ball shares PF color; recognition and continuous core contact open. Model15786 pose/location cases zero wall overlap, 63504 relative contact cases incl6768 fringe-only excluded, no false core hits in model. 12 actual debugger beam samples, sampled stack guard only. C2 app108+12 reserve+8 free; B0 span1893, B1/2 each3022 (vs B3 3793); not full AI budget. 4 real silent 8s Stella videos. Native scripted graph paths, not full control/AI. Browser48 matched runs,2 completed46 censored, actual Chromium keyboard/rearm/pay subset. Two-rival C17 swapped distinct 3/3 hit, 88.24% repeat; one-rival only control. Balance not closed. Native original placement, browser options original/swapped. Six classic references studied documentarily; actual disassembly Lock 'n' Chase, Mouse Trap, Jawbreaker, caveated Maze Craze variant. No commercial original ROM execution, no third-party binaries/source distributed. Human/physical-console tests absent. MAIN review required; no new work authorized by this receipt.
