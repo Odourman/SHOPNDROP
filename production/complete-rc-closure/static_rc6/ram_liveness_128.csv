@@ -1,0 +1,129 @@
+address,symbol,offset,lifetime_and_definition
+80,px,0,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+81,px,1,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+82,px,2,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+83,py,0,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+84,py,1,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+85,py,2,persistent; ResetRound initializes all; MovePlayer/MoveActor updates legal graph center; renderer read only
+86,route,0,persistent CPU next-hop node 0..19; initialized before read; index 0 unused in CPU path
+87,route,1,persistent CPU next-hop node 0..19; initialized before read; index 0 unused in CPU path
+88,route,2,persistent CPU next-hop node 0..19; initialized before read; index 0 unused in CPU path
+89,phase,0,persistent pace accumulator 0..11; reset/init then updated each step; no renderer access
+8A,phase,1,persistent pace accumulator 0..11; reset/init then updated each step; no renderer access
+8B,phase,2,persistent pace accumulator 0..11; reset/init then updated each step; no renderer access
+8C,dir,0,"persistent 0..3; init, movement writes, renderer masks bit0"
+8D,dir,1,"persistent 0..3; init, movement writes, renderer masks bit0"
+8E,dir,2,"persistent 0..3; init, movement writes, renderer masks bit0"
+8F,cargo,0,derived owner counts 0..2; ComputeStock clears all then rebuilds after transaction and ResetRound; renderer and hit cue consume prior/updated values deliberately
+90,cargo,1,derived owner counts 0..2; ComputeStock clears all then rebuilds after transaction and ResetRound; renderer and hit cue consume prior/updated values deliberately
+91,cargo,2,derived owner counts 0..2; ComputeStock clears all then rebuilds after transaction and ResetRound; renderer and hit cue consume prior/updated values deliberately
+92,owner,0,persistent exclusive shelf/player/CPU IDs 0..3; ResetRound clears; Transact checks cap/availability; pay/drop returns to zero
+93,owner,1,persistent exclusive shelf/player/CPU IDs 0..3; ResetRound clears; Transact checks cap/availability; pay/drop returns to zero
+94,owner,2,persistent exclusive shelf/player/CPU IDs 0..3; ResetRound clears; Transact checks cap/availability; pay/drop returns to zero
+95,scoreLo,0,"persistent packed BCD hundreds; reset round, payment, HUD"
+96,scoreHi,0,"persistent packed BCD hundreds or A0 cap; reset round, payment, HUD"
+97,bestLo,0,session persistent; cold ClearRAM only; UpdateBest/HUD
+98,bestHi,0,session persistent; cold ClearRAM only; UpdateBest/HUD
+99,bestValid,0,written only; allocated conservatively
+9A,lives,0,persistent 0..3; ResetRound=3; contact decrements only if nonzero; terminal and renderer read
+9B,ready,0,persistent countdown 0..120 READY or 0..30 explosion; mode controls use; title starts zero after cold clear
+9C,fireHeld,0,persistent edge latch; cold=1; UpdateMode/ReadFire explicitly rearms on released pin; retained across reset to prevent held repeats
+9D,zone,0,ReadFire/ComputeZone local; set FF before search; target 0..3 only if accepted
+9E,mode,0,persistent enum 0 active/1 title/2 ready/3 terminal; explicit state transitions
+9F,actorID,0,transaction scratch; initialized by CPU MoveActor/ReadFire before CountLoad/Transact
+A0,load,0,CountLoad scratch; zero then count exclusive owners; before every consumer
+A1,amount,0,Pay sum initialized zero then used by ScoreAdd; BuildHUD later overwrites from selected score; no overlap of lifetimes
+A2,target,0,chosen shelf/till 0..3 before Transact/PlanHop; dead after transaction
+A3,scratch,0,"phase-local mask or arithmetic temp (CanMove, PlanHop, AxisProbe); BuildHUD rewrites before use; renderer rewrites for pointer computation; no persistent assumption"
+A4,newEvent,0,"Update clears before active/terminal logic, accepted player event assigned, AudioTick consumes in following VBLANK; reset clears"
+A5,lastEvent,0,"persistent cue index 0..8; initialized/reset; AudioTick writes on cue start, priority uses only when soundTime>0"
+A6,frame,0,persistent mod256 phase for tie order and terminal HUD; increment each Update; terminal reset
+A7,minTimer,0,"persistent cumulative min, initialized FF at cold boot; updated in both blank phases; retained restart"
+A8,timerFault,0,"persistent modulo256 diagnostic, cold=0, increment on RIOT interrupt flag; no reset at restart"
+A9,runFlag,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+AA,demo,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+AB,fireInject,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+AC,profile,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+AD,actorIndex,0,"overscan current CPU index 1 or 2; initialized from frame parity, XOR3 alternates; CountLoad can change X but reload before use"
+AE,endNode,0,"write-only scratch, conservative allocation"
+AF,stock,0,derived 3-bit shelf mask; ComputeStock reconstructs after ownership changes and ResetRound; renderer bank/stock variant selection
+B0,pPtr,0,"overscan CaptureOldAxes writes b0,b1 before CheckContact reads; dead after contact; renderer rebuilds both bytes before any (pPtr),Y; no simultaneous liveness"
+B1,pPtr,1,"overscan CaptureOldAxes writes b0,b1 before CheckContact reads; dead after contact; renderer rebuilds both bytes before any (pPtr),Y; no simultaneous liveness"
+B2,aPtr,0,renderer P1 pointer; both bytes written before visible reads
+B3,aPtr,1,renderer P1 pointer; both bytes written before visible reads
+B4,bPtr,0,renderer Ball pointer; both bytes written before visible reads
+B5,bPtr,1,renderer Ball pointer; both bytes written before visible reads
+B6,lPtr,0,renderer left wall variant pointer; both bytes set from 0/1 stock flag before visible reads
+B7,lPtr,1,renderer left wall variant pointer; both bytes set from 0/1 stock flag before visible reads
+B8,rPtr,0,renderer right wall variant pointer; both bytes set from 0/1 stock flag before visible reads
+B9,rPtr,1,renderer right wall variant pointer; both bytes set from 0/1 stock flag before visible reads
+BA,upper,0,MovePlayer raw SWCHA/near-turn scratch; overwritten by renderer before visible; not live across phases
+BB,lower,0,MovePlayer first direction scratch; set before BufferTry; renderer overwrites; no persistence
+BC,switchY,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+BD,renderMode,0,renderer write-only; conservative allocation
+BE,next0,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+BF,next1,0,"unused allocated byte; cold ClearRAM, no instruction reads/writes by symbol; no reclaimed space"
+C0,hybEnable,0,"LineA writes from (bPtr),Y immediately before LineB uses; no read before write"
+C1,chars,0,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C2,chars,1,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C3,chars,2,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C4,chars,3,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C5,chars,4,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C6,chars,5,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C7,chars,6,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C8,chars,7,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+C9,chars,8,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+CA,chars,9,BuildHUD writes all 10 offsets on every path; label modes overwrite all 10; RowLoop consumes in same call
+CB,hud0,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+CC,hud0,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+CD,hud0,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+CE,hud0,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+CF,hud0,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D0,hud1,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D1,hud1,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D2,hud1,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D3,hud1,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D4,hud1,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D5,hud2,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D6,hud2,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D7,hud2,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D8,hud2,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+D9,hud2,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DA,hud3,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DB,hud3,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DC,hud3,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DD,hud3,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DE,hud3,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+DF,hud4,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E0,hud4,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E1,hud4,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E2,hud4,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E3,hud4,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E4,hud5,0,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E5,hud5,1,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E6,hud5,2,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E7,hud5,3,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E8,hud5,4,VBLANK BuildHUD fully writes 5 rows before bank gate; visible kernel reads only 0..4; no later overwrite until next VBLANK
+E9,grace,0,"persistent 0..90; reset, decremented active only, set after hit; renderer uses to select same-position hollow art"
+EA,latched,0,"persistent overlap latch; reset; clear only on separation, set on hit; renderer uses"
+EB,hitNow,0,CheckContact clears before set; ReadFire uses to prevent transaction after hit; nonactive stale value not consumed
+EC,contactDuring,0,"diagnostic output reset each Update, set if swept contact; no gameplay read"
+ED,soundTime,0,"persistent 0..42; reset, AudioTick sets/decrements/mutes; no other reader"
+EE,turnReq,0,persistent 0..3 or FF; neutral/reset clear; turn buffer only used after valid direction request
+EF,turnTime,0,persistent 0..12; init/reset/neutral clear; buffer decrement before movement
+F0,moving,0,"persistent 0/1; neutral/reset/stop clears, pace sets; used only in buffered continuation"
+F1,unallocated,0,no app allocation; no reachable indexed access by bounded range
+F2,unallocated,0,no app allocation; no reachable indexed access by bounded range
+F3,unallocated,0,no app allocation; no reachable indexed access by bounded range
+F4,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+F5,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+F6,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+F7,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+F8,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+F9,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FA,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FB,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FC,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FD,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FE,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app
+FF,stack reserve,0,cold ClearRAM before JSR; call-aware CFG max six pushed bytes FA..FF; no overlap with app

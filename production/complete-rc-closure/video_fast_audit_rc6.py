@@ -1,0 +1,29 @@
+import json,subprocess,pathlib,numpy as np,sys,collections
+D=pathlib.Path(__file__).parent; name=sys.argv[1] if len(sys.argv)>1 else 'closure_capture_final'; B=D/'out/RC6'/name;p=B/'longplay_video.mp4';
+# NN decimation samples same center of every HUD cell; no synthesized gameplay output.
+pts=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v','-show_frames','-show_entries','frame=best_effort_timestamp_time,pkt_duration_time','-of','json',str(p)]))['frames'];t=np.array([float(x['best_effort_timestamp_time']) for x in pts]);
+raw=subprocess.check_output(['ffmpeg','-v','error','-threads','2','-i',str(p),'-vf','scale=160:120:flags=neighbor','-fps_mode','passthrough','-f','rawvideo','-pix_fmt','rgb24','-threads','1','-']);a=np.frombuffer(raw,dtype=np.uint8).reshape(-1,120,160,3);assert len(a)==len(t)
+Y=np.arange(9,14);X=np.arange(2,160,4);m=(a[:,Y[:,None],X[None,:],:].min(3)>160);glyphs=m.reshape(len(a),5,10,4)[:,:,:,:3].transpose(0,2,1,3).reshape(len(a),10,15);code=(glyphs*(1<<np.arange(14,-1,-1))).sum(2);templates=['111101101101111','010110010010111','111001111100111','111001111001111','101101111001001','111100111001111','111100111101111','111001001001001','111101111101111','111101111001111']; lookup={int(x,2):i for i,x in enumerate(templates)};lives=np.array([lookup.get(c,-1) for c in code[:,8]]);cargo_lookup={int('111101101111000',2):0,int('111111101111000',2):1,int('111111111111000',2):2};cargo=np.array([cargo_lookup.get(c,-1) for c in code[:,9]]);scores=code[:,:8];g=a[:,15:111];mask=(g.max(3)>50)&((g.max(3)-g.min(3))>20);diff=np.r_[0,np.count_nonzero(mask[1:]!=mask[:-1],axis=(1,2))];move=diff>1;pre=np.convolve(move.astype(int),np.ones(10,dtype=int),'full')[:len(a)]>0;post=np.convolve(move[::-1].astype(int),np.ones(10,dtype=int),'full')[:len(a)][::-1]>0;active=(lives>=1)&(lives<=3)&pre&post;dt=np.clip(np.diff(np.r_[t,t[-1]+1/30]),0,.1)
+# Actual audio cue onset using raw stereo float data (10ms windows).
+logs=[json.loads(l) for l in (B/'longplay_input.jsonl').read_text().splitlines()];ts=np.array([[x['t'],x['audio_bytes']/352800] for x in logs if 'audio_bytes' in x]);slope,intercept=np.polyfit(ts[:,0],ts[:,1],1);res=ts[:,1]-(ts[:,0]*slope+intercept);au=np.memmap(B/'longplay_tia.raw',dtype='<f4',mode='r');au2=np.asarray(au[:len(au)//882*882]).reshape(-1,882);std=au2.std(axis=1);on=np.r_[False,(std[1:]>.006)&(std[:-1]<=.006)];onset=np.where(on)[0]/100;onset=onset[np.r_[True,np.diff(onset)>.04]] if len(onset) else onset
+# Identify directly visible state transitions. Treat reset/READY/terminal and unknown HUD patterns separately.
+events=[]
+for i in range(1,len(a)):
+ if lives[i-1] in (1,2,3) and lives[i] in (0,1,2,3) and lives[i]==lives[i-1]-1:ev='fatal' if lives[i]==0 else 'hit'
+ elif active[i] and active[i-1] and lives[i]==lives[i-1] and cargo[i] in (0,1,2) and cargo[i-1] in (0,1,2) and cargo[i]>cargo[i-1]:ev='pickup'
+ elif active[i] and active[i-1] and lives[i]==lives[i-1] and cargo[i]==0 and cargo[i-1] in (1,2) and np.any(scores[i]!=scores[i-1]):ev='pay'
+ else:continue
+ # Exclude visually unstable single-frame decoding artefacts; stable preceding and following lives/cargo.
+ if i<2 or i+2>=len(a) or lives[i-2]!=lives[i-1] or lives[i+1]!=lives[i] or lives[i+2]!=lives[i]:continue
+ if ev in ('pickup','pay') and (cargo[i-2]!=cargo[i-1] or cargo[i+1]!=cargo[i] or cargo[i+2]!=cargo[i]):continue
+ events.append(dict(video_t=float(t[i]),kind=ev,old_lives=int(lives[i-1]),lives=int(lives[i]),old_cargo=int(cargo[i-1]),cargo=int(cargo[i])))
+# file size clock is buffered; compare audio onset to visual event with local interpolated clock.
+# Limit match to 0.6s, no invented onset. Use distinct onset and preserve all unmatched.
+used=set();matches=[]
+for e in events:
+ pred=float(np.interp(e['video_t'],ts[:,0],ts[:,1]));k=int(np.argmin(abs(onset-pred))) if len(onset) else -1;delta=float(onset[k]-pred) if k>=0 else None
+ if k<0 or abs(delta)>.6 or k in used:e['matched']=False
+ else:used.add(k);e.update(matched=True,audio_t=float(onset[k]),clock_prediction=pred,residual=delta);matches.append(e)
+# Host-clock extrapolation is NOT proof of one-to-one native frame capture; report both clocks.
+active_sec=float(dt[active].sum());summary=dict(capture=name,frames=len(a),video_seconds=float(t[-1]+dt[-1]),active_seconds=active_sec,active_native_clock_estimate=active_sec*slope,nonactive_or_uncertain_seconds=float(dt[~active].sum()),lives_patterns={str(k):v for k,v in collections.Counter(lives.tolist()).items()},cargo_patterns={str(k):v for k,v in collections.Counter(cargo.tolist()).items()},audio_seconds=len(au)/88200,audio_finite=bool(np.isfinite(au).all()),audio_peak=float(np.max(np.abs(au))),audio_nonzero=int(np.count_nonzero(au)),clock_slope=float(slope),clock_intercept=float(intercept),clock_residual_abs_p95=float(np.percentile(abs(res),95)),clock_residual_abs_max=float(max(abs(res))),clock_samples=len(ts),audio_onsets=len(onset),visual_events=dict(collections.Counter(e['kind'] for e in events)),matched_events=dict(collections.Counter(e['kind'] for e in matches)),match_residual_abs_p95=float(np.percentile([abs(e['residual']) for e in matches],95)) if matches else None,limitations='HUD lives + motion classifier, exact captured video PTS; active duration is wall-clock and estimated audio-clock duration separately. Audio onset match is bounded by host buffered byte count and visual transition, not full hardware audio-phase proof. Unmatched events retained.')
+(B/'fast_video_audit.json').write_text(json.dumps(summary,indent=2));(B/'audio_visual_events.json').write_text(json.dumps(events,indent=2));(B/'video_frame_audit.jsonl').write_text('\n'.join(json.dumps(dict(frame=i,pts=float(t[i]),lives=int(lives[i]),cargo=int(cargo[i]),motion=int(diff[i]),active=bool(active[i]),hud=[int(x) for x in code[i]])) for i in range(len(a)))+'\n');print(json.dumps(summary,indent=2))

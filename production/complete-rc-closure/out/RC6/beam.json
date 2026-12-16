@@ -1,0 +1,32 @@
+[
+  {
+    "bank": 0,
+    "label": "Update",
+    "output": "0x00 poked to 0x009e (RAM)\nbreak on PC->0x1100 & Bank->0\nFR=0002 SL=233 CL=055\nPC=f100 A=00 X=00 Y=60 SP=ff SR=sV-BdIZC\nINTIM=0xe9 remn=0x00 intv=TIM64T TIMINT=true\n011101 (30) _.--*__.--._\n\n",
+    "rc": 0
+  },
+  {
+    "bank": 0,
+    "label": "TimerOK",
+    "output": "0x00 poked to 0x009e (RAM)\nbreak on PC->0x1157 & Bank->0\nFR=0002 SL=248 CL=-65\nPC=f157 A=00 X=ff Y=00 SP=ff SR=sv-BdIZC\nINTIM=0x08 remn=0x3a intv=TIM64T TIMINT=false\n000000 (00) _.--*__.--._\n\n",
+    "rc": 0
+  },
+  {
+    "bank": 2,
+    "label": "VTimerOK",
+    "output": "0x00 poked to 0x009e (RAM)\nbreak on PC->0x10f6 & Bank->2\nFR=0002 SL=025 CL=019\nPC=f0f6 A=00 X=01 Y=05 SP=ff SR=sv-BdIZc\nINTIM=0x0e remn=0x36 intv=TIM64T TIMINT=false\n011010 (21) _.--*__.--._\n\n",
+    "rc": 0
+  },
+  {
+    "bank": 2,
+    "label": "LineA",
+    "output": "0x00 poked to 0x009e (RAM)\nbreak on PC->0x1157 & Bank->2\nFR=0002 SL=049 CL=-35\nPC=f157 A=00 X=00 Y=05 SP=ff SR=sv-BdIZC\nINTIM=0xa7 remn=0x00 intv=TIM64T TIMINT=true\n110111 (08) _.--.__.--*_\n\n",
+    "rc": 0
+  },
+  {
+    "bank": 2,
+    "label": "LineB",
+    "output": "0x00 poked to 0x009e (RAM)\nbreak on PC->0x1184 & Bank->2\nFR=0002 SL=050 CL=149\nPC=f184 A=02 X=00 Y=05 SP=ff SR=sv-BdIzC\nINTIM=0x1e remn=0x00 intv=TIM64T TIMINT=true\n010011 (54) _.--.__.--*_\n\n",
+    "rc": 0
+  }
+]

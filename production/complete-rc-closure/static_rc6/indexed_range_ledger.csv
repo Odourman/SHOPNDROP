@@ -1,0 +1,202 @@
+bank,pc,instruction,mode,base,min_index,max_index,effective_min,effective_max,possible_page_cross,bound
+0,f009,"sta	$80,x",zpx,0080,0,127,128,255,0,cold reset before any JSR
+0,f010,"sta	$00,x",zpx,0000,0,44,0,44,0,cold TIA clear
+0,f04b,"lda	StartNode,x",abx,fb32,0,2,64306,64308,0,ResetRound X loop
+0,f04e,"sta	route,x",zpx,0086,0,2,134,136,0,reset/CPU index
+0,f051,"lda	NX,y",aby,fb35,0,19,64309,64328,0,route/table invariant
+0,f054,"sta	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f056,"lda	NY,y",aby,fb49,0,19,64329,64348,0,route/table invariant
+0,f059,"sta	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f05d,"sta	phase,x",zpx,0089,0,2,137,139,0,reset/actor index
+0,f05f,"sta	dir,x",zpx,008c,0,2,140,142,0,reset/actor index
+0,f1bc,"and	StickBits,y",aby,fb70,0,3,64368,64371,0,bounded input scan
+0,f1d5,"and	StickBits,y",aby,fb70,0,3,64368,64371,0,bounded input scan
+0,f21c,"lda	SlowRates,y",aby,fb64,0,3,64356,64359,0,direction valid
+0,f240,"lda	NearX,x",abx,fce6,20,140,64762,64882,1,legal graph X
+0,f265,"lda	NearY,x",abx,fd86,26,174,64928,65076,1,legal graph Y
+0,f290,"lda	NearY,x",abx,fd86,26,174,64928,65076,1,legal graph Y
+0,f298,"lda	HMask,x",abx,fb7d,0,4,64381,64385,0,NearY validated
+0,f2a3,"lda	XMask,x",abx,fb86,20,140,64410,64530,1,legal graph X
+0,f2ad,"lda	XMask,x",abx,fb86,20,140,64410,64530,1,legal graph X
+0,f2b8,"lda	NearX,x",abx,fce6,20,140,64762,64882,1,legal graph X
+0,f2c2,"lda	VMask,x",abx,fb82,0,3,64386,64389,0,NearX validated
+0,f2cd,"lda	YMask,x",abx,fc26,26,174,64576,64724,0,legal graph Y
+0,f2d7,"lda	YMask,x",abx,fc26,26,174,64576,64724,0,legal graph Y
+0,f2df,"ldy	route,x",zpx,0086,0,2,134,136,0,reset/CPU index
+0,f2e1,"lda	NX,y",aby,fb35,0,19,64309,64328,0,route/table invariant
+0,f2e4,"cmp	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f2e8,"lda	NY,y",aby,fb49,0,19,64329,64348,0,route/table invariant
+0,f2eb,"cmp	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f2fc,"ldy	route,x",zpx,0086,0,2,134,136,0,reset/CPU index
+0,f30c,"lda	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f319,"lda	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f324,"lda	Patrol,y",aby,fe9a,0,19,65178,65197,0,route
+0,f32f,"cmp	Targets,x",abx,fb5d,0,3,64349,64352,0,chosen goal
+0,f338,"lda	GoalOffset,x",abx,fe46,0,3,65094,65097,0,chosen goal
+0,f342,"lda	NextHop,x",abx,fe4a,0,79,65098,65177,0,goal offset + route
+0,f347,"sta	route,x",zpx,0086,0,2,134,136,0,reset/CPU index
+0,f34a,"lda	NX,y",aby,fb35,0,19,64309,64328,0,route/table invariant
+0,f34d,"cmp	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f351,"lda	NY,y",aby,fb49,0,19,64329,64348,0,route/table invariant
+0,f354,"cmp	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f36a,"sty	dir,x",zpx,008c,0,2,140,142,0,reset/actor index
+0,f370,"lda	Rival1Rates,y",aby,fb68,0,3,64360,64363,0,direction
+0,f375,"lda	Rival2Rates,y",aby,fb6c,0,3,64364,64367,0,direction
+0,f379,"adc	phase,x",zpx,0089,0,2,137,139,0,reset/actor index
+0,f381,"sta	phase,x",zpx,0089,0,2,137,139,0,reset/actor index
+0,f386,"sta	phase,x",zpx,0089,0,2,137,139,0,reset/actor index
+0,f394,"inc	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f397,"inc	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f39a,"dec	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f39d,"dec	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f3a6,"ldx	Targets,y",aby,fb5d,0,3,64349,64352,0,zone loop
+0,f3a9,"lda	NX,x",abx,fb35,0,19,64309,64328,0,Targets validated
+0,f3b6,"lda	NY,x",abx,fb49,0,19,64329,64348,0,Targets validated
+0,f3c3,"lda	NX,x",abx,fb35,0,19,64309,64328,0,Targets validated
+0,f3ca,"lda	NY,x",abx,fb49,0,19,64329,64348,0,Targets validated
+0,f418,"ldy	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f41c,"lda	StockBits,x",abx,fb61,0,2,64353,64355,0,stock loop
+0,f426,"lda	cargo-1,y",aby,008e,1,3,143,145,0,owner nonzero 1..3
+0,f42c,"sta	cargo-1,y",aby,008e,1,3,143,145,0,owner nonzero 1..3
+0,f439,"lda	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f456,"lda	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f45c,"sta	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f479,"lda	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f481,"sta	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f486,"adc	Prices,x",abx,f78f,0,2,63375,63377,0,pay loop
+0,f4af,"sta	pPtr-1,x",zpx,00af,1,2,176,177,0,contact rivals
+0,f4bf,"lda	py,x",zpx,0083,0,2,131,133,0,reset/actor index
+0,f4d6,"lda	px,x",zpx,0080,0,2,128,130,0,reset/actor index
+0,f503,"ora	pPtr-1,x",zpx,00af,1,2,176,177,0,contact rivals
+0,f531,"ldy	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f537,"sta	owner,x",zpx,0092,0,2,146,148,0,transaction/scan loops and target before pickup
+0,f5e9,"lda	CuePriority,x",abx,f610,0,8,62992,63000,0,newEvent enum
+0,f5ec,"cmp	CuePriority,y",aby,f610,0,8,62992,63000,0,lastEvent enum
+0,f5f3,"lda	CueCtrl,x",abx,f619,0,8,63001,63009,0,cue enum
+0,f5f8,"lda	CueFreq,x",abx,f622,0,8,63010,63018,0,cue enum
+0,f5fd,"lda	CueLen,x",abx,f62b,0,8,63019,63027,0,cue enum
+0,f668,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f69a,"lda	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f6a0,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f6ae,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f6bd,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f6ed,"lda	ScoreChars,x",abx,fec2,0,9,65218,65227,0,label loop
+0,f6f0,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f6fa,"lda	BestChars,x",abx,fecc,0,9,65228,65237,0,label loop
+0,f6fd,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f707,"lda	ReadyChars,x",abx,feae,0,9,65198,65207,0,label loop
+0,f70a,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f714,"lda	OverChars,x",abx,feb8,0,9,65208,65217,0,label loop
+0,f717,"sta	chars,x",zpx,00c1,0,9,193,202,0,HUD digit/label loops
+0,f722,"lda	GRH,x",abx,fa4a,0,228,64074,64302,1,char offset OR row 0..4
+0,f725,"sta	hud0,y",aby,00cb,0,4,203,207,0,HUD row loop
+0,f72c,"lda	GFH,x",abx,f87a,0,228,63610,63838,1,char offset OR row 0..4
+0,f735,"lda	GF,x",abx,f792,0,228,63378,63606,1,char offset OR row 0..4
+0,f73a,"sta	hud1,y",aby,00d0,0,4,208,212,0,HUD row loop
+0,f741,"lda	GR,x",abx,f962,0,228,63842,64070,1,char offset OR row 0..4
+0,f74a,"lda	GRH,x",abx,fa4a,0,228,64074,64302,1,char offset OR row 0..4
+0,f74f,"sta	hud2,y",aby,00d5,0,4,213,217,0,HUD row loop
+0,f756,"lda	GRH,x",abx,fa4a,0,228,64074,64302,1,char offset OR row 0..4
+0,f759,"sta	hud3,y",aby,00da,0,4,218,222,0,HUD row loop
+0,f760,"lda	GFH,x",abx,f87a,0,228,63610,63838,1,char offset OR row 0..4
+0,f769,"lda	GF,x",abx,f792,0,228,63378,63606,1,char offset OR row 0..4
+0,f76e,"sta	hud4,y",aby,00df,0,4,223,227,0,HUD row loop
+0,f775,"lda	GR,x",abx,f962,0,228,63842,64070,1,char offset OR row 0..4
+0,f77e,"lda	GRH,x",abx,fa4a,0,228,64074,64302,1,char offset OR row 0..4
+0,f783,"sta	hud5,y",aby,00e4,0,4,228,232,0,HUD row loop
+1,f047,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+1,f08e,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+1,f0af,"lda	HybridPages,x",abx,fbc3,0,2,64451,64453,0,owner cap/cargo invariant
+1,f0be,"lda	L0Lo,x",abx,fbc6,0,1,64454,64455,0,stock bit
+1,f0c3,"lda	L0Hi,x",abx,fbc8,0,1,64456,64457,0,stock bit
+1,f0cf,"lda	R2Lo,x",abx,fbca,0,1,64458,64459,0,stock bit
+1,f0d4,"lda	R2Hi,x",abx,fbcc,0,1,64460,64461,0,stock bit
+1,f116,"lda	hud0,y",aby,00cb,0,4,203,207,0,HUD row loop
+1,f11b,"lda	hud1,y",aby,00d0,0,4,208,212,0,HUD row loop
+1,f120,"lda	hud2,y",aby,00d5,0,4,213,217,0,HUD row loop
+1,f12d,"lda	hud3,y",aby,00da,0,4,218,222,0,HUD row loop
+1,f132,"lda	hud4,y",aby,00df,0,4,223,227,0,HUD row loop
+1,f137,"lda	hud5,y",aby,00e4,0,4,228,232,0,HUD row loop
+1,f152,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+1,f155,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+1,f15d,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+1,f161,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+1,f166,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+1,f16b,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+1,f170,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+1,f175,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+1,f17a,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+1,f17e,"lda	(bPtr),y",iy,00b4,5,95,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+1,f18a,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+1,f18e,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+1,f198,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+1,f19d,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+1,f1a2,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+1,f1a7,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+1,f1ac,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+1,f1dd,"sta	$20,x",zpx,0020,0,4,32,36,0,"Position call X=0,1,4 only"
+1,f1df,"sta	$10,x",zpx,0010,0,4,16,20,0,"Position call X=0,1,4 only"
+2,f047,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+2,f08e,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+2,f0af,"lda	HybridPages,x",abx,fbc3,0,2,64451,64453,0,owner cap/cargo invariant
+2,f0be,"lda	L0Lo,x",abx,fbc6,0,1,64454,64455,0,stock bit
+2,f0c3,"lda	L0Hi,x",abx,fbc8,0,1,64456,64457,0,stock bit
+2,f0cf,"lda	R2Lo,x",abx,fbca,0,1,64458,64459,0,stock bit
+2,f0d4,"lda	R2Hi,x",abx,fbcc,0,1,64460,64461,0,stock bit
+2,f116,"lda	hud0,y",aby,00cb,0,4,203,207,0,HUD row loop
+2,f11b,"lda	hud1,y",aby,00d0,0,4,208,212,0,HUD row loop
+2,f120,"lda	hud2,y",aby,00d5,0,4,213,217,0,HUD row loop
+2,f12d,"lda	hud3,y",aby,00da,0,4,218,222,0,HUD row loop
+2,f132,"lda	hud4,y",aby,00df,0,4,223,227,0,HUD row loop
+2,f137,"lda	hud5,y",aby,00e4,0,4,228,232,0,HUD row loop
+2,f152,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+2,f155,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+2,f15d,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+2,f161,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+2,f166,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+2,f16b,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+2,f170,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+2,f175,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+2,f17a,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+2,f17e,"lda	(bPtr),y",iy,00b4,5,95,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+2,f18a,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+2,f18e,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+2,f198,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+2,f19d,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+2,f1a2,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+2,f1a7,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+2,f1ac,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+2,f1dd,"sta	$20,x",zpx,0020,0,4,32,36,0,"Position call X=0,1,4 only"
+2,f1df,"sta	$10,x",zpx,0010,0,4,16,20,0,"Position call X=0,1,4 only"
+3,f047,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+3,f090,"lda	PlayerPages,x",abx,fbc0,0,2,64448,64450,0,owner cap/cargo invariant
+3,f0b3,"lda	HybridPages,x",abx,fbc3,0,2,64451,64453,0,owner cap/cargo invariant
+3,f0c4,"lda	L0Lo,x",abx,fbc6,0,1,64454,64455,0,stock bit
+3,f0c9,"lda	L0Hi,x",abx,fbc8,0,1,64456,64457,0,stock bit
+3,f0d5,"lda	R2Lo,x",abx,fbca,0,1,64458,64459,0,stock bit
+3,f0da,"lda	R2Hi,x",abx,fbcc,0,1,64460,64461,0,stock bit
+3,f11c,"lda	hud0,y",aby,00cb,0,4,203,207,0,HUD row loop
+3,f121,"lda	hud1,y",aby,00d0,0,4,208,212,0,HUD row loop
+3,f126,"lda	hud2,y",aby,00d5,0,4,213,217,0,HUD row loop
+3,f133,"lda	hud3,y",aby,00da,0,4,218,222,0,HUD row loop
+3,f138,"lda	hud4,y",aby,00df,0,4,223,227,0,HUD row loop
+3,f13d,"lda	hud5,y",aby,00e4,0,4,228,232,0,HUD row loop
+3,f158,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+3,f15b,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+3,f163,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+3,f167,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+3,f16c,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+3,f171,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+3,f176,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+3,f17b,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+3,f180,"lda	(aPtr),y",iy,00b2,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+3,f184,"lda	(bPtr),y",iy,00b4,5,95,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+3,f190,"lda	(lPtr),y",iy,00b6,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+3,f194,"lda	L1,y",aby,f200,5,95,61957,62047,0,visible row loop
+3,f19e,"lda	L2,y",aby,f280,5,95,62085,62175,0,visible row loop
+3,f1a3,"lda	R0,y",aby,f300,5,95,62213,62303,0,visible row loop
+3,f1a8,"lda	R1,y",aby,f380,5,95,62341,62431,0,visible row loop
+3,f1ad,"lda	(rPtr),y",iy,00b8,5,95,pointer,pointer,0,wall variant base low 0/128; row5..95 within page
+3,f1b2,"lda	(pPtr),y",iy,00b0,5,96,pointer,pointer,0,pointer rebuilt before visible; actor index 18..183 within page
+3,f1e3,"sta	$20,x",zpx,0020,0,4,32,36,0,"Position call X=0,1,4 only"
+3,f1e5,"sta	$10,x",zpx,0010,0,4,16,20,0,"Position call X=0,1,4 only"

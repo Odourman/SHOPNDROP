@@ -1,0 +1,43 @@
+{
+  "capture": "closure_capture_final",
+  "frames": 11510,
+  "video_seconds": 390.01643233333334,
+  "active_seconds": 356.91690200000005,
+  "active_native_clock_estimate": 342.50027674127494,
+  "nonactive_or_uncertain_seconds": 33.058685333333315,
+  "lives_patterns": {
+    "-1": 951,
+    "3": 5766,
+    "2": 2474,
+    "1": 2315,
+    "0": 4
+  },
+  "cargo_patterns": {
+    "-1": 951,
+    "0": 6500,
+    "1": 4048,
+    "2": 11
+  },
+  "audio_seconds": 373.6322902494331,
+  "audio_finite": true,
+  "audio_peak": 0.1881011575460434,
+  "audio_nonzero": 32407340,
+  "clock_slope": 0.9596078942242833,
+  "clock_intercept": -2.5319671778276303,
+  "clock_residual_abs_p95": 1.5590451400770209,
+  "clock_residual_abs_max": 2.386972760312938,
+  "clock_samples": 430,
+  "audio_onsets": 97,
+  "visual_events": {
+    "pickup": 39,
+    "pay": 27,
+    "hit": 20
+  },
+  "matched_events": {
+    "pickup": 39,
+    "pay": 26,
+    "hit": 19
+  },
+  "match_residual_abs_p95": 0.190639067758571,
+  "limitations": "HUD lives + motion classifier, exact captured video PTS; active duration is wall-clock and estimated audio-clock duration separately. Audio onset match is bounded by host buffered byte count and visual transition, not full hardware audio-phase proof. Unmatched events retained."
+}

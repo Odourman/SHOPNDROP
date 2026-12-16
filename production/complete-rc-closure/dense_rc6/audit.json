@@ -1,0 +1,23 @@
+{
+  "rom_sha256": "8a0f3a9399936e88bfe4a5e459fee01e5269384537c2bfffc5aea5bed8f90074",
+  "frames": 3000,
+  "initial_partial_raster": 30,
+  "normal_frames": 2999,
+  "counts": {
+    "raster_30": 1,
+    "mode_1": 3,
+    "raster_262": 2999,
+    "mode_2": 240,
+    "mode_0": 2715,
+    "active_transitions": 2714,
+    "pickup": 8,
+    "pay": 6,
+    "hit": 3,
+    "contact": 39,
+    "mode_3": 42
+  },
+  "minTimer": 5,
+  "min_boundary_sp": 255,
+  "errors": [],
+  "limitation": "Same controller tape prefix as replay0; not added to million. Each frame actual native RAM and raster. Boundary SP is not the independent static stack bound."
+}

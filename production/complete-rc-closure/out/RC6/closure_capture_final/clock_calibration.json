@@ -1,0 +1,83 @@
+{
+  "calibration_events": [
+    {
+      "video_t": 6.185915,
+      "kind": "pickup",
+      "old_lives": 3,
+      "lives": 3,
+      "old_cargo": 0,
+      "cargo": 1,
+      "matched": true,
+      "audio_t": 6.2,
+      "clock_prediction": 6.00991664674776,
+      "residual": 0.19008335325224035,
+      "host_residual": 0.21027332090736017
+    },
+    {
+      "video_t": 9.735211,
+      "kind": "pay",
+      "old_lives": 3,
+      "lives": 3,
+      "old_cargo": 1,
+      "cargo": 0,
+      "matched": true,
+      "audio_t": 9.38,
+      "clock_prediction": 9.218417289879735,
+      "residual": 0.16158271012026582,
+      "host_residual": 0.17874544233819734
+    },
+    {
+      "video_t": 12.878873,
+      "kind": "pickup",
+      "old_lives": 3,
+      "lives": 3,
+      "old_cargo": 0,
+      "cargo": 1,
+      "matched": true,
+      "audio_t": 12.23,
+      "clock_prediction": 12.091967457466327,
+      "residual": 0.13803254253367392,
+      "host_residual": 0.148484101440431
+    },
+    {
+      "video_t": 16.529577,
+      "kind": "pay",
+      "old_lives": 3,
+      "lives": 3,
+      "old_cargo": 1,
+      "cargo": 0,
+      "matched": true,
+      "audio_t": 15.63,
+      "clock_prediction": 15.441618603138467,
+      "residual": 0.18838139686153355,
+      "host_residual": 0.20363403515625222
+    },
+    {
+      "video_t": 19.098592,
+      "kind": "hit",
+      "old_lives": 3,
+      "lives": 2,
+      "old_cargo": 0,
+      "cargo": 0,
+      "matched": true,
+      "audio_t": 17.98,
+      "clock_prediction": 17.82258556421121,
+      "residual": 0.157414435788791,
+      "host_residual": 0.17628299369959777
+    }
+  ],
+  "offset_seconds": 0.17874544233819734,
+  "holdout_count": 80,
+  "holdout_p95_seconds": 0.04425454028717719,
+  "unmatched": [
+    {
+      "video_t": 99.684507,
+      "kind": "hit",
+      "old_lives": 3,
+      "lives": 2,
+      "old_cargo": 1,
+      "cargo": 0,
+      "matched": false
+    }
+  ]
+}

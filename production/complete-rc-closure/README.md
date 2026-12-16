@@ -1,0 +1,14 @@
+# RC6 qualification reproduction
+Authority and exact results: REPORT.md. Source at out/RC6/bank{0,1,2,3}.asm. Use shared approved kit from https://drive.google.com/drive/folders/1Kk5e-WePyS9Abz8On0nRBGpcWVuBvh4F and official X11 helper https://drive.google.com/file/d/1gRmPef2MdPmMY-9YrJYJRSOFPG-vaeNC/view. Verify kit and ROM hashes in REPORT.md. Fresh actual SMOKE_PASS required. Write absolute extracted kit path to kitpath (not a bundled kit); compile append_dump.c using `gcc -shared -fPIC append_dump.c -o append_dump.so -ldl`. This is a path-scoped host output shim, no core modification.
+
+```bash
+K=$(cat kitpath)
+for d in rebuild_a rebuild_b; do
+  mkdir -p "$d"
+  for b in 0 1 2 3; do "$K/bin/dasm" "out/RC6/bank$b.asm" -f3 -o"$d/bank$b.bin" -l"$d/bank$b.lst" -s"$d/bank$b.sym"; done
+  cat "$d"/bank{0,1,2,3}.bin > "$d/fixture_F6.bin"
+  cmp "$d/fixture_F6.bin" out/RC6/fixture_F6.bin
+  sha256sum "$d/fixture_F6.bin"
+done
+```
+Fresh scratch directory for reproduction; never overwrite frozen originals. For adaptive actual pin tests: `xvfb-run -a -s '-screen 0 1280x900x24' python native_batch_rc6.py NEW_DIR 120000 2 11317` and `native_adversarial_rc6.py NEW_DIR 120000 3 16081`; arguments output dir, active target, policy, seed. Actual original logs preserved. Four replay scripts in rc6_replay0..3, set absolute script paths in autoexec.script, use `SHOP_DUMP_PREFIX=<dir>/fixture_F6_dbg_ LD_PRELOAD=<absolute>/append_dump.so HOME=<dir> SDL_AUDIODRIVER=dummy` and native Stella `-basedir <dir> -userdir <dir> -debug -bs F6 -format NTSC -audio.enabled 0 -video software -dbg.res 1200x800 -autopause 0 <absolute>/out/RC6/fixture_F6.bin`. Run replay_audit_rc6.py; reference RC4 tapes long_policy0..3. Dense same command with dense_rc6/dense.script; run dense_audit_rc6.py. Recreate scratch regression6 with RC4 symlink to exact out/RC6 for reused scripts, kitpath in parent; run `campaign.py directed`, `moving_contact.py`, `transactions_clean.py`, `tx_released.py`, `beam_rc6.py` (legacy RC4 variable names refer to exact RC6 symlink). Source/fixture injection explicitly separate. `static_audit_rc6.py`, `range_liveness_rc6.py`, `mask_audit_all.py`, `audio_native_rc6.py` reproduce analyses of exact linked files and raw native evidence; inspect each script for paths. `make_visual_replay.py` builds source masks sequences from actual control tapes; existing actual `vis*` scripts, dumps, PNGs provided; adjust absolute paths in script and separate normal/fixed colors. `out/clean_longplay_rc6_final.py 390` under Xvfb records actual real-time screen and SDL PCM, requires python-xlib/OpenCV/numpy and ffmpeg. Re-run `video_fast_audit_rc6.py closure_capture_final`, `calibrate_audio.py`, `align_tia_capture.py`. Screen-agent runs are nondeterministic wall-clock recordings; exact delivered original bytes archived. Actual uploaded video and manifest hashes given in delivery handoff. No promise of universal WCET or human acceptance.

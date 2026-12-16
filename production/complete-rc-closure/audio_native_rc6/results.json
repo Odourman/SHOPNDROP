@@ -1,0 +1,3034 @@
+{
+  "summary": {
+    "count": 84,
+    "passed": 84,
+    "failed": [],
+    "limitation": "Debugger fixture injects event/lives at exact AudioTick PC, native audio register writes; does not imply real recording sync. All transitions use original ROM code."
+  },
+  "cases": [
+    {
+      "old": 0,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "remaining": 0,
+      "expected_remaining": 0,
+      "last": 0,
+      "expected_last": 0,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 6,
+      "expected_remaining": 6,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        25,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 5,
+      "expected_last": 5,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 6,
+      "expected_last": 6,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 8,
+      "expected_last": 8,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 5,
+      "expected_remaining": 5,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 6,
+      "expected_remaining": 6,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 5,
+      "expected_remaining": 5,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 5,
+      "expected_remaining": 5,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 1,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 5,
+      "expected_remaining": 5,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 10,
+      "expected_remaining": 10,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 10,
+      "expected_remaining": 10,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 10,
+      "expected_remaining": 10,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 10,
+      "expected_remaining": 10,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 10,
+      "expected_remaining": 10,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 3,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 14,
+      "expected_remaining": 14,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 4,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 40,
+      "expected_remaining": 40,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        25,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 1,
+      "expected_remaining": 1,
+      "last": 5,
+      "expected_last": 5,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 6,
+      "expected_remaining": 6,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        25,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 5,
+      "expected_last": 5,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 6,
+      "expected_last": 6,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 5,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 8,
+      "expected_last": 8,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 1,
+      "expected_remaining": 1,
+      "last": 6,
+      "expected_last": 6,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 6,
+      "expected_remaining": 6,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        25,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 5,
+      "expected_last": 5,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 6,
+      "expected_last": 6,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 6,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 8,
+      "expected_last": 8,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 18,
+      "expected_remaining": 18,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 0,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 1,
+      "expected_remaining": 1,
+      "last": 8,
+      "expected_last": 8,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 1,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          10,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        10,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 6,
+      "expected_remaining": 6,
+      "last": 1,
+      "expected_last": 1,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 2,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        3,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 11,
+      "expected_remaining": 11,
+      "last": 2,
+      "expected_last": 2,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 3,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          23,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        23,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 15,
+      "expected_remaining": 15,
+      "last": 3,
+      "expected_last": 3,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 4,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 5,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          25,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        25,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 5,
+      "expected_last": 5,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 6,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 6,
+      "expected_last": 6,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 7,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        15,
+        15,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 19,
+      "expected_remaining": 19,
+      "last": 7,
+      "expected_last": 7,
+      "pass_": true
+    },
+    {
+      "old": 8,
+      "new": 8,
+      "lives": 3,
+      "observed": [
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          24,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        4,
+        24,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 2,
+      "expected_remaining": 2,
+      "last": 8,
+      "expected_last": 8,
+      "pass_": true
+    },
+    {
+      "old": 0,
+      "new": 3,
+      "lives": 0,
+      "observed": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 2,
+      "new": 3,
+      "lives": 0,
+      "observed": [
+        [
+          4,
+          3,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    },
+    {
+      "old": 7,
+      "new": 3,
+      "lives": 0,
+      "observed": [
+        [
+          15,
+          15,
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          29,
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": [
+        8,
+        29,
+        5,
+        0,
+        0,
+        0
+      ],
+      "remaining": 41,
+      "expected_remaining": 41,
+      "last": 4,
+      "expected_last": 4,
+      "pass_": true
+    }
+  ]
+}
