@@ -1,0 +1,129 @@
+address,symbol,offset,conservative_lifetime
+$80,px,0,persistent across frames
+$81,px,1,persistent across frames
+$82,px,2,persistent across frames
+$83,py,0,persistent across frames
+$84,py,1,persistent across frames
+$85,py,2,persistent across frames
+$86,route,0,persistent across frames
+$87,route,1,persistent across frames
+$88,route,2,persistent across frames
+$89,phase,0,persistent across frames
+$8A,phase,1,persistent across frames
+$8B,phase,2,persistent across frames
+$8C,dir,0,persistent across frames
+$8D,dir,1,persistent across frames
+$8E,dir,2,persistent across frames
+$8F,cargo,0,persistent across frames
+$90,cargo,1,persistent across frames
+$91,cargo,2,persistent across frames
+$92,owner,0,persistent across frames
+$93,owner,1,persistent across frames
+$94,owner,2,persistent across frames
+$95,scoreLo,0,persistent across frames
+$96,scoreHi,0,persistent across frames
+$97,bestLo,0,persistent across frames
+$98,bestHi,0,persistent across frames
+$99,bestValid,0,persistent across frames
+$9A,lives,0,persistent across frames
+$9B,ready,0,persistent across frames
+$9C,fireHeld,0,persistent across frames
+$9D,zone,0,frame-local scratch/renderer
+$9E,mode,0,persistent across frames
+$9F,actorID,0,frame-local scratch/renderer
+$A0,load,0,frame-local scratch/renderer
+$A1,amount,0,frame-local scratch/renderer
+$A2,target,0,frame-local scratch/renderer
+$A3,scratch,0,frame-local scratch/renderer
+$A4,newEvent,0,frame-local scratch/renderer
+$A5,lastEvent,0,persistent across frames
+$A6,frame,0,persistent across frames
+$A7,minTimer,0,persistent across frames
+$A8,timerFault,0,persistent across frames
+$A9,runFlag,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$AA,demo,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$AB,fireInject,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$AC,profile,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$AD,actorIndex,0,frame-local scratch/renderer
+$AE,endNode,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$AF,stock,0,persistent across frames
+$B0,pPtr,0,"overscan old-axis membership (2 bytes), then renderer pointer (recomputed before visible kernel)"
+$B1,pPtr,1,"overscan old-axis membership (2 bytes), then renderer pointer (recomputed before visible kernel)"
+$B2,aPtr,0,frame-local scratch/renderer
+$B3,aPtr,1,frame-local scratch/renderer
+$B4,bPtr,0,frame-local scratch/renderer
+$B5,bPtr,1,frame-local scratch/renderer
+$B6,lPtr,0,frame-local scratch/renderer
+$B7,lPtr,1,frame-local scratch/renderer
+$B8,rPtr,0,frame-local scratch/renderer
+$B9,rPtr,1,frame-local scratch/renderer
+$BA,upper,0,input/renderer phase-local scratch (no persistence assumed)
+$BB,lower,0,input/renderer phase-local scratch (no persistence assumed)
+$BC,switchY,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$BD,renderMode,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$BE,next0,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$BF,next1,0,"legacy allocation or scratch; conservatively allocated, no reclaimed bytes claimed"
+$C0,hybEnable,0,frame-local scratch/renderer
+$C1,chars,0,frame-local scratch/renderer
+$C2,chars,1,frame-local scratch/renderer
+$C3,chars,2,frame-local scratch/renderer
+$C4,chars,3,frame-local scratch/renderer
+$C5,chars,4,frame-local scratch/renderer
+$C6,chars,5,frame-local scratch/renderer
+$C7,chars,6,frame-local scratch/renderer
+$C8,chars,7,frame-local scratch/renderer
+$C9,chars,8,frame-local scratch/renderer
+$CA,chars,9,frame-local scratch/renderer
+$CB,hud0,0,frame-local scratch/renderer
+$CC,hud0,1,frame-local scratch/renderer
+$CD,hud0,2,frame-local scratch/renderer
+$CE,hud0,3,frame-local scratch/renderer
+$CF,hud0,4,frame-local scratch/renderer
+$D0,hud1,0,frame-local scratch/renderer
+$D1,hud1,1,frame-local scratch/renderer
+$D2,hud1,2,frame-local scratch/renderer
+$D3,hud1,3,frame-local scratch/renderer
+$D4,hud1,4,frame-local scratch/renderer
+$D5,hud2,0,frame-local scratch/renderer
+$D6,hud2,1,frame-local scratch/renderer
+$D7,hud2,2,frame-local scratch/renderer
+$D8,hud2,3,frame-local scratch/renderer
+$D9,hud2,4,frame-local scratch/renderer
+$DA,hud3,0,frame-local scratch/renderer
+$DB,hud3,1,frame-local scratch/renderer
+$DC,hud3,2,frame-local scratch/renderer
+$DD,hud3,3,frame-local scratch/renderer
+$DE,hud3,4,frame-local scratch/renderer
+$DF,hud4,0,frame-local scratch/renderer
+$E0,hud4,1,frame-local scratch/renderer
+$E1,hud4,2,frame-local scratch/renderer
+$E2,hud4,3,frame-local scratch/renderer
+$E3,hud4,4,frame-local scratch/renderer
+$E4,hud5,0,frame-local scratch/renderer
+$E5,hud5,1,frame-local scratch/renderer
+$E6,hud5,2,frame-local scratch/renderer
+$E7,hud5,3,frame-local scratch/renderer
+$E8,hud5,4,frame-local scratch/renderer
+$E9,grace,0,persistent across frames
+$EA,latched,0,persistent across frames
+$EB,hitNow,0,frame-local scratch/renderer
+$EC,contactDuring,0,frame-local scratch/renderer
+$ED,soundTime,0,persistent across frames
+$EE,turnReq,0,persistent across frames
+$EF,turnTime,0,persistent across frames
+$F0,moving,0,persistent across frames
+$F1,unallocated,0,no use claimed
+$F2,unallocated,0,no use claimed
+$F3,unallocated,0,no use claimed
+$F4,stack reserve,0,stack only; no application allocation
+$F5,stack reserve,0,stack only; no application allocation
+$F6,stack reserve,0,stack only; no application allocation
+$F7,stack reserve,0,stack only; no application allocation
+$F8,stack reserve,0,stack only; no application allocation
+$F9,stack reserve,0,stack only; no application allocation
+$FA,stack reserve,0,stack only; no application allocation
+$FB,stack reserve,0,stack only; no application allocation
+$FC,stack reserve,0,stack only; no application allocation
+$FD,stack reserve,0,stack only; no application allocation
+$FE,stack reserve,0,stack only; no application allocation
+$FF,stack reserve,0,stack only; no application allocation
