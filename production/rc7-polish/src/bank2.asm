@@ -253,18 +253,22 @@ HUDLine
     iny
     jmp HUDLine
 HUDDone
-    lda #$8a
-    sta $08
     lda #$30
     sta $0a
     ldy #5
     lda (aPtr),y
     tax
-    lda (pPtr),y
+    ; Keep HUD white through its final row. The first maze row has no actors.
+    ; STA COLUPF + taken branch equal the normal two GRP writes: six cycles.
+    lda #$8a
+    sta $02
+    sta $08
+    bne FirstPF
 LineA
     sta $02
     sta $1b
     stx $1c
+FirstPF
     lda (lPtr),y
     sta $0d
     lda L1,y
